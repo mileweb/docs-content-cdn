@@ -24890,7 +24890,7 @@
       "get": {
         "operationId": "countApiCalls",
         "summary": "Count API calls",
-        "description": "Returns a count of API call records made by the calling customer. Supports optional filtering by time window, request path prefix, and whether to include calls made on behalf of the caller.",
+        "description": "Returns a count of API call records made by the calling customer. Supports optional filtering by time window and request path prefix.",
         "tags": [
           "API Call History"
         ],
@@ -24920,15 +24920,6 @@
             "in": "query",
             "name": "path",
             "description": "Filter to API calls whose request path starts with this prefix. Case-insensitive; normalized to lowercase with a leading `/`. Must start with one of: `/cdn/`, `/ngadmin/`, `/hdt/`. A 400 error is returned for disallowed prefixes."
-          },
-          {
-            "schema": {
-              "type": "boolean",
-              "default": false
-            },
-            "in": "query",
-            "name": "by_me_only",
-            "description": "Scope toggle. `true` — only count calls made directly by the calling customer. `false` — also include calls made on behalf of the calling customer. "
           },
           {
             "schema": {
