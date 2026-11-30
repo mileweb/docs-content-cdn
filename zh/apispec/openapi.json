@@ -24890,7 +24890,7 @@
       "get": {
         "operationId": "countApiCalls",
         "summary": "统计 API 调用次数",
-        "description": "返回当前调用客户的 API 调用记录数。支持按时间窗口、请求路径前缀以及是否包含代表调用方发起的调用进行可选筛选。",
+        "description": "返回当前调用客户的 API 调用记录数。支持按时间窗口和请求路径前缀进行可选筛选。",
         "tags": [
           "API Call History"
         ],
@@ -24920,15 +24920,6 @@
             "in": "query",
             "name": "path",
             "description": "仅统计请求路径以此前缀开头的 API 调用。不区分大小写，会被规范化为以 `/` 开头的小写形式。必须以下列之一开头：`/cdn/`、`/ngadmin/`、`/hdt/`。如果前缀不被允许，将返回 400 错误。"
-          },
-          {
-            "schema": {
-              "type": "boolean",
-              "default": false
-            },
-            "in": "query",
-            "name": "by_me_only",
-            "description": "范围开关。`true`：仅统计调用方客户直接发起的调用。`false`：同时包括代表调用方客户发起的调用。"
           },
           {
             "schema": {
