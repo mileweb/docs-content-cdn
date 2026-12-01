@@ -20343,7 +20343,7 @@
             },
             "in": "header",
             "name": "Report-Range",
-            "description": "An optional header that resellers can use to specify whether to include data from children customers. <table><tr><th>Value</th><th>Behavior</th></tr><tr><td>self-only</td><td>Include hostnames from the caller.</td></tr><tr><td>children-only</td><td>Only hostnames owned by children customers will be included.</td></tr><tr><td>self+children</td><td>Include data from hostnames of both the caller and children customers.</td></tr></table>"
+            "description": "An optional header that resellers can use to specify whether to include data from children customers. <table><tr><th>Value</th><th>Behavior</th></tr><tr><td>self-only</td><td>Include edge hostnames from the caller.</td></tr><tr><td>children-only</td><td>Only edge hostnames owned by children customers will be included.</td></tr><tr><td>self+children</td><td>Include data from edge hostnames of both the caller and children customers.</td></tr></table>"
           }
         ],
         "requestBody": {
@@ -20676,7 +20676,7 @@
             },
             "in": "header",
             "name": "Report-Range",
-            "description": "An optional header that resellers can use to specify whether to include data from children customers. <table><tr><th>Value</th><th>Behavior</th></tr><tr><td>self-only</td><td>Include hostnames from the caller.</td></tr><tr><td>children-only</td><td>Only hostnames owned by children customers will be included.</td></tr><tr><td>self+children</td><td>Include data from hostnames of both the caller and children customers.</td></tr></table>"
+            "description": "An optional header that resellers can use to specify whether to include data from children customers. <table><tr><th>Value</th><th>Behavior</th></tr><tr><td>self-only</td><td>Include edge hostnames from the caller.</td></tr><tr><td>children-only</td><td>Only edge hostnames owned by children customers will be included.</td></tr><tr><td>self+children</td><td>Include data from edge hostnames of both the caller and children customers.</td></tr></table>"
           }
         ],
         "requestBody": {
@@ -21029,7 +21029,7 @@
             },
             "in": "header",
             "name": "Report-Range",
-            "description": "An optional header that resellers can use to specify whether to include data from children customers. <table><tr><th>Value</th><th>Behavior</th></tr><tr><td>self-only</td><td>Include hostnames from the caller.</td></tr><tr><td>children-only</td><td>Only hostnames owned by children customers will be included.</td></tr><tr><td>self+children</td><td>Include data from hostnames of both the caller and children customers.</td></tr></table>"
+            "description": "An optional header that resellers can use to specify whether to include data from children customers. <table><tr><th>Value</th><th>Behavior</th></tr><tr><td>self-only</td><td>Include edge hostnames from the caller.</td></tr><tr><td>children-only</td><td>Only edge hostnames owned by children customers will be included.</td></tr><tr><td>self+children</td><td>Include data from edge hostnames of both the caller and children customers.</td></tr></table>"
           }
         ]
       }

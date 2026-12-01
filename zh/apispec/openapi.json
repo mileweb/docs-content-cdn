@@ -20343,7 +20343,7 @@
             },
             "in": "header",
             "name": "Report-Range",
-            "description": "可选的请求头，代理商可用它指定是否包含子客户的数据。<table><tr><th>值</th><th>行为</th></tr><tr><td>self-only</td><td>包含调用者的加速域名。</td></tr><tr><td>children-only</td><td>仅包含子客户拥有的加速域名。</td></tr><tr><td>self+children</td><td>同时包含调用者和子客户的加速域名的数据。</td></tr></table>"
+            "description": "可选的请求头，代理商可用它指定是否包含子客户的数据。<table><tr><th>值</th><th>行为</th></tr><tr><td>self-only</td><td>包含调用者的调度域名。</td></tr><tr><td>children-only</td><td>仅包含子客户拥有的调度域名。</td></tr><tr><td>self+children</td><td>同时包含调用者和子客户的调度域名的数据。</td></tr></table>"
           }
         ],
         "requestBody": {
@@ -20676,7 +20676,7 @@
             },
             "in": "header",
             "name": "Report-Range",
-            "description": "可选的请求头，代理商可用它指定是否包含子客户的数据。<table><tr><th>值</th><th>行为</th></tr><tr><td>self-only</td><td>包含调用者的加速域名。</td></tr><tr><td>children-only</td><td>仅包含子客户拥有的加速域名。</td></tr><tr><td>self+children</td><td>同时包含调用者和子客户的加速域名的数据。</td></tr></table>"
+            "description": "可选的请求头，代理商可用它指定是否包含子客户的数据。<table><tr><th>值</th><th>行为</th></tr><tr><td>self-only</td><td>包含调用者的调度域名。</td></tr><tr><td>children-only</td><td>仅包含子客户拥有的调度域名。</td></tr><tr><td>self+children</td><td>同时包含调用者和子客户的调度域名的数据。</td></tr></table>"
           }
         ],
         "requestBody": {
@@ -21029,7 +21029,7 @@
             },
             "in": "header",
             "name": "Report-Range",
-            "description": "可选的请求头，代理商可用它指定是否包含子客户的数据。<table><tr><th>值</th><th>行为</th></tr><tr><td>self-only</td><td>包含调用者的加速域名。</td></tr><tr><td>children-only</td><td>仅包含子客户拥有的加速域名。</td></tr><tr><td>self+children</td><td>同时包含调用者和子客户的加速域名的数据。</td></tr></table>"
+            "description": "可选的请求头，代理商可用它指定是否包含子客户的数据。<table><tr><th>值</th><th>行为</th></tr><tr><td>self-only</td><td>包含调用者的调度域名。</td></tr><tr><td>children-only</td><td>仅包含子客户拥有的调度域名。</td></tr><tr><td>self+children</td><td>同时包含调用者和子客户的调度域名的数据。</td></tr></table>"
           }
         ]
       }

@@ -6533,8 +6533,8 @@ msgstr "将结果限制为指定的协议。"
 
 #. /paths/~1cdn~1report~1volSummary/post/parameters/4/description
 #. /paths/~1cdn~1report~1volSummary/get/parameters/5/description
-#. /paths/~1cdn~1report~1edgeHostnameReq/post/parameters/4/description
-#. (+18 more)
+#. /paths/~1cdn~1report~1cpuTime/post/parameters/0/description
+#. (+15 more)
 msgid ""
 "An optional header that resellers can use to specify whether to include data "
 "from children customers. <table><tr><th>Value</th><th>Behavior</th></"
@@ -7594,6 +7594,24 @@ msgid ""
 msgstr ""
 "RFC 3339 格式的日期，表示时间跨度的结束。时间必须使用 UTC 时区指定，不能使用"
 "时区偏移。示例：<code>enddate=2019-11-14T00:00:00Z</code>"
+
+#. /paths/~1cdn~1report~1edgeHostnameReq/post/parameters/4/description
+#. /paths/~1cdn~1report~1edgeHostnameReqSummary/post/parameters/3/description
+#. /paths/~1cdn~1report~1edgeHostnameReqSummary/get/parameters/4/description
+msgid ""
+"An optional header that resellers can use to specify whether to include data "
+"from children customers. <table><tr><th>Value</th><th>Behavior</th></"
+"tr><tr><td>self-only</td><td>Include edge hostnames from the caller.</td></"
+"tr><tr><td>children-only</td><td>Only edge hostnames owned by children "
+"customers will be included.</td></tr><tr><td>self+children</td><td>Include "
+"data from edge hostnames of both the caller and children customers.</td></"
+"tr></table>"
+msgstr ""
+"可选的请求头，代理商可用它指定是否包含子客户的数据。<table><tr><th>值</"
+"th><th>行为</th></tr><tr><td>self-only</td><td>包含调用者的调度域名。</td></"
+"tr><tr><td>children-only</td><td>仅包含子客户拥有的调度域名。</td></"
+"tr><tr><td>self+children</td><td>同时包含调用者和子客户的调度域名的数据。</"
+"td></tr></table>"
 
 #. /paths/~1cdn~1report~1edgeHostnameReq/post/requestBody/content/application~1json/schema/properties/filters/description
 msgid "Limit statistics to specific edge hostnames."
