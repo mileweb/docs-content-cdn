@@ -8425,7 +8425,17 @@
         "tags": [
           "Certificate Management"
         ],
-        "description": "如果证书的最新版本从未部署过，可以使用此接口将其删除。下次<a href=\"/apidocs/certificate-management/updatecertificate\">将证书更新为新版本</a>时，该版本号将被重新使用。"
+        "description": "如果证书的最新版本从未部署过，可以使用此接口将其删除。下次<a href=\"/apidocs/certificate-management/updatecertificate\">将证书更新为新版本</a>时，该版本号将被重新使用。",
+        "parameters": [
+          {
+            "schema": {
+              "type": "string"
+            },
+            "in": "header",
+            "name": "On-Behalf-Of",
+            "description": "如果您是代理商，可以使用此请求头指定子客户的 ID。"
+          }
+        ]
       }
     },
     "/cdn/certificates/{certificateID}/versions/latest": {
@@ -15200,7 +15210,17 @@
             }
           },
           "description": "请求体用于指定要刷新的文件和目录、要执行的刷新类型以及受影响的环境。为确保刷新文件的所有变体，请将 URL 放入 <i>dirUrls</i> 列表。如果您是代理商，可以使用此 API 帮助子客户刷新其文件或目录。\n"
-        }
+        },
+        "parameters": [
+          {
+            "schema": {
+              "type": "string"
+            },
+            "in": "header",
+            "name": "On-Behalf-Of",
+            "description": "如果您是代理商，可以使用此请求头指定子客户的 ID。"
+          }
+        ]
       },
       "get": {
         "summary": "获取刷新请求列表",
