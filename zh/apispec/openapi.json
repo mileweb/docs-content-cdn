@@ -5729,8 +5729,8 @@
               "default": "self-only",
               "enum": [
                 "self-only",
-                "self+children",
-                "children-only"
+                "children-only",
+                "self+children"
               ]
             },
             "in": "header",
@@ -6415,12 +6415,12 @@
           {
             "schema": {
               "type": "string",
+              "default": "self-only",
               "enum": [
                 "self-only",
-                "self+children",
-                "children-only"
-              ],
-              "default": "self-only"
+                "children-only",
+                "self+children"
+              ]
             },
             "in": "header",
             "name": "Report-Range",
@@ -7101,8 +7101,8 @@
               "default": "self-only",
               "enum": [
                 "self-only",
-                "self+children",
-                "children-only"
+                "children-only",
+                "self+children"
               ]
             },
             "in": "header",
@@ -8738,12 +8738,12 @@
           {
             "schema": {
               "type": "string",
+              "default": "self-only",
               "enum": [
                 "self-only",
-                "self+children",
-                "children-only"
-              ],
-              "default": "self-only"
+                "children-only",
+                "self+children"
+              ]
             },
             "in": "header",
             "name": "Report-Range",
@@ -9362,12 +9362,12 @@
           {
             "schema": {
               "type": "string",
+              "default": "self-only",
               "enum": [
                 "self-only",
-                "self+children",
-                "children-only"
-              ],
-              "default": "self-only"
+                "children-only",
+                "self+children"
+              ]
             },
             "in": "header",
             "name": "Report-Range",
@@ -10262,12 +10262,12 @@
           {
             "schema": {
               "type": "string",
+              "default": "self-only",
               "enum": [
                 "self-only",
-                "self+children",
-                "children-only"
-              ],
-              "default": "self-only"
+                "children-only",
+                "self+children"
+              ]
             },
             "in": "header",
             "name": "Report-Range",
@@ -10866,6 +10866,7 @@
           }
         ],
         "requestBody": {
+          "required": true,
           "content": {
             "application/json": {
               "schema": {
@@ -11038,7 +11039,7 @@
               }
             }
           },
-          "description": "请求体可包含过滤条件以自定义结果。默认包含所有加速域名的数据。"
+          "description": "请求体可包含过滤条件以自定义结果。默认包含所有加速域名的数据。请求体为必填项；如果没有需要指定的过滤条件，请发送一个空 JSON 对象（<code>{}</code>）。"
         },
         "parameters": [
           {
@@ -11368,6 +11369,7 @@
           "Reports"
         ],
         "requestBody": {
+          "required": true,
           "content": {
             "application/json": {
               "schema": {
@@ -11458,7 +11460,7 @@
               }
             }
           },
-          "description": "请求体可包含过滤条件以自定义结果。默认包含所有加速域名和节点组的数据。"
+          "description": "请求体可包含过滤条件以自定义结果。默认包含所有加速域名和节点组的数据。请求体为必填项；如果没有需要指定的过滤条件，请发送一个空 JSON 对象（<code>{}</code>）。"
         },
         "parameters": [
           {
@@ -11781,6 +11783,7 @@
           }
         ],
         "requestBody": {
+          "required": true,
           "content": {
             "application/json": {
               "schema": {
@@ -11868,7 +11871,7 @@
               }
             }
           },
-          "description": "请求体可包含过滤条件以自定义结果。默认包含所有加速域名的数据。"
+          "description": "请求体可包含过滤条件以自定义结果。默认包含所有加速域名的数据。请求体为必填项；如果没有需要指定的过滤条件，请发送一个空 JSON 对象（<code>{}</code>）。"
         },
         "operationId": "getEdgeRequests",
         "parameters": [
@@ -12193,6 +12196,7 @@
         ],
         "description": "获取一段时间内 CDN Pro 边缘服务器的带宽（单位：Mbps）。您可以通过查询参数指定时间段和协议，还可以在请求中传入 <i>filters</i> 对象进一步筛选结果。此报表数据的延迟小于两分钟。\n",
         "requestBody": {
+          "required": true,
           "content": {
             "application/json": {
               "schema": {
@@ -12280,7 +12284,7 @@
               }
             }
           },
-          "description": "请求体可包含过滤条件以自定义结果。默认包含所有加速域名的数据。"
+          "description": "请求体可包含过滤条件以自定义结果。默认包含所有加速域名的数据。请求体为必填项；如果没有需要指定的过滤条件，请发送一个空 JSON 对象（<code>{}</code>）。"
         },
         "parameters": [
           {
@@ -12810,6 +12814,7 @@
         ],
         "description": "获取一段时间内 CDN Pro 边缘服务器针对请求返回的 HTTP 状态码详情。您可以通过查询参数指定时间段、协议和粒度，以便监测该时间段内的变化，还可以在请求中传入 <i>filters</i> 对象进一步筛选结果。此报表数据的延迟最长为三十分钟。",
         "requestBody": {
+          "required": true,
           "content": {
             "application/json": {
               "schema": {
@@ -12897,7 +12902,7 @@
               }
             }
           },
-          "description": "请求体可包含过滤条件以自定义结果。默认包含所有加速域名的数据。"
+          "description": "请求体可包含过滤条件以自定义结果。默认包含所有加速域名的数据。请求体为必填项；如果没有需要指定的过滤条件，请发送一个空 JSON 对象（<code>{}</code>）。"
         },
         "parameters": [
           {
@@ -13221,6 +13226,7 @@
         ],
         "description": "获取一段时间内发往您源站服务器的请求数。您可以通过查询参数指定时间段和协议，还可以在请求中传入 <i>filters</i> 对象进一步筛选结果。此报表数据的延迟小于两分钟。",
         "requestBody": {
+          "required": true,
           "content": {
             "application/json": {
               "schema": {
@@ -13308,7 +13314,7 @@
               }
             }
           },
-          "description": "请求体可包含过滤条件以自定义结果。默认包含所有加速域名的数据。"
+          "description": "请求体可包含过滤条件以自定义结果。默认包含所有加速域名的数据。请求体为必填项；如果没有需要指定的过滤条件，请发送一个空 JSON 对象（<code>{}</code>）。"
         },
         "parameters": [
           {
@@ -13898,6 +13904,7 @@
         ],
         "description": "获取一段时间内您的源站服务器针对请求返回的 HTTP 状态码详情。您可以通过查询参数指定时间段、协议和粒度，以便监测该时间段内的变化，还可以在请求中传入 <i>filters</i> 对象进一步筛选结果。此报表数据的延迟最长为三十分钟。",
         "requestBody": {
+          "required": true,
           "content": {
             "application/json": {
               "schema": {
@@ -13985,7 +13992,7 @@
               }
             }
           },
-          "description": "请求体可包含过滤条件以自定义结果。默认包含所有加速域名的数据。"
+          "description": "请求体可包含过滤条件以自定义结果。默认包含所有加速域名的数据。请求体为必填项；如果没有需要指定的过滤条件，请发送一个空 JSON 对象（<code>{}</code>）。"
         },
         "parameters": [
           {
@@ -14384,6 +14391,7 @@
           }
         ],
         "requestBody": {
+          "required": true,
           "content": {
             "application/json": {
               "schema": {
@@ -14454,7 +14462,7 @@
               }
             }
           },
-          "description": "请求体可包含过滤条件以自定义结果。默认包含所有加速域名的数据。"
+          "description": "请求体可包含过滤条件以自定义结果。默认包含所有加速域名的数据。请求体为必填项；如果没有需要指定的过滤条件，请发送一个空 JSON 对象（<code>{}</code>）。"
         }
       }
     },
@@ -14703,6 +14711,7 @@
           }
         ],
         "requestBody": {
+          "required": true,
           "content": {
             "application/json": {
               "schema": {
@@ -14773,7 +14782,7 @@
               }
             }
           },
-          "description": "请求体可包含过滤条件以自定义结果。默认包含所有加速域名的数据。"
+          "description": "请求体可包含过滤条件以自定义结果。默认包含所有加速域名的数据。请求体为必填项；如果没有需要指定的过滤条件，请发送一个空 JSON 对象（<code>{}</code>）。"
         },
         "parameters": [
           {
@@ -15523,12 +15532,12 @@
           {
             "schema": {
               "type": "string",
+              "default": "self-only",
               "enum": [
                 "self-only",
-                "self+children",
-                "children-only"
-              ],
-              "default": "self-only"
+                "children-only",
+                "self+children"
+              ]
             },
             "in": "header",
             "name": "Report-Range",
@@ -15775,7 +15784,12 @@
           },
           {
             "schema": {
-              "type": "string"
+              "type": "string",
+              "enum": [
+                "self-only",
+                "children-only",
+                "self+children"
+              ]
             },
             "in": "header",
             "name": "Report-Range",
@@ -17119,9 +17133,23 @@
             "in": "header",
             "name": "On-Behalf-Of",
             "description": "如果您是代理商，可以使用此请求头指定子客户的 ID。"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "enum": [
+                "self-only",
+                "children-only",
+                "self+children"
+              ]
+            },
+            "in": "header",
+            "name": "Report-Range",
+            "description": "可选的请求头，代理商可用它指定是否包含子客户的数据。<table><tr><th>值</th><th>行为</th></tr><tr><td>self-only</td><td>包含调用者的加速域名。</td></tr><tr><td>children-only</td><td>仅包含子客户拥有的加速域名。</td></tr><tr><td>self+children</td><td>同时包含调用者和子客户的加速域名的数据。</td></tr></table>"
           }
         ],
         "requestBody": {
+          "required": true,
           "content": {
             "application/json": {
               "schema": {
@@ -17255,7 +17283,7 @@
               }
             }
           },
-          "description": "请求体可包含过滤条件以自定义结果。默认包含所有加速域名的数据。"
+          "description": "请求体可包含过滤条件以自定义结果。默认包含所有加速域名的数据。请求体为必填项；如果没有需要指定的过滤条件或分组方式（groupBy），请发送一个空 JSON 对象（<code>{}</code>）。"
         }
       },
       "parameters": [],
@@ -17714,6 +17742,19 @@
             "in": "header",
             "name": "On-Behalf-Of",
             "description": "如果您是代理商，可以使用此请求头指定子客户的 ID。"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "enum": [
+                "self-only",
+                "children-only",
+                "self+children"
+              ]
+            },
+            "in": "header",
+            "name": "Report-Range",
+            "description": "可选的请求头，代理商可用它指定是否包含子客户的数据。<table><tr><th>值</th><th>行为</th></tr><tr><td>self-only</td><td>包含调用者的加速域名。</td></tr><tr><td>children-only</td><td>仅包含子客户拥有的加速域名。</td></tr><tr><td>self+children</td><td>同时包含调用者和子客户的加速域名的数据。</td></tr></table>"
           }
         ]
       }
@@ -18361,12 +18402,12 @@
           {
             "schema": {
               "type": "string",
+              "default": "self-only",
               "enum": [
                 "self-only",
-                "self+children",
-                "children-only"
-              ],
-              "default": "self-only"
+                "children-only",
+                "self+children"
+              ]
             },
             "in": "header",
             "name": "Report-Range",
@@ -19324,8 +19365,8 @@
               "default": "self-only",
               "enum": [
                 "self-only",
-                "self+children",
-                "children-only"
+                "children-only",
+                "self+children"
               ]
             },
             "in": "header",
@@ -20310,9 +20351,23 @@
             "name": "type",
             "description": "指定返回数据的粒度。默认以 UTC 时间 00:00:00 作为一天的开始。如果您希望使用不同的 UTC 偏移量，可以追加 -12, -11, -10, -9, -8, -7, -6, -5, -4, -3, -2, -1, +1, +2, +3, +4, +5, +6, +7, +8, +9, +10, +11, +12, +13, +14。例如，<code>type=daily+8</code> 表示按 UTC+8 时间定义的一天。",
             "required": true
+          },
+          {
+            "schema": {
+              "type": "string",
+              "enum": [
+                "self-only",
+                "children-only",
+                "self+children"
+              ]
+            },
+            "in": "header",
+            "name": "Report-Range",
+            "description": "可选的请求头，代理商可用它指定是否包含子客户的数据。<table><tr><th>值</th><th>行为</th></tr><tr><td>self-only</td><td>包含调用者的调度域名。</td></tr><tr><td>children-only</td><td>仅包含子客户拥有的调度域名。</td></tr><tr><td>self+children</td><td>同时包含调用者和子客户的调度域名的数据。</td></tr></table>"
           }
         ],
         "requestBody": {
+          "required": true,
           "content": {
             "application/json": {
               "schema": {
@@ -20347,7 +20402,7 @@
               }
             }
           },
-          "description": "您可以选择指定调度域名，以获取这些调度域名的统计数据。如未指定，将返回您账户下所有调度域名的数据。"
+          "description": "您可以选择指定调度域名，以获取这些调度域名的统计数据。如未指定，将返回您账户下所有调度域名的数据。请求体为必填项；如果没有需要指定的过滤条件，请发送一个空 JSON 对象（<code>{}</code>）。"
         }
       },
       "parameters": []
@@ -20634,9 +20689,23 @@
             "in": "header",
             "name": "On-Behalf-Of",
             "description": "如果您是代理商，可以使用此请求头指定子客户的 ID。"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "enum": [
+                "self-only",
+                "children-only",
+                "self+children"
+              ]
+            },
+            "in": "header",
+            "name": "Report-Range",
+            "description": "可选的请求头，代理商可用它指定是否包含子客户的数据。<table><tr><th>值</th><th>行为</th></tr><tr><td>self-only</td><td>包含调用者的调度域名。</td></tr><tr><td>children-only</td><td>仅包含子客户拥有的调度域名。</td></tr><tr><td>self+children</td><td>同时包含调用者和子客户的调度域名的数据。</td></tr></table>"
           }
         ],
         "requestBody": {
+          "required": true,
           "content": {
             "application/json": {
               "schema": {
@@ -20688,7 +20757,7 @@
               }
             }
           },
-          "description": "您可以请求按调度域名细分的请求数据。"
+          "description": "您可以请求按调度域名细分的请求数据。请求体为必填项；如果没有需要指定的过滤条件或分组方式（groupBy），请发送一个空 JSON 对象（<code>{}</code>）。"
         }
       },
       "parameters": [],
@@ -20978,6 +21047,19 @@
             "in": "query",
             "name": "groupBy",
             "description": "指定 \"edgeHostnames\" 以获取每个调度域名的数据。省略则仅获取累计总数。"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "enum": [
+                "self-only",
+                "children-only",
+                "self+children"
+              ]
+            },
+            "in": "header",
+            "name": "Report-Range",
+            "description": "可选的请求头，代理商可用它指定是否包含子客户的数据。<table><tr><th>值</th><th>行为</th></tr><tr><td>self-only</td><td>包含调用者的调度域名。</td></tr><tr><td>children-only</td><td>仅包含子客户拥有的调度域名。</td></tr><tr><td>self+children</td><td>同时包含调用者和子客户的调度域名的数据。</td></tr></table>"
           }
         ]
       }
@@ -26043,8 +26125,8 @@
               "default": "self-only",
               "enum": [
                 "self-only",
-                "self+children",
-                "children-only"
+                "children-only",
+                "self+children"
               ]
             },
             "in": "header",
@@ -27274,7 +27356,12 @@
         "parameters": [
           {
             "schema": {
-              "type": "string"
+              "type": "string",
+              "enum": [
+                "self-only",
+                "children-only",
+                "self+children"
+              ]
             },
             "in": "header",
             "description": "代理商可使用此可选请求头指定是否包含子客户的数据。<table><tr><th>值</th><th>行为</th></tr><tr><td>self-only</td><td>包含调用者的加速域名。</td></tr><tr><td>children-only</td><td>仅包含子客户拥有的加速域名。</td></tr><tr><td>self+children</td><td>同时包含调用者和子客户的加速域名的数据。</td></tr></table>\n",
@@ -27333,6 +27420,7 @@
           }
         ],
         "requestBody": {
+          "required": true,
           "content": {
             "application/json": {
               "schema": {
@@ -27406,7 +27494,7 @@
               }
             }
           },
-          "description": "请求体可包含过滤条件以自定义结果。默认包含所有加速域名的数据。"
+          "description": "请求体可包含过滤条件以自定义结果。默认包含所有加速域名的数据。请求体为必填项；如果没有需要指定的过滤条件，请发送一个空 JSON 对象（<code>{}</code>）。"
         }
       }
     },
@@ -27544,7 +27632,12 @@
         "parameters": [
           {
             "schema": {
-              "type": "string"
+              "type": "string",
+              "enum": [
+                "self-only",
+                "children-only",
+                "self+children"
+              ]
             },
             "in": "header",
             "name": "Report-Range",
@@ -27603,6 +27696,7 @@
           }
         ],
         "requestBody": {
+          "required": true,
           "content": {
             "application/json": {
               "schema": {
@@ -27682,7 +27776,7 @@
               }
             }
           },
-          "description": "请求体可包含过滤条件以自定义结果。默认包含所有加速域名的数据。"
+          "description": "请求体可包含过滤条件以自定义结果。默认包含所有加速域名的数据。请求体为必填项；如果没有需要指定的过滤条件，请发送一个空 JSON 对象（<code>{}</code>）。"
         }
       }
     },
@@ -29080,7 +29174,12 @@
         "parameters": [
           {
             "schema": {
-              "type": "string"
+              "type": "string",
+              "enum": [
+                "self-only",
+                "children-only",
+                "self+children"
+              ]
             },
             "in": "header",
             "name": "Report-Range",
@@ -29141,6 +29240,7 @@
         ],
         "description": "获取处理您内容请求所使用的 CPU 时间（单位：秒）。",
         "requestBody": {
+          "required": true,
           "content": {
             "application/json": {
               "schema": {
@@ -29216,7 +29316,7 @@
               }
             }
           },
-          "description": "请求体可包含过滤条件以自定义结果。默认包含所有加速域名和节点组的数据。"
+          "description": "请求体可包含过滤条件以自定义结果。默认包含所有加速域名和节点组的数据。请求体为必填项；如果没有需要指定的过滤条件，请发送一个空 JSON 对象（<code>{}</code>）。"
         }
       }
     },
@@ -29416,7 +29516,12 @@
         "parameters": [
           {
             "schema": {
-              "type": "string"
+              "type": "string",
+              "enum": [
+                "self-only",
+                "children-only",
+                "self+children"
+              ]
             },
             "in": "header",
             "name": "Report-Range",
@@ -29477,6 +29582,7 @@
         ],
         "description": "获取您的加速内容在 CDN Pro 边缘服务器与客户端之间的平均往返时延（RTT）。该值以微秒为单位，为每个时间段内所有已测量请求的平均值。",
         "requestBody": {
+          "required": true,
           "content": {
             "application/json": {
               "schema": {
@@ -29524,7 +29630,7 @@
               }
             }
           },
-          "description": "请求体可包含过滤条件以自定义结果。默认包含所有加速域名的数据。"
+          "description": "请求体可包含过滤条件以自定义结果。默认包含所有加速域名的数据。请求体为必填项；如果没有需要指定的过滤条件，请发送一个空 JSON 对象（<code>{}</code>）。"
         }
       }
     },
@@ -30197,8 +30303,8 @@
               "default": "self-only",
               "enum": [
                 "self-only",
-                "self+children",
-                "children-only"
+                "children-only",
+                "self+children"
               ]
             },
             "in": "header",
@@ -30273,7 +30379,7 @@
                         ]
                       }
                     },
-                    "metadata": {
+                    "metaData": {
                       "type": "object",
                       "description": "预取请求状态的详细信息。",
                       "properties": {
@@ -31855,9 +31961,23 @@
             "in": "header",
             "name": "On-Behalf-Of",
             "description": "如果您是代理商，可以使用此请求头指定子客户的 ID。"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "enum": [
+                "self-only",
+                "children-only",
+                "self+children"
+              ]
+            },
+            "in": "header",
+            "name": "Report-Range",
+            "description": "可选的请求头，代理商可用它指定是否包含子客户的数据。<table><tr><th>值</th><th>行为</th></tr><tr><td>self-only</td><td>包含调用者的加速域名。</td></tr><tr><td>children-only</td><td>仅包含子客户拥有的加速域名。</td></tr><tr><td>self+children</td><td>同时包含调用者和子客户的加速域名的数据。</td></tr></table>"
           }
         ],
         "requestBody": {
+          "required": true,
           "content": {
             "application/json": {
               "schema": {
@@ -31992,7 +32112,7 @@
               }
             }
           },
-          "description": "请求体可包含过滤条件以自定义结果。默认包含所有加速域名的数据。"
+          "description": "请求体可包含过滤条件以自定义结果。默认包含所有加速域名的数据。请求体为必填项；如果没有需要指定的过滤条件或分组方式（groupBy），请发送一个空 JSON 对象（<code>{}</code>）。"
         }
       },
       "get": {
@@ -32176,6 +32296,19 @@
             "in": "query",
             "name": "groupBy",
             "description": "您可以使用 'hostnames'、'serverGroups'、'customerIds'、'propertyHostnames'、'propertyIds' 和 'legacyTypes' 中最多两个的任意组合对结果进行分组，方法是指定以逗号分隔的关键字列表。"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "enum": [
+                "self-only",
+                "children-only",
+                "self+children"
+              ]
+            },
+            "in": "header",
+            "name": "Report-Range",
+            "description": "可选的请求头，代理商可用它指定是否包含子客户的数据。<table><tr><th>值</th><th>行为</th></tr><tr><td>self-only</td><td>包含调用者的加速域名。</td></tr><tr><td>children-only</td><td>仅包含子客户拥有的加速域名。</td></tr><tr><td>self+children</td><td>同时包含调用者和子客户的加速域名的数据。</td></tr></table>"
           }
         ],
         "tags": [
@@ -32355,12 +32488,12 @@
           {
             "schema": {
               "type": "string",
+              "default": "self-only",
               "enum": [
                 "self-only",
-                "self+children",
-                "children-only"
-              ],
-              "default": "self-only"
+                "children-only",
+                "self+children"
+              ]
             },
             "in": "header",
             "name": "Report-Range",
@@ -33248,7 +33381,12 @@
           },
           {
             "schema": {
-              "type": "string"
+              "type": "string",
+              "enum": [
+                "self-only",
+                "children-only",
+                "self+children"
+              ]
             },
             "in": "header",
             "name": "Report-Range",
@@ -34089,7 +34227,12 @@
           },
           {
             "schema": {
-              "type": "string"
+              "type": "string",
+              "enum": [
+                "self-only",
+                "children-only",
+                "self+children"
+              ]
             },
             "in": "header",
             "name": "Report-Range",
@@ -34203,6 +34346,7 @@
           "Log Configuration Management"
         ],
         "requestBody": {
+          "required": true,
           "content": {
             "application/json": {
               "schema": {
@@ -34269,7 +34413,17 @@
             }
           },
           "description": "请求体描述您所需的日志格式。"
-        }
+        },
+        "parameters": [
+          {
+            "schema": {
+              "type": "string"
+            },
+            "in": "header",
+            "name": "On-Behalf-Of",
+            "description": "如果您是代理商，可以使用此请求头指定子客户的 ID。"
+          }
+        ]
       }
     },
     "/cdn/report/logConfigs/{id}": {
@@ -34954,6 +35108,7 @@
         ],
         "description": "获取您已部署的加速项目中一个或多个加速域名的请求访问日志。 这些日志包含 2 小时或更早之前的请求数据。默认情况下，仅可获取过去 14 天内的日志，日志按时段拆分为多个文件，每个文件覆盖一天中的一段时间。\n\n要获取某个加速域名的日志，您必须先<a href=\"/apidocs/log-configuration-management/post-cdn-report-logconfigs\">创建适用于该加速域名的日志配置</a>，以指定日志格式。 只有在适用的日志配置创建之后对您内容发起的请求才会被记录，否则将没有可下载的日志。\n\n例如，假设您定义的日志配置格式如下：\n<br/>\n<pre>\n%cltip %rmtuser [%utctime] \"%method %url %protocol\" %statuscode %rspsize \"%referer\" \"%ua\" %rsptime\n</pre>\n\n本 API 将返回可用日志的列表，例如：\n\n<pre>\n{\n  \"logs\":[\n          {\n          \"dateFrom\":\"2024-03-21T00:00:00Z\",\n          \"dateTo\":\"2024-03-21T00:29:59Z\",\n          \"fileSize\":105878,          \"logUrl\":\"https://logdcenter.chinanetcenter.com/logd/v2/download/0621c8fc87ba5d548ab0a878ff6f077351d082ecdf60cbd6d60e98?traceId=ac6d696c657765625f74657374cf0000018e604202d8cd1e39\",\n          \"hostname\":\"mydomain.domain.info\"\n          }\n        ]\n}\n</pre>\n\nlogUrl 字段包含一个 URL，指向经过 gzip 压缩的日志文件，文件由如下格式的行组成：<br/>\n<pre>\n9.8.7.6 - [21/Mar/2024:19:59:57 +0000] \"GET http://mydomain.domain.info/i/js/tab.js HTTP/1.1\" 304 529 \"http://mydomain.domain.info/?q=downloads\" \"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/95.0.4638.54 Safari/537.36\" 76\n</pre>\n\n该 URL 的有效期为 24 小时。如果之后需要再次下载日志，您必须重新调用本 API 以获取新的 URL。\n",
         "requestBody": {
+          "required": true,
           "content": {
             "application/json": {
               "schema": {
@@ -34988,7 +35143,7 @@
               }
             }
           },
-          "description": "指定您需要获取哪些加速域名的日志。"
+          "description": "指定您需要获取哪些加速域名的日志。请求体为必填项；如果没有需要指定的过滤条件，请发送一个空 JSON 对象（<code>{}</code>）。"
         }
       },
       "get": {
@@ -35408,9 +35563,23 @@
             "in": "query",
             "name": "scheme",
             "description": "将结果限定为指定的协议（scheme）。默认返回全部流量。"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "enum": [
+                "self-only",
+                "children-only",
+                "self+children"
+              ]
+            },
+            "in": "header",
+            "name": "Report-Range",
+            "description": "可选的请求头，代理商可用它指定是否包含子客户的数据。<table><tr><th>值</th><th>行为</th></tr><tr><td>self-only</td><td>包含调用者的加速域名。</td></tr><tr><td>children-only</td><td>仅包含子客户拥有的加速域名。</td></tr><tr><td>self+children</td><td>同时包含调用者和子客户的加速域名的数据。</td></tr></table>"
           }
         ],
         "requestBody": {
+          "required": true,
           "content": {
             "application/json": {
               "schema": {
@@ -35544,7 +35713,7 @@
               }
             }
           },
-          "description": "请求体可包含过滤条件以自定义结果。默认包含所有加速域名的数据。"
+          "description": "请求体可包含过滤条件以自定义结果。默认包含所有加速域名的数据。请求体为必填项；如果没有需要指定的过滤条件或分组方式（groupBy），请发送一个空 JSON 对象（<code>{}</code>）。"
         }
       },
       "get": {
@@ -35757,6 +35926,19 @@
             "in": "query",
             "name": "groupBy",
             "description": "您可以通过指定以逗号分隔的关键字列表，使用 'hostnames'、'serverGroups'、'customerIds'、' propertyHostnames' 和 'legacyTypes' 中最多两项的任意组合对结果进行分组。只有代理商可以指定 'customerIds'。"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "enum": [
+                "self-only",
+                "children-only",
+                "self+children"
+              ]
+            },
+            "in": "header",
+            "name": "Report-Range",
+            "description": "可选的请求头，代理商可用它指定是否包含子客户的数据。<table><tr><th>值</th><th>行为</th></tr><tr><td>self-only</td><td>包含调用者的加速域名。</td></tr><tr><td>children-only</td><td>仅包含子客户拥有的加速域名。</td></tr><tr><td>self+children</td><td>同时包含调用者和子客户的加速域名的数据。</td></tr></table>"
           }
         ]
       }
@@ -35982,9 +36164,23 @@
             "in": "header",
             "name": "On-Behalf-Of",
             "description": "如果您是代理商，可以使用此请求头指定子客户的 ID。"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "enum": [
+                "self-only",
+                "children-only",
+                "self+children"
+              ]
+            },
+            "in": "header",
+            "name": "Report-Range",
+            "description": "可选的请求头，代理商可用它指定是否包含子客户的数据。<table><tr><th>值</th><th>行为</th></tr><tr><td>self-only</td><td>包含调用者的加速域名。</td></tr><tr><td>children-only</td><td>仅包含子客户拥有的加速域名。</td></tr><tr><td>self+children</td><td>同时包含调用者和子客户的加速域名的数据。</td></tr></table>"
           }
         ],
         "requestBody": {
+          "required": true,
           "content": {
             "application/json": {
               "schema": {
@@ -36091,7 +36287,7 @@
               }
             }
           },
-          "description": "请求体可以包含用于自定义结果的选项。"
+          "description": "请求体可以包含用于自定义结果的选项。请求体为必填项；如果没有需要指定的过滤条件或分组方式（groupBy），请发送一个空 JSON 对象（<code>{}</code>）。"
         }
       },
       "get": {
@@ -36284,6 +36480,19 @@
             "in": "query",
             "name": "groupBy",
             "description": "您可以通过指定以逗号分隔的关键字列表，使用 'hostnames'、'serverGroups'、'customerIds' 和 'propertyHostnames' 中最多两项的任意组合对结果进行分组。只有代理商可以指定 'customerIds'。"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "enum": [
+                "self-only",
+                "children-only",
+                "self+children"
+              ]
+            },
+            "in": "header",
+            "name": "Report-Range",
+            "description": "可选的请求头，代理商可用它指定是否包含子客户的数据。<table><tr><th>值</th><th>行为</th></tr><tr><td>self-only</td><td>包含调用者的加速域名。</td></tr><tr><td>children-only</td><td>仅包含子客户拥有的加速域名。</td></tr><tr><td>self+children</td><td>同时包含调用者和子客户的加速域名的数据。</td></tr></table>"
           }
         ]
       }
@@ -36675,9 +36884,23 @@
             "in": "header",
             "name": "On-Behalf-Of",
             "description": "如果您是代理商，可以使用此请求头指定子客户的 ID。"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "enum": [
+                "self-only",
+                "children-only",
+                "self+children"
+              ]
+            },
+            "in": "header",
+            "name": "Report-Range",
+            "description": "可选的请求头，代理商可用它指定是否包含子客户的数据。<table><tr><th>值</th><th>行为</th></tr><tr><td>self-only</td><td>包含调用者的加速域名。</td></tr><tr><td>children-only</td><td>仅包含子客户拥有的加速域名。</td></tr><tr><td>self+children</td><td>同时包含调用者和子客户的加速域名的数据。</td></tr></table>"
           }
         ],
         "requestBody": {
+          "required": true,
           "content": {
             "application/json": {
               "schema": {
@@ -36784,7 +37007,7 @@
               }
             }
           },
-          "description": "请求体可以包含用于筛选和分组结果的选项。"
+          "description": "请求体可以包含用于筛选和分组结果的选项。请求体为必填项；如果没有需要指定的过滤条件或分组方式（groupBy），请发送一个空 JSON 对象（<code>{}</code>）。"
         }
       },
       "get": {
@@ -36977,6 +37200,19 @@
             "in": "query",
             "name": "groupBy",
             "description": "您可以通过指定以逗号分隔的关键字列表，使用 'hostnames'、'serverGroups'、'customerIds' 和 'propertyHostnames' 中最多两项的任意组合对结果进行分组。只有代理商可以指定 'customerIds'。"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "enum": [
+                "self-only",
+                "children-only",
+                "self+children"
+              ]
+            },
+            "in": "header",
+            "name": "Report-Range",
+            "description": "可选的请求头，代理商可用它指定是否包含子客户的数据。<table><tr><th>值</th><th>行为</th></tr><tr><td>self-only</td><td>包含调用者的加速域名。</td></tr><tr><td>children-only</td><td>仅包含子客户拥有的加速域名。</td></tr><tr><td>self+children</td><td>同时包含调用者和子客户的加速域名的数据。</td></tr></table>"
           }
         ]
       }
@@ -37192,9 +37428,23 @@
             "in": "header",
             "name": "On-Behalf-Of",
             "description": "如果您是代理商，可以使用此请求头指定子客户的 ID。"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "enum": [
+                "self-only",
+                "children-only",
+                "self+children"
+              ]
+            },
+            "in": "header",
+            "name": "Report-Range",
+            "description": "可选的请求头，代理商可用它指定是否包含子客户的数据。<table><tr><th>值</th><th>行为</th></tr><tr><td>self-only</td><td>包含调用者的加速域名。</td></tr><tr><td>children-only</td><td>仅包含子客户拥有的加速域名。</td></tr><tr><td>self+children</td><td>同时包含调用者和子客户的加速域名的数据。</td></tr></table>"
           }
         ],
         "requestBody": {
+          "required": true,
           "content": {
             "application/json": {
               "schema": {
@@ -37295,7 +37545,7 @@
               }
             }
           },
-          "description": "请求体可包含过滤条件以自定义结果。默认包含所有加速域名的数据。"
+          "description": "请求体可包含过滤条件以自定义结果。默认包含所有加速域名的数据。请求体为必填项；如果没有需要指定的过滤条件或分组方式（groupBy），请发送一个空 JSON 对象（<code>{}</code>）。"
         }
       },
       "parameters": [],
@@ -37511,6 +37761,19 @@
             "in": "header",
             "name": "On-Behalf-Of",
             "description": "如果您是代理商，可以使用此请求头指定子客户的 ID。"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "enum": [
+                "self-only",
+                "children-only",
+                "self+children"
+              ]
+            },
+            "in": "header",
+            "name": "Report-Range",
+            "description": "可选的请求头，代理商可用它指定是否包含子客户的数据。<table><tr><th>值</th><th>行为</th></tr><tr><td>self-only</td><td>包含调用者的加速域名。</td></tr><tr><td>children-only</td><td>仅包含子客户拥有的加速域名。</td></tr><tr><td>self+children</td><td>同时包含调用者和子客户的加速域名的数据。</td></tr></table>"
           }
         ]
       }
@@ -38007,6 +38270,14 @@
             "in": "query",
             "name": "search",
             "description": "search 参数的值将与日志汇聚点的 name、description 和 destinationURL 字段进行匹配。支持部分匹配。"
+          },
+          {
+            "schema": {
+              "type": "string"
+            },
+            "in": "header",
+            "name": "On-Behalf-Of",
+            "description": "如果您是代理商，可以使用此请求头指定子客户的 ID。"
           }
         ]
       },
@@ -38237,7 +38508,17 @@
             }
           },
           "description": "请求体定义了汇聚点的参数。"
-        }
+        },
+        "parameters": [
+          {
+            "schema": {
+              "type": "string"
+            },
+            "in": "header",
+            "name": "On-Behalf-Of",
+            "description": "如果您是代理商，可以使用此请求头指定子客户的 ID。"
+          }
+        ]
       }
     },
     "/cdn/logAggregationPoints/{id}": {
@@ -38437,7 +38718,16 @@
           }
         ],
         "description": "使用本 API 获取日志汇聚点的详情。",
-        "parameters": []
+        "parameters": [
+          {
+            "schema": {
+              "type": "string"
+            },
+            "in": "header",
+            "name": "On-Behalf-Of",
+            "description": "如果您是代理商，可以使用此请求头指定子客户的 ID。"
+          }
+        ]
       },
       "delete": {
         "summary": "删除日志汇聚点",
@@ -38483,7 +38773,17 @@
             "source": "./cdnapi.sh DELETE /logAggregationPoints/12\n"
           }
         ],
-        "description": "使用本 API 删除日志汇聚点。"
+        "description": "使用本 API 删除日志汇聚点。",
+        "parameters": [
+          {
+            "schema": {
+              "type": "string"
+            },
+            "in": "header",
+            "name": "On-Behalf-Of",
+            "description": "如果您是代理商，可以使用此请求头指定子客户的 ID。"
+          }
+        ]
       },
       "patch": {
         "summary": "修改日志汇聚点",
@@ -38688,6 +38988,14 @@
             "in": "header",
             "name": "If-Unmodified-Since",
             "description": "资源预期的最后修改日期和时间，采用 RFC 1123 格式。如果资源在此日期之后被修改，服务器将以 412 响应拒绝该请求。"
+          },
+          {
+            "schema": {
+              "type": "string"
+            },
+            "in": "header",
+            "name": "On-Behalf-Of",
+            "description": "如果您是代理商，可以使用此请求头指定子客户的 ID。"
           }
         ]
       }
@@ -39067,6 +39375,7 @@
           }
         ],
         "requestBody": {
+          "required": true,
           "content": {
             "application/json": {
               "schema": {
@@ -39110,7 +39419,7 @@
               }
             }
           },
-          "description": "请求体可包含过滤条件以自定义结果。默认包含所有加速域名的数据。"
+          "description": "请求体可包含过滤条件以自定义结果。默认包含所有加速域名的数据。请求体为必填项；如果没有需要指定的过滤条件，请发送一个空 JSON 对象（<code>{}</code>）。"
         }
       }
     },
@@ -39362,6 +39671,7 @@
           }
         ],
         "requestBody": {
+          "required": true,
           "content": {
             "application/json": {
               "schema": {
@@ -39399,7 +39709,7 @@
               }
             }
           },
-          "description": "请求体可包含过滤条件以自定义结果。默认包含所有加速域名的数据。"
+          "description": "请求体可包含过滤条件以自定义结果。默认包含所有加速域名的数据。请求体为必填项；如果没有需要指定的过滤条件，请发送一个空 JSON 对象（<code>{}</code>）。"
         }
       }
     },
@@ -39682,7 +39992,12 @@
           },
           {
             "schema": {
-              "type": "string"
+              "type": "string",
+              "enum": [
+                "self-only",
+                "children-only",
+                "self+children"
+              ]
             },
             "in": "header",
             "name": "Report-Range",
@@ -39690,6 +40005,7 @@
           }
         ],
         "requestBody": {
+          "required": true,
           "content": {
             "application/json": {
               "schema": {
@@ -39762,7 +40078,7 @@
               }
             }
           },
-          "description": "请求体可包含过滤条件以自定义结果。默认包含所有加速域名的数据。"
+          "description": "请求体可包含过滤条件以自定义结果。默认包含所有加速域名的数据。请求体为必填项；如果没有需要指定的过滤条件或分组方式（groupBy），请发送一个空 JSON 对象（<code>{}</code>）。"
         }
       },
       "parameters": [],
@@ -40042,7 +40358,12 @@
           },
           {
             "schema": {
-              "type": "string"
+              "type": "string",
+              "enum": [
+                "self-only",
+                "children-only",
+                "self+children"
+              ]
             },
             "in": "header",
             "name": "Report-Range",
@@ -40254,7 +40575,12 @@
           },
           {
             "schema": {
-              "type": "string"
+              "type": "string",
+              "enum": [
+                "self-only",
+                "children-only",
+                "self+children"
+              ]
             },
             "in": "header",
             "name": "Report-Range",
@@ -40262,6 +40588,7 @@
           }
         ],
         "requestBody": {
+          "required": true,
           "content": {
             "application/json": {
               "schema": {
@@ -40327,7 +40654,7 @@
               }
             }
           },
-          "description": "请求体可包含过滤条件以自定义结果。默认包含所有加速域名的数据。"
+          "description": "请求体可包含过滤条件以自定义结果。默认包含所有加速域名的数据。请求体为必填项；如果没有需要指定的过滤条件或分组方式（groupBy），请发送一个空 JSON 对象（<code>{}</code>）。"
         }
       },
       "get": {
@@ -40379,7 +40706,12 @@
           },
           {
             "schema": {
-              "type": "string"
+              "type": "string",
+              "enum": [
+                "self-only",
+                "children-only",
+                "self+children"
+              ]
             },
             "in": "header",
             "name": "Report-Range",
@@ -40891,7 +41223,8 @@
         "parameters": [
           {
             "schema": {
-              "type": "string"
+              "type": "string",
+              "format": "date-time"
             },
             "in": "query",
             "name": "startdate",
@@ -40900,7 +41233,8 @@
           },
           {
             "schema": {
-              "type": "string"
+              "type": "string",
+              "format": "date-time"
             },
             "in": "query",
             "name": "enddate",
