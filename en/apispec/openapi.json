@@ -8425,7 +8425,17 @@
         "tags": [
           "Certificate Management"
         ],
-        "description": "This endpoint can be used to delete the latest version of a certificate if it was never deployed before. The version number will be reused the next time the certificate is <a href=\"/apidocs/certificate-management/updatecertificate\">updated to a new version</a>."
+        "description": "This endpoint can be used to delete the latest version of a certificate if it was never deployed before. The version number will be reused the next time the certificate is <a href=\"/apidocs/certificate-management/updatecertificate\">updated to a new version</a>.",
+        "parameters": [
+          {
+            "schema": {
+              "type": "string"
+            },
+            "in": "header",
+            "name": "On-Behalf-Of",
+            "description": "If you are a reseller, you can use this header to specify the ID of a child customer."
+          }
+        ]
       }
     },
     "/cdn/certificates/{certificateID}/versions/latest": {
@@ -15200,7 +15210,17 @@
             }
           },
           "description": "The request body is used to specify the files and directories to purge, the type of purge to perform, and the affected environment. To ensure that all variations of a file are purged, place the URL into the <i>dirUrls</i> list. If you are a reseller, you can help purge a child customer's files or directories using this API.\n"
-        }
+        },
+        "parameters": [
+          {
+            "schema": {
+              "type": "string"
+            },
+            "in": "header",
+            "name": "On-Behalf-Of",
+            "description": "If you are a reseller, you can use this header to specify the ID of a child customer."
+          }
+        ]
       },
       "get": {
         "summary": "Get list of purge requests",
