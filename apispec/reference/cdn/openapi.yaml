@@ -1862,8 +1862,8 @@ paths:
             default: self-only
             enum:
               - self-only
-              - self+children
               - children-only
+              - self+children
           in: header
           name: Report-Range
           description: An optional header that resellers can use to specify whether to include data from children customers. <table><tr><th>Value</th><th>Behavior</th></tr><tr><td>self-only</td><td>Include properties of the caller.</td></tr><tr><td>children-only</td><td>Include properties of children customers only.</td></tr><tr><td>self+children</td><td>Include properties of both the caller and children customers.</td></tr></table>
@@ -2225,11 +2225,11 @@ paths:
           description: 'Specify <i>true</i> to obtain a list of edge hostnames flagged for use with hostnames that have a Beian license, allowing them to be served by servers in mainland China. Specify <i>false</i> to retrieve only those edge hostnames without the Beian flag. By default, all edge hostnames are returned.'
         - schema:
             type: string
+            default: self-only
             enum:
               - self-only
-              - self+children
               - children-only
-            default: self-only
+              - self+children
           in: header
           name: Report-Range
           description: An optional header that resellers can use to specify whether to include data from children customers. <table><tr><th>Value</th><th>Behavior</th></tr><tr><td>self-only</td><td>Include edge hostnames of the caller.</td></tr><tr><td>children-only</td><td>Include edge hostnames of children customers only.</td></tr><tr><td>self+children</td><td>Include edge hostnames of both the caller and children customers.</td></tr></table>
@@ -2682,8 +2682,8 @@ paths:
             default: self-only
             enum:
               - self-only
-              - self+children
               - children-only
+              - self+children
           in: header
           name: Report-Range
           description: An optional header that resellers can use to specify whether to include data from children customers. <table><tr><th>Value</th><th>Behavior</th></tr><tr><td>self-only</td><td>Include certificates owned by or shared with the caller.</td></tr><tr><td>children-only</td><td>Include certificates owned by or shared with children customers only.</td></tr><tr><td>self+children</td><td>Include certificates owned by or shared with the caller or children customers.</td></tr></table>
@@ -3821,11 +3821,11 @@ paths:
           description: Enter an RFC 3339 format date to return validation tasks which were submitted no later than this date.
         - schema:
             type: string
+            default: self-only
             enum:
               - self-only
-              - self+children
               - children-only
-            default: self-only
+              - self+children
           in: header
           name: Report-Range
           description: An optional header that resellers can use to specify whether to include data from children customers. <table><tr><th>Value</th><th>Behavior</th></tr><tr><td>self-only</td><td>Include validation tasks of the caller.</td></tr><tr><td>children-only</td><td>Include validation tasks of children customers only.</td></tr><tr><td>self+children</td><td>Include validation tasks of both the caller and children customers.</td></tr></table>
@@ -4257,11 +4257,11 @@ paths:
           description: Enter an RFC 3339 format date to return deployments which were submitted no later than this date.
         - schema:
             type: string
+            default: self-only
             enum:
               - self-only
-              - self+children
               - children-only
-            default: self-only
+              - self+children
           in: header
           name: Report-Range
           description: An optional header that resellers can use to specify whether to include data from children customers. <table><tr><th>Value</th><th>Behavior</th></tr><tr><td>self-only</td><td>Include deployment tasks of the caller.</td></tr><tr><td>children-only</td><td>Include deployment tasks of children customers only</td></tr><tr><td>self+children</td><td>Include deployment tasks of both the caller and children customers.</td></tr></table>
@@ -4751,11 +4751,11 @@ paths:
           description: 'If you are a reseller, you can use this header to specify the ID of a child customer.'
         - schema:
             type: string
+            default: self-only
             enum:
               - self-only
-              - self+children
               - children-only
-            default: self-only
+              - self+children
           in: header
           name: Report-Range
           description: An optional header that resellers can use to specify whether to include data from children customers. <table><tr><th>Value</th><th>Behavior</th></tr><tr><td>self-only</td><td>Include hostnames of the caller.</td></tr><tr><td>children-only</td><td>Include hostnames of children customers only.</td></tr><tr><td>self+children</td><td>Include hostnames of both the caller and children customers.</td></tr></table>
@@ -7072,11 +7072,11 @@ paths:
           description: 'A decimal value indicating the maximum success rate of purge requests to return. By default, all are returned.'
         - schema:
             type: string
+            default: self-only
             enum:
               - self-only
-              - self+children
               - children-only
-            default: self-only
+              - self+children
           in: header
           name: Report-Range
           description: An optional header that resellers can use to specify whether to include data from children customers. <table><tr><th>Value</th><th>Behavior</th></tr><tr><td>self-only</td><td>Include purge requests by the caller only.</td></tr><tr><td>children-only</td><td>Include purge requests by children customers only.</td></tr><tr><td>self+children</td><td>Include purge requests by both the caller and children customers.</td></tr></table>
@@ -7194,6 +7194,10 @@ paths:
           description: Maximum number of annotations to return.
         - schema:
             type: string
+            enum:
+              - self-only
+              - children-only
+              - self+children
           in: header
           name: Report-Range
           description: An optional header that resellers can use to specify whether to include annotations from children customers. <table><tr><th>Value</th><th>Behavior</th></tr><tr><td>self-only</td><td>Include annotations from the caller.</td></tr><tr><td>children-only</td><td>Only annotations owned by children customers will be included.</td></tr><tr><td>self+children</td><td>Include annotations of both the caller and children customers.</td></tr></table>
@@ -7990,6 +7994,10 @@ paths:
           description: 'If you are a reseller, you can use this header to specify the ID of a child customer.'
         - schema:
             type: string
+            enum:
+              - self-only
+              - children-only
+              - self+children
           in: header
           name: Report-Range
           description: An optional header that resellers can use to specify whether to include data from children customers. <table><tr><th>Value</th><th>Behavior</th></tr><tr><td>self-only</td><td>Include hostnames from the caller.</td></tr><tr><td>children-only</td><td>Only hostnames owned by children customers will be included.</td></tr><tr><td>self+children</td><td>Include data from hostnames of both the caller and children customers.</td></tr></table>
@@ -8260,6 +8268,10 @@ paths:
           description: 'If you are a reseller, you can use this header to specify the ID of a child customer.'
         - schema:
             type: string
+            enum:
+              - self-only
+              - children-only
+              - self+children
           in: header
           name: Report-Range
           description: An optional header that resellers can use to specify whether to include data from children customers. <table><tr><th>Value</th><th>Behavior</th></tr><tr><td>self-only</td><td>Include hostnames from the caller.</td></tr><tr><td>children-only</td><td>Only hostnames owned by children customers will be included.</td></tr><tr><td>self+children</td><td>Include data from hostnames of both the caller and children customers.</td></tr></table>
@@ -8641,11 +8653,11 @@ paths:
           description: 'Filter users by status.  An account can be <i>active</i>, which means login is allowed; <i>pending</i>, which means the user has been invited to use the portal but has not completed setting up an account; or <i>suspended</i>, which prevents logins.'
         - schema:
             type: string
+            default: self-only
             enum:
               - self-only
-              - self+children
               - children-only
-            default: self-only
+              - self+children
           in: header
           name: Report-Range
           description: An optional header that resellers can use to specify whether to include data from children customers. <table><tr><th>Value</th><th>Behavior</th></tr><tr><td>self-only</td><td>Include accounts of the caller.</td></tr><tr><td>children-only</td><td>Include  accounts of children customers only.</td></tr><tr><td>self+children</td><td>Include accounts of both the caller and children customers.</td></tr></table>
@@ -9309,8 +9321,8 @@ paths:
             default: self-only
             enum:
               - self-only
-              - self+children
               - children-only
+              - self+children
           in: header
           name: Report-Range
           description: An optional header that resellers can use to specify whether to include data from children customers. <table><tr><th>Value</th><th>Behavior</th></tr><tr><td>self-only</td><td>Include API accounts of the caller.</td></tr><tr><td>children-only</td><td>Include API accounts of children customers only.</td></tr><tr><td>self+children</td><td>Include API accounts of both the caller and children customers.</td></tr></table>
@@ -9820,6 +9832,10 @@ paths:
           required: true
         - schema:
             type: string
+            enum:
+              - self-only
+              - children-only
+              - self+children
           in: header
           name: Report-Range
           description: An optional header that resellers can use to specify whether to include data from children customers. <table><tr><th>Value</th><th>Behavior</th></tr><tr><td>self-only</td><td>Include edge hostnames from the caller.</td></tr><tr><td>children-only</td><td>Only edge hostnames owned by children customers will be included.</td></tr><tr><td>self+children</td><td>Include data from edge hostnames of both the caller and children customers.</td></tr></table>
@@ -9954,6 +9970,10 @@ paths:
           description: 'If you are a reseller, you can use this header to specify the ID of a child customer.'
         - schema:
             type: string
+            enum:
+              - self-only
+              - children-only
+              - self+children
           in: header
           name: Report-Range
           description: An optional header that resellers can use to specify whether to include data from children customers. <table><tr><th>Value</th><th>Behavior</th></tr><tr><td>self-only</td><td>Include edge hostnames from the caller.</td></tr><tr><td>children-only</td><td>Only edge hostnames owned by children customers will be included.</td></tr><tr><td>self+children</td><td>Include data from edge hostnames of both the caller and children customers.</td></tr></table>
@@ -10102,6 +10122,10 @@ paths:
           description: Specify "edgeHostnames" to get data for each edge hostname. Omit to get only a cumulative total.
         - schema:
             type: string
+            enum:
+              - self-only
+              - children-only
+              - self+children
           in: header
           name: Report-Range
           description: An optional header that resellers can use to specify whether to include data from children customers. <table><tr><th>Value</th><th>Behavior</th></tr><tr><td>self-only</td><td>Include edge hostnames from the caller.</td></tr><tr><td>children-only</td><td>Only edge hostnames owned by children customers will be included.</td></tr><tr><td>self+children</td><td>Include data from edge hostnames of both the caller and children customers.</td></tr></table>
@@ -12707,8 +12731,8 @@ paths:
             default: self-only
             enum:
               - self-only
-              - self+children
               - children-only
+              - self+children
           in: header
           name: Report-Range
           description: An optional header that resellers can use to specify whether to include data from children customers. <table><tr><th>Value</th><th>Behavior</th></tr><tr><td>self-only</td><td>Return service quota of the caller only.</td></tr><tr><td>children-only</td><td>Include service quotas of children customers only.</td></tr><tr><td>self+children</td><td>Include service quotas of both the caller and children customers.</td></tr></table>
@@ -13094,6 +13118,10 @@ paths:
       parameters:
         - schema:
             type: string
+            enum:
+              - self-only
+              - children-only
+              - self+children
           in: header
           description: |
             An optional header that resellers can use to specify whether to include data from children customers. <table><tr><th>Value</th><th>Behavior</th></tr><tr><td>self-only</td><td>Include hostnames from the caller.</td></tr><tr><td>children-only</td><td>Only hostnames owned by children customers will be included.</td></tr><tr><td>self+children</td><td>Include data from hostnames of both the caller and children customers.</td></tr></table>
@@ -13279,6 +13307,10 @@ paths:
       parameters:
         - schema:
             type: string
+            enum:
+              - self-only
+              - children-only
+              - self+children
           in: header
           name: Report-Range
           description: |
@@ -13677,6 +13709,10 @@ paths:
       parameters:
         - schema:
             type: string
+            enum:
+              - self-only
+              - children-only
+              - self+children
           in: header
           name: Report-Range
           description: An optional header that resellers can use to specify whether to include data from children customers. <table><tr><th>Value</th><th>Behavior</th></tr><tr><td>self-only</td><td>Include hostnames from the caller.</td></tr><tr><td>children-only</td><td>Only hostnames owned by children customers will be included.</td></tr><tr><td>self+children</td><td>Include data from hostnames of both the caller and children customers.</td></tr></table>
@@ -13830,6 +13866,10 @@ paths:
       parameters:
         - schema:
             type: string
+            enum:
+              - self-only
+              - children-only
+              - self+children
           in: header
           name: Report-Range
           description: An optional header that resellers can use to specify whether to include data from children customers. <table><tr><th>Value</th><th>Behavior</th></tr><tr><td>self-only</td><td>Include hostnames from the caller.</td></tr><tr><td>children-only</td><td>Only hostnames owned by children customers will be included.</td></tr><tr><td>self+children</td><td>Include data from hostnames of both the caller and children customers.</td></tr></table>
@@ -14367,8 +14407,8 @@ paths:
             default: self-only
             enum:
               - self-only
-              - self+children
               - children-only
+              - self+children
           in: header
           name: Report-Range
           description: An optional header that resellers can use to specify whether to include data from children customers. <table><tr><th>Value</th><th>Behavior</th></tr><tr><td>self-only</td><td>Include prefetch requests by the caller only.</td></tr><tr><td>children-only</td><td>Include prefetch requests by children customers only.</td></tr><tr><td>self+children</td><td>Include prefetch requests by both the caller and children customers.</td></tr></table>
@@ -15496,6 +15536,10 @@ paths:
           description: 'If you are a reseller, you can use this header to specify the ID of a child customer.'
         - schema:
             type: string
+            enum:
+              - self-only
+              - children-only
+              - self+children
           in: header
           name: Report-Range
           description: An optional header that resellers can use to specify whether to include data from children customers. <table><tr><th>Value</th><th>Behavior</th></tr><tr><td>self-only</td><td>Include hostnames from the caller.</td></tr><tr><td>children-only</td><td>Only hostnames owned by children customers will be included.</td></tr><tr><td>self+children</td><td>Include data from hostnames of both the caller and children customers.</td></tr></table>
@@ -15587,6 +15631,10 @@ paths:
           description: 'You can group results using any combination of up to two of ''hostnames'', ''serverGroups'', ''customerIds'', ''propertyHostnames'',  ''propertyIds'', and ''legacyTypes'' by specifying a comma-separated list of the keywords.'
         - schema:
             type: string
+            enum:
+              - self-only
+              - children-only
+              - self+children
           in: header
           name: Report-Range
           description: An optional header that resellers can use to specify whether to include data from children customers. <table><tr><th>Value</th><th>Behavior</th></tr><tr><td>self-only</td><td>Include hostnames from the caller.</td></tr><tr><td>children-only</td><td>Only hostnames owned by children customers will be included.</td></tr><tr><td>self+children</td><td>Include data from hostnames of both the caller and children customers.</td></tr></table>
@@ -15715,11 +15763,11 @@ paths:
           description: Maximum number of webhooks to return.
         - schema:
             type: string
+            default: self-only
             enum:
               - self-only
-              - self+children
               - children-only
-            default: self-only
+              - self+children
           in: header
           name: Report-Range
           description: An optional header that resellers can use to specify whether to include data from children customers. <table><tr><th>Value</th><th>Behavior</th></tr><tr><td>self-only</td><td>Return webhooks of the caller only.</td></tr><tr><td>children-only</td><td>Include webhooks of children customers only.</td></tr><tr><td>self+children</td><td>Include webhooks of both the caller and children customers.</td></tr></table>
@@ -16359,6 +16407,10 @@ paths:
           description: 'If you are a reseller, you can use this header to specify the ID of a child customer.'
         - schema:
             type: string
+            enum:
+              - self-only
+              - children-only
+              - self+children
           in: header
           name: Report-Range
           description: An optional header that resellers can use to specify whether to include data from children customers. <table><tr><th>Value</th><th>Behavior</th></tr><tr><td>self-only</td><td>Include secrets from the caller.</td></tr><tr><td>children-only</td><td>Only secrets owned by children customers will be included.</td></tr><tr><td>self+children</td><td>Include secrets of both the caller and children customers.</td></tr></table>
@@ -16913,6 +16965,10 @@ paths:
           description: Maximum number of log configurations to return.
         - schema:
             type: string
+            enum:
+              - self-only
+              - children-only
+              - self+children
           in: header
           name: Report-Range
           description: An optional header that resellers can use to specify whether to include data from children customers. <table><tr><th>Value</th><th>Behavior</th></tr><tr><td>self-only</td><td>Include log configurations from the caller.</td></tr><tr><td>children-only</td><td>Only log configurations owned by children customers will be included.</td></tr><tr><td>self+children</td><td>Include log configurations of both the caller and children customers.</td></tr></table>
@@ -17657,6 +17713,10 @@ paths:
           description: 'Limit the results to the specified scheme. By default, all traffic is returned.'
         - schema:
             type: string
+            enum:
+              - self-only
+              - children-only
+              - self+children
           in: header
           name: Report-Range
           description: An optional header that resellers can use to specify whether to include data from children customers. <table><tr><th>Value</th><th>Behavior</th></tr><tr><td>self-only</td><td>Include hostnames from the caller.</td></tr><tr><td>children-only</td><td>Only hostnames owned by children customers will be included.</td></tr><tr><td>self+children</td><td>Include data from hostnames of both the caller and children customers.</td></tr></table>
@@ -17830,6 +17890,10 @@ paths:
           description: 'You can group results using any combination of up to two of ''hostnames'', ''serverGroups'', ''customerIds'', '' propertyHostnames'',  and ''legacyTypes'' by specifying a comma-separated list of the keywords. Only resellers can specify ''customerIds''.'
         - schema:
             type: string
+            enum:
+              - self-only
+              - children-only
+              - self+children
           in: header
           name: Report-Range
           description: An optional header that resellers can use to specify whether to include data from children customers. <table><tr><th>Value</th><th>Behavior</th></tr><tr><td>self-only</td><td>Include hostnames from the caller.</td></tr><tr><td>children-only</td><td>Only hostnames owned by children customers will be included.</td></tr><tr><td>self+children</td><td>Include data from hostnames of both the caller and children customers.</td></tr></table>
@@ -17924,6 +17988,10 @@ paths:
           description: 'If you are a reseller, you can use this header to specify the ID of a child customer.'
         - schema:
             type: string
+            enum:
+              - self-only
+              - children-only
+              - self+children
           in: header
           name: Report-Range
           description: An optional header that resellers can use to specify whether to include data from children customers. <table><tr><th>Value</th><th>Behavior</th></tr><tr><td>self-only</td><td>Include hostnames from the caller.</td></tr><tr><td>children-only</td><td>Only hostnames owned by children customers will be included.</td></tr><tr><td>self+children</td><td>Include data from hostnames of both the caller and children customers.</td></tr></table>
@@ -18075,6 +18143,10 @@ paths:
           description: 'You can group results using any combination of up to two of ''hostnames'', ''serverGroups'', ''customerIds'', and ''propertyHostnames'' by specifying a comma-separated list of the keywords. Only resellers can specify ''customerIds''.'
         - schema:
             type: string
+            enum:
+              - self-only
+              - children-only
+              - self+children
           in: header
           name: Report-Range
           description: An optional header that resellers can use to specify whether to include data from children customers. <table><tr><th>Value</th><th>Behavior</th></tr><tr><td>self-only</td><td>Include hostnames from the caller.</td></tr><tr><td>children-only</td><td>Only hostnames owned by children customers will be included.</td></tr><tr><td>self+children</td><td>Include data from hostnames of both the caller and children customers.</td></tr></table>
@@ -18312,6 +18384,10 @@ paths:
           description: 'If you are a reseller, you can use this header to specify the ID of a child customer.'
         - schema:
             type: string
+            enum:
+              - self-only
+              - children-only
+              - self+children
           in: header
           name: Report-Range
           description: An optional header that resellers can use to specify whether to include data from children customers. <table><tr><th>Value</th><th>Behavior</th></tr><tr><td>self-only</td><td>Include hostnames from the caller.</td></tr><tr><td>children-only</td><td>Only hostnames owned by children customers will be included.</td></tr><tr><td>self+children</td><td>Include data from hostnames of both the caller and children customers.</td></tr></table>
@@ -18463,6 +18539,10 @@ paths:
           description: 'You can group results using any combination of up to two of ''hostnames'', ''serverGroups'', ''customerIds'', and ''propertyHostnames'' by specifying a comma-separated list of the keywords. Only resellers can specify ''customerIds''.'
         - schema:
             type: string
+            enum:
+              - self-only
+              - children-only
+              - self+children
           in: header
           name: Report-Range
           description: An optional header that resellers can use to specify whether to include data from children customers. <table><tr><th>Value</th><th>Behavior</th></tr><tr><td>self-only</td><td>Include hostnames from the caller.</td></tr><tr><td>children-only</td><td>Only hostnames owned by children customers will be included.</td></tr><tr><td>self+children</td><td>Include data from hostnames of both the caller and children customers.</td></tr></table>
@@ -18553,6 +18633,10 @@ paths:
           description: 'If you are a reseller, you can use this header to specify the ID of a child customer.'
         - schema:
             type: string
+            enum:
+              - self-only
+              - children-only
+              - self+children
           in: header
           name: Report-Range
           description: An optional header that resellers can use to specify whether to include data from children customers. <table><tr><th>Value</th><th>Behavior</th></tr><tr><td>self-only</td><td>Include hostnames from the caller.</td></tr><tr><td>children-only</td><td>Only hostnames owned by children customers will be included.</td></tr><tr><td>self+children</td><td>Include data from hostnames of both the caller and children customers.</td></tr></table>
@@ -18717,6 +18801,10 @@ paths:
           description: 'If you are a reseller, you can use this header to specify the ID of a child customer.'
         - schema:
             type: string
+            enum:
+              - self-only
+              - children-only
+              - self+children
           in: header
           name: Report-Range
           description: An optional header that resellers can use to specify whether to include data from children customers. <table><tr><th>Value</th><th>Behavior</th></tr><tr><td>self-only</td><td>Include hostnames from the caller.</td></tr><tr><td>children-only</td><td>Only hostnames owned by children customers will be included.</td></tr><tr><td>self+children</td><td>Include data from hostnames of both the caller and children customers.</td></tr></table>
@@ -20007,6 +20095,10 @@ paths:
           description: 'If you are a reseller, you can use this header to specify the ID of a child customer.'
         - schema:
             type: string
+            enum:
+              - self-only
+              - children-only
+              - self+children
           in: header
           name: Report-Range
           description: An optional header that resellers can use to specify whether to include data from children customers. <table><tr><th>Value</th><th>Behavior</th></tr><tr><td>self-only</td><td>Include hostnames from the caller.</td></tr><tr><td>children-only</td><td>Only hostnames owned by children customers will be included.</td></tr><tr><td>self+children</td><td>Include data from hostnames of both the caller and children customers.</td></tr></table>
@@ -20156,6 +20248,10 @@ paths:
           description: 'You can group results using any combination of up to two of ''hostnames'', ''propertyHostnames'', and ''contentCodes'' by specifying a comma-separated list of the keywords.'
         - schema:
             type: string
+            enum:
+              - self-only
+              - children-only
+              - self+children
           in: header
           name: Report-Range
           description: An optional header that resellers can use to specify whether to include data from children customers. <table><tr><th>Value</th><th>Behavior</th></tr><tr><td>self-only</td><td>Include hostnames from the caller.</td></tr><tr><td>children-only</td><td>Only hostnames owned by children customers will be included.</td></tr><tr><td>self+children</td><td>Include data from hostnames of both the caller and children customers.</td></tr></table>
@@ -20242,6 +20338,10 @@ paths:
           required: true
         - schema:
             type: string
+            enum:
+              - self-only
+              - children-only
+              - self+children
           in: header
           name: Report-Range
           description: An optional header that resellers can use to specify whether to include data from children customers. <table><tr><th>Value</th><th>Behavior</th></tr><tr><td>self-only</td><td>Include hostnames from the caller.</td></tr><tr><td>children-only</td><td>Only hostnames owned by children customers will be included.</td></tr><tr><td>self+children</td><td>Include data from hostnames of both the caller and children customers.</td></tr></table>
@@ -20326,6 +20426,10 @@ paths:
           description: 'You can group results using any combination of up to two of ''hostnames'', ''propertyHostnames'', and ''contentCodes'' by specifying a comma-separated list of the keywords.'
         - schema:
             type: string
+            enum:
+              - self-only
+              - children-only
+              - self+children
           in: header
           name: Report-Range
           description: An optional header that resellers can use to specify whether to include data from children customers. <table><tr><th>Value</th><th>Behavior</th></tr><tr><td>self-only</td><td>Include hostnames from the caller.</td></tr><tr><td>children-only</td><td>Only hostnames owned by children customers will be included.</td></tr><tr><td>self+children</td><td>Include data from hostnames of both the caller and children customers.</td></tr></table>

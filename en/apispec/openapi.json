@@ -5729,8 +5729,8 @@
               "default": "self-only",
               "enum": [
                 "self-only",
-                "self+children",
-                "children-only"
+                "children-only",
+                "self+children"
               ]
             },
             "in": "header",
@@ -6415,12 +6415,12 @@
           {
             "schema": {
               "type": "string",
+              "default": "self-only",
               "enum": [
                 "self-only",
-                "self+children",
-                "children-only"
-              ],
-              "default": "self-only"
+                "children-only",
+                "self+children"
+              ]
             },
             "in": "header",
             "name": "Report-Range",
@@ -7101,8 +7101,8 @@
               "default": "self-only",
               "enum": [
                 "self-only",
-                "self+children",
-                "children-only"
+                "children-only",
+                "self+children"
               ]
             },
             "in": "header",
@@ -8738,12 +8738,12 @@
           {
             "schema": {
               "type": "string",
+              "default": "self-only",
               "enum": [
                 "self-only",
-                "self+children",
-                "children-only"
-              ],
-              "default": "self-only"
+                "children-only",
+                "self+children"
+              ]
             },
             "in": "header",
             "name": "Report-Range",
@@ -9362,12 +9362,12 @@
           {
             "schema": {
               "type": "string",
+              "default": "self-only",
               "enum": [
                 "self-only",
-                "self+children",
-                "children-only"
-              ],
-              "default": "self-only"
+                "children-only",
+                "self+children"
+              ]
             },
             "in": "header",
             "name": "Report-Range",
@@ -10262,12 +10262,12 @@
           {
             "schema": {
               "type": "string",
+              "default": "self-only",
               "enum": [
                 "self-only",
-                "self+children",
-                "children-only"
-              ],
-              "default": "self-only"
+                "children-only",
+                "self+children"
+              ]
             },
             "in": "header",
             "name": "Report-Range",
@@ -15532,12 +15532,12 @@
           {
             "schema": {
               "type": "string",
+              "default": "self-only",
               "enum": [
                 "self-only",
-                "self+children",
-                "children-only"
-              ],
-              "default": "self-only"
+                "children-only",
+                "self+children"
+              ]
             },
             "in": "header",
             "name": "Report-Range",
@@ -15784,7 +15784,12 @@
           },
           {
             "schema": {
-              "type": "string"
+              "type": "string",
+              "enum": [
+                "self-only",
+                "children-only",
+                "self+children"
+              ]
             },
             "in": "header",
             "name": "Report-Range",
@@ -17131,7 +17136,12 @@
           },
           {
             "schema": {
-              "type": "string"
+              "type": "string",
+              "enum": [
+                "self-only",
+                "children-only",
+                "self+children"
+              ]
             },
             "in": "header",
             "name": "Report-Range",
@@ -17735,7 +17745,12 @@
           },
           {
             "schema": {
-              "type": "string"
+              "type": "string",
+              "enum": [
+                "self-only",
+                "children-only",
+                "self+children"
+              ]
             },
             "in": "header",
             "name": "Report-Range",
@@ -18387,12 +18402,12 @@
           {
             "schema": {
               "type": "string",
+              "default": "self-only",
               "enum": [
                 "self-only",
-                "self+children",
-                "children-only"
-              ],
-              "default": "self-only"
+                "children-only",
+                "self+children"
+              ]
             },
             "in": "header",
             "name": "Report-Range",
@@ -19350,8 +19365,8 @@
               "default": "self-only",
               "enum": [
                 "self-only",
-                "self+children",
-                "children-only"
+                "children-only",
+                "self+children"
               ]
             },
             "in": "header",
@@ -20339,7 +20354,12 @@
           },
           {
             "schema": {
-              "type": "string"
+              "type": "string",
+              "enum": [
+                "self-only",
+                "children-only",
+                "self+children"
+              ]
             },
             "in": "header",
             "name": "Report-Range",
@@ -20672,7 +20692,12 @@
           },
           {
             "schema": {
-              "type": "string"
+              "type": "string",
+              "enum": [
+                "self-only",
+                "children-only",
+                "self+children"
+              ]
             },
             "in": "header",
             "name": "Report-Range",
@@ -21025,7 +21050,12 @@
           },
           {
             "schema": {
-              "type": "string"
+              "type": "string",
+              "enum": [
+                "self-only",
+                "children-only",
+                "self+children"
+              ]
             },
             "in": "header",
             "name": "Report-Range",
@@ -26095,8 +26125,8 @@
               "default": "self-only",
               "enum": [
                 "self-only",
-                "self+children",
-                "children-only"
+                "children-only",
+                "self+children"
               ]
             },
             "in": "header",
@@ -27326,7 +27356,12 @@
         "parameters": [
           {
             "schema": {
-              "type": "string"
+              "type": "string",
+              "enum": [
+                "self-only",
+                "children-only",
+                "self+children"
+              ]
             },
             "in": "header",
             "description": "An optional header that resellers can use to specify whether to include data from children customers. <table><tr><th>Value</th><th>Behavior</th></tr><tr><td>self-only</td><td>Include hostnames from the caller.</td></tr><tr><td>children-only</td><td>Only hostnames owned by children customers will be included.</td></tr><tr><td>self+children</td><td>Include data from hostnames of both the caller and children customers.</td></tr></table>\n",
@@ -27597,7 +27632,12 @@
         "parameters": [
           {
             "schema": {
-              "type": "string"
+              "type": "string",
+              "enum": [
+                "self-only",
+                "children-only",
+                "self+children"
+              ]
             },
             "in": "header",
             "name": "Report-Range",
@@ -29134,7 +29174,12 @@
         "parameters": [
           {
             "schema": {
-              "type": "string"
+              "type": "string",
+              "enum": [
+                "self-only",
+                "children-only",
+                "self+children"
+              ]
             },
             "in": "header",
             "name": "Report-Range",
@@ -29471,7 +29516,12 @@
         "parameters": [
           {
             "schema": {
-              "type": "string"
+              "type": "string",
+              "enum": [
+                "self-only",
+                "children-only",
+                "self+children"
+              ]
             },
             "in": "header",
             "name": "Report-Range",
@@ -30253,8 +30303,8 @@
               "default": "self-only",
               "enum": [
                 "self-only",
-                "self+children",
-                "children-only"
+                "children-only",
+                "self+children"
               ]
             },
             "in": "header",
@@ -31914,7 +31964,12 @@
           },
           {
             "schema": {
-              "type": "string"
+              "type": "string",
+              "enum": [
+                "self-only",
+                "children-only",
+                "self+children"
+              ]
             },
             "in": "header",
             "name": "Report-Range",
@@ -32244,7 +32299,12 @@
           },
           {
             "schema": {
-              "type": "string"
+              "type": "string",
+              "enum": [
+                "self-only",
+                "children-only",
+                "self+children"
+              ]
             },
             "in": "header",
             "name": "Report-Range",
@@ -32428,12 +32488,12 @@
           {
             "schema": {
               "type": "string",
+              "default": "self-only",
               "enum": [
                 "self-only",
-                "self+children",
-                "children-only"
-              ],
-              "default": "self-only"
+                "children-only",
+                "self+children"
+              ]
             },
             "in": "header",
             "name": "Report-Range",
@@ -33321,7 +33381,12 @@
           },
           {
             "schema": {
-              "type": "string"
+              "type": "string",
+              "enum": [
+                "self-only",
+                "children-only",
+                "self+children"
+              ]
             },
             "in": "header",
             "name": "Report-Range",
@@ -34162,7 +34227,12 @@
           },
           {
             "schema": {
-              "type": "string"
+              "type": "string",
+              "enum": [
+                "self-only",
+                "children-only",
+                "self+children"
+              ]
             },
             "in": "header",
             "name": "Report-Range",
@@ -35496,7 +35566,12 @@
           },
           {
             "schema": {
-              "type": "string"
+              "type": "string",
+              "enum": [
+                "self-only",
+                "children-only",
+                "self+children"
+              ]
             },
             "in": "header",
             "name": "Report-Range",
@@ -35854,7 +35929,12 @@
           },
           {
             "schema": {
-              "type": "string"
+              "type": "string",
+              "enum": [
+                "self-only",
+                "children-only",
+                "self+children"
+              ]
             },
             "in": "header",
             "name": "Report-Range",
@@ -36087,7 +36167,12 @@
           },
           {
             "schema": {
-              "type": "string"
+              "type": "string",
+              "enum": [
+                "self-only",
+                "children-only",
+                "self+children"
+              ]
             },
             "in": "header",
             "name": "Report-Range",
@@ -36398,7 +36483,12 @@
           },
           {
             "schema": {
-              "type": "string"
+              "type": "string",
+              "enum": [
+                "self-only",
+                "children-only",
+                "self+children"
+              ]
             },
             "in": "header",
             "name": "Report-Range",
@@ -36797,7 +36887,12 @@
           },
           {
             "schema": {
-              "type": "string"
+              "type": "string",
+              "enum": [
+                "self-only",
+                "children-only",
+                "self+children"
+              ]
             },
             "in": "header",
             "name": "Report-Range",
@@ -37108,7 +37203,12 @@
           },
           {
             "schema": {
-              "type": "string"
+              "type": "string",
+              "enum": [
+                "self-only",
+                "children-only",
+                "self+children"
+              ]
             },
             "in": "header",
             "name": "Report-Range",
@@ -37331,7 +37431,12 @@
           },
           {
             "schema": {
-              "type": "string"
+              "type": "string",
+              "enum": [
+                "self-only",
+                "children-only",
+                "self+children"
+              ]
             },
             "in": "header",
             "name": "Report-Range",
@@ -37659,7 +37764,12 @@
           },
           {
             "schema": {
-              "type": "string"
+              "type": "string",
+              "enum": [
+                "self-only",
+                "children-only",
+                "self+children"
+              ]
             },
             "in": "header",
             "name": "Report-Range",
@@ -39882,7 +39992,12 @@
           },
           {
             "schema": {
-              "type": "string"
+              "type": "string",
+              "enum": [
+                "self-only",
+                "children-only",
+                "self+children"
+              ]
             },
             "in": "header",
             "name": "Report-Range",
@@ -40243,7 +40358,12 @@
           },
           {
             "schema": {
-              "type": "string"
+              "type": "string",
+              "enum": [
+                "self-only",
+                "children-only",
+                "self+children"
+              ]
             },
             "in": "header",
             "name": "Report-Range",
@@ -40455,7 +40575,12 @@
           },
           {
             "schema": {
-              "type": "string"
+              "type": "string",
+              "enum": [
+                "self-only",
+                "children-only",
+                "self+children"
+              ]
             },
             "in": "header",
             "name": "Report-Range",
@@ -40581,7 +40706,12 @@
           },
           {
             "schema": {
-              "type": "string"
+              "type": "string",
+              "enum": [
+                "self-only",
+                "children-only",
+                "self+children"
+              ]
             },
             "in": "header",
             "name": "Report-Range",
