@@ -5044,7 +5044,7 @@ paths:
                   filters:
                     hostnames:
                       - endtoendsds.domain.info
-        description: 'The request body can include filters to customize the results. By default, data from all hostnames is included. The request body is required; if you have no filters or groupBy to specify, send an empty JSON object (<code>{}</code>).'
+        description: 'The request body can include filters to customize the results. By default, data from all hostnames is included. The request body is required; if you have no filters to specify, send an empty JSON object (<code>{}</code>).'
       parameters:
         - schema:
             type: string
@@ -5201,7 +5201,7 @@ paths:
                       - endtoendsds.domain.info
                     serverGroups:
                       - standard
-        description: 'The request body can include filters to customize the results. By default, data from all hostnames and server groups will be included. The request body is required; if you have no filters or groupBy to specify, send an empty JSON object (<code>{}</code>).'
+        description: 'The request body can include filters to customize the results. By default, data from all hostnames and server groups will be included. The request body is required; if you have no filters to specify, send an empty JSON object (<code>{}</code>).'
       parameters:
         - schema:
             type: string
@@ -5348,7 +5348,7 @@ paths:
                   filters:
                     hostnames:
                       - endtoendsds.domain.info
-        description: 'The request body can include filters to customize the results. By default, data from all hostnames is included. The request body is required; if you have no filters or groupBy to specify, send an empty JSON object (<code>{}</code>).'
+        description: 'The request body can include filters to customize the results. By default, data from all hostnames is included. The request body is required; if you have no filters to specify, send an empty JSON object (<code>{}</code>).'
       operationId: getEdgeRequests
       parameters:
         - schema:
@@ -5498,7 +5498,7 @@ paths:
                   filters:
                     hostnames:
                       - domain.info
-        description: 'The request body can include filters to customize the results. By default, data from all hostnames will be included. The request body is required; if you have no filters or groupBy to specify, send an empty JSON object (<code>{}</code>).'
+        description: 'The request body can include filters to customize the results. By default, data from all hostnames will be included. The request body is required; if you have no filters to specify, send an empty JSON object (<code>{}</code>).'
       parameters:
         - schema:
             type: string
@@ -5734,7 +5734,7 @@ paths:
                   filters:
                     hostnames:
                       - domain.info
-        description: 'The request body can include filters to customize the results. By default, data from all hostnames are included. The request body is required; if you have no filters or groupBy to specify, send an empty JSON object (<code>{}</code>).'
+        description: 'The request body can include filters to customize the results. By default, data from all hostnames are included. The request body is required; if you have no filters to specify, send an empty JSON object (<code>{}</code>).'
       parameters:
         - schema:
             type: string
@@ -5882,7 +5882,7 @@ paths:
                   filters:
                     hostnames:
                       - domain.info
-        description: 'The request body can include filters to customize the results. By default, data from all hostnames are included. The request body is required; if you have no filters or groupBy to specify, send an empty JSON object (<code>{}</code>).'
+        description: 'The request body can include filters to customize the results. By default, data from all hostnames are included. The request body is required; if you have no filters to specify, send an empty JSON object (<code>{}</code>).'
       parameters:
         - schema:
             type: string
@@ -6148,7 +6148,7 @@ paths:
                   filters:
                     hostnames:
                       - domain.info
-        description: 'The request body can include filters to customize the results. By default, data from all hostnames are included. The request body is required; if you have no filters or groupBy to specify, send an empty JSON object (<code>{}</code>).'
+        description: 'The request body can include filters to customize the results. By default, data from all hostnames are included. The request body is required; if you have no filters to specify, send an empty JSON object (<code>{}</code>).'
       parameters:
         - schema:
             type: string
@@ -6388,7 +6388,7 @@ paths:
                         x-stoplight:
                           id: v0es54cfi7n84
                         type: string
-        description: 'The request body can include filters to customize the results. By default, data from all hostnames will be included. The request body is required; if you have no filters or groupBy to specify, send an empty JSON object (<code>{}</code>).'
+        description: 'The request body can include filters to customize the results. By default, data from all hostnames will be included. The request body is required; if you have no filters to specify, send an empty JSON object (<code>{}</code>).'
   /cdn/report/upVol:
     post:
       summary: Get the edge upload traffic volume
@@ -6522,7 +6522,7 @@ paths:
                         x-stoplight:
                           id: h1sz5cbe4n7lp
                         type: string
-        description: 'The request body can include filters to customize the results. By default, data from all hostnames will be included. The request body is required; if you have no filters or groupBy to specify, send an empty JSON object (<code>{}</code>).'
+        description: 'The request body can include filters to customize the results. By default, data from all hostnames will be included. The request body is required; if you have no filters to specify, send an empty JSON object (<code>{}</code>).'
       parameters:
         - schema:
             type: string
@@ -9846,7 +9846,7 @@ paths:
                     edgeHostnames:
                       - myedgehost1.qtlglb.com
                       - myedgehost2.qtlglb.com
-        description: 'Optionally specify the edge hostnames to obtain statistics for them. If unspecified, data for all edge hostnames in your account will be returned. The request body is required; if you have no filters or groupBy to specify, send an empty JSON object (<code>{}</code>).'
+        description: 'Optionally specify the edge hostnames to obtain statistics for them. If unspecified, data for all edge hostnames in your account will be returned. The request body is required; if you have no filters to specify, send an empty JSON object (<code>{}</code>).'
     parameters: []
   /cdn/report/edgeHostnameReqSummary:
     post:
@@ -13185,7 +13185,7 @@ paths:
                   filters:
                     hostnames:
                       - mydomain.com
-        description: 'The request body can include filters to customize the results. By default, data from all hostnames are included. The request body is required; if you have no filters or groupBy to specify, send an empty JSON object (<code>{}</code>).'
+        description: 'The request body can include filters to customize the results. By default, data from all hostnames are included. The request body is required; if you have no filters to specify, send an empty JSON object (<code>{}</code>).'
   /cdn/report/fastOriginVol:
     post:
       summary: Get origin fast route traffic volume
@@ -13372,7 +13372,7 @@ paths:
                   filters:
                     hostnames:
                       - mydomain.com
-        description: 'The request body can include filters to customize the results. By default, data from all hostnames are included. The request body is required; if you have no filters or groupBy to specify, send an empty JSON object (<code>{}</code>).'
+        description: 'The request body can include filters to customize the results. By default, data from all hostnames are included. The request body is required; if you have no filters to specify, send an empty JSON object (<code>{}</code>).'
   '/cdn/serviceQuotas/customer/{customerId}':
     parameters:
       - schema:
@@ -13770,7 +13770,7 @@ paths:
                   filters:
                     hostnames:
                       - endtoendsds.domain.info
-        description: 'The request body can include filters to customize the results. By default, data from all hostnames and server groups will be included. The request body is required; if you have no filters or groupBy to specify, send an empty JSON object (<code>{}</code>).'
+        description: 'The request body can include filters to customize the results. By default, data from all hostnames and server groups will be included. The request body is required; if you have no filters to specify, send an empty JSON object (<code>{}</code>).'
   /cdn/report/avgEdgeRtt:
     post:
       summary: Get the average edge round trip time
@@ -13902,7 +13902,7 @@ paths:
                   filters:
                     hostnames:
                       - endtoendsds.domain.info
-        description: 'The request body can include filters to customize the results. By default, data from all hostnames will be included. The request body is required; if you have no filters or groupBy to specify, send an empty JSON object (<code>{}</code>).'
+        description: 'The request body can include filters to customize the results. By default, data from all hostnames will be included. The request body is required; if you have no filters to specify, send an empty JSON object (<code>{}</code>).'
   '/cdn/hostnames/historical/{hostname}':
     parameters:
       - schema:
@@ -17417,7 +17417,7 @@ paths:
                   filters:
                     hostnames:
                       - myreports.domain.info
-        description: Indicates the hostnames whose logs you want. The request body is required; if you have no filters or groupBy to specify, send an empty JSON object (<code>{}</code>).
+        description: Indicates the hostnames whose logs you want. The request body is required; if you have no filters to specify, send an empty JSON object (<code>{}</code>).
     get:
       summary: Get access logs for a hostname
       operationId: get-cdn-report-logDownload
@@ -19785,7 +19785,7 @@ paths:
                       description: List of content codes for which to return data. Content codes can be defined in your properties' <i>loadBalancerLogic</i> field by setting values for the variable $content_code.
                       items:
                         type: string
-        description: 'The request body can include filters to customize the results. By default, data from all hostnames is included. The request body is required; if you have no filters or groupBy to specify, send an empty JSON object (<code>{}</code>).'
+        description: 'The request body can include filters to customize the results. By default, data from all hostnames is included. The request body is required; if you have no filters to specify, send an empty JSON object (<code>{}</code>).'
   /cdn/report/bandwidthL7:
     post:
       summary: Get the L7 traffic bandwidth
@@ -19908,7 +19908,7 @@ paths:
                       description: List of content codes for which to return data. Content codes can be defined in your properties' <i>loadBalancerLogic</i> field by setting values for the variable $content_code.
                       items:
                         type: string
-        description: 'The request body can include filters to customize the results. By default, data from all hostnames is included. The request body is required; if you have no filters or groupBy to specify, send an empty JSON object (<code>{}</code>).'
+        description: 'The request body can include filters to customize the results. By default, data from all hostnames is included. The request body is required; if you have no filters to specify, send an empty JSON object (<code>{}</code>).'
   /cdn/report/volL7Summary:
     post:
       summary: Get a summary of L7 traffic volume

@@ -11039,7 +11039,7 @@
               }
             }
           },
-          "description": "The request body can include filters to customize the results. By default, data from all hostnames is included. The request body is required; if you have no filters or groupBy to specify, send an empty JSON object (<code>{}</code>)."
+          "description": "The request body can include filters to customize the results. By default, data from all hostnames is included. The request body is required; if you have no filters to specify, send an empty JSON object (<code>{}</code>)."
         },
         "parameters": [
           {
@@ -11460,7 +11460,7 @@
               }
             }
           },
-          "description": "The request body can include filters to customize the results. By default, data from all hostnames and server groups will be included. The request body is required; if you have no filters or groupBy to specify, send an empty JSON object (<code>{}</code>)."
+          "description": "The request body can include filters to customize the results. By default, data from all hostnames and server groups will be included. The request body is required; if you have no filters to specify, send an empty JSON object (<code>{}</code>)."
         },
         "parameters": [
           {
@@ -11871,7 +11871,7 @@
               }
             }
           },
-          "description": "The request body can include filters to customize the results. By default, data from all hostnames is included. The request body is required; if you have no filters or groupBy to specify, send an empty JSON object (<code>{}</code>)."
+          "description": "The request body can include filters to customize the results. By default, data from all hostnames is included. The request body is required; if you have no filters to specify, send an empty JSON object (<code>{}</code>)."
         },
         "operationId": "getEdgeRequests",
         "parameters": [
@@ -12284,7 +12284,7 @@
               }
             }
           },
-          "description": "The request body can include filters to customize the results. By default, data from all hostnames will be included. The request body is required; if you have no filters or groupBy to specify, send an empty JSON object (<code>{}</code>)."
+          "description": "The request body can include filters to customize the results. By default, data from all hostnames will be included. The request body is required; if you have no filters to specify, send an empty JSON object (<code>{}</code>)."
         },
         "parameters": [
           {
@@ -12902,7 +12902,7 @@
               }
             }
           },
-          "description": "The request body can include filters to customize the results. By default, data from all hostnames are included. The request body is required; if you have no filters or groupBy to specify, send an empty JSON object (<code>{}</code>)."
+          "description": "The request body can include filters to customize the results. By default, data from all hostnames are included. The request body is required; if you have no filters to specify, send an empty JSON object (<code>{}</code>)."
         },
         "parameters": [
           {
@@ -13314,7 +13314,7 @@
               }
             }
           },
-          "description": "The request body can include filters to customize the results. By default, data from all hostnames are included. The request body is required; if you have no filters or groupBy to specify, send an empty JSON object (<code>{}</code>)."
+          "description": "The request body can include filters to customize the results. By default, data from all hostnames are included. The request body is required; if you have no filters to specify, send an empty JSON object (<code>{}</code>)."
         },
         "parameters": [
           {
@@ -13992,7 +13992,7 @@
               }
             }
           },
-          "description": "The request body can include filters to customize the results. By default, data from all hostnames are included. The request body is required; if you have no filters or groupBy to specify, send an empty JSON object (<code>{}</code>)."
+          "description": "The request body can include filters to customize the results. By default, data from all hostnames are included. The request body is required; if you have no filters to specify, send an empty JSON object (<code>{}</code>)."
         },
         "parameters": [
           {
@@ -14462,7 +14462,7 @@
               }
             }
           },
-          "description": "The request body can include filters to customize the results. By default, data from all hostnames will be included. The request body is required; if you have no filters or groupBy to specify, send an empty JSON object (<code>{}</code>)."
+          "description": "The request body can include filters to customize the results. By default, data from all hostnames will be included. The request body is required; if you have no filters to specify, send an empty JSON object (<code>{}</code>)."
         }
       }
     },
@@ -14782,7 +14782,7 @@
               }
             }
           },
-          "description": "The request body can include filters to customize the results. By default, data from all hostnames will be included. The request body is required; if you have no filters or groupBy to specify, send an empty JSON object (<code>{}</code>)."
+          "description": "The request body can include filters to customize the results. By default, data from all hostnames will be included. The request body is required; if you have no filters to specify, send an empty JSON object (<code>{}</code>)."
         },
         "parameters": [
           {
@@ -20382,7 +20382,7 @@
               }
             }
           },
-          "description": "Optionally specify the edge hostnames to obtain statistics for them. If unspecified, data for all edge hostnames in your account will be returned. The request body is required; if you have no filters or groupBy to specify, send an empty JSON object (<code>{}</code>)."
+          "description": "Optionally specify the edge hostnames to obtain statistics for them. If unspecified, data for all edge hostnames in your account will be returned. The request body is required; if you have no filters to specify, send an empty JSON object (<code>{}</code>)."
         }
       },
       "parameters": []
@@ -27459,7 +27459,7 @@
               }
             }
           },
-          "description": "The request body can include filters to customize the results. By default, data from all hostnames are included. The request body is required; if you have no filters or groupBy to specify, send an empty JSON object (<code>{}</code>)."
+          "description": "The request body can include filters to customize the results. By default, data from all hostnames are included. The request body is required; if you have no filters to specify, send an empty JSON object (<code>{}</code>)."
         }
       }
     },
@@ -27736,7 +27736,7 @@
               }
             }
           },
-          "description": "The request body can include filters to customize the results. By default, data from all hostnames are included. The request body is required; if you have no filters or groupBy to specify, send an empty JSON object (<code>{}</code>)."
+          "description": "The request body can include filters to customize the results. By default, data from all hostnames are included. The request body is required; if you have no filters to specify, send an empty JSON object (<code>{}</code>)."
         }
       }
     },
@@ -29271,7 +29271,7 @@
               }
             }
           },
-          "description": "The request body can include filters to customize the results. By default, data from all hostnames and server groups will be included. The request body is required; if you have no filters or groupBy to specify, send an empty JSON object (<code>{}</code>)."
+          "description": "The request body can include filters to customize the results. By default, data from all hostnames and server groups will be included. The request body is required; if you have no filters to specify, send an empty JSON object (<code>{}</code>)."
         }
       }
     },
@@ -29580,7 +29580,7 @@
               }
             }
           },
-          "description": "The request body can include filters to customize the results. By default, data from all hostnames will be included. The request body is required; if you have no filters or groupBy to specify, send an empty JSON object (<code>{}</code>)."
+          "description": "The request body can include filters to customize the results. By default, data from all hostnames will be included. The request body is required; if you have no filters to specify, send an empty JSON object (<code>{}</code>)."
         }
       }
     },
@@ -35073,7 +35073,7 @@
               }
             }
           },
-          "description": "Indicates the hostnames whose logs you want. The request body is required; if you have no filters or groupBy to specify, send an empty JSON object (<code>{}</code>)."
+          "description": "Indicates the hostnames whose logs you want. The request body is required; if you have no filters to specify, send an empty JSON object (<code>{}</code>)."
         }
       },
       "get": {
@@ -39309,7 +39309,7 @@
               }
             }
           },
-          "description": "The request body can include filters to customize the results. By default, data from all hostnames is included. The request body is required; if you have no filters or groupBy to specify, send an empty JSON object (<code>{}</code>)."
+          "description": "The request body can include filters to customize the results. By default, data from all hostnames is included. The request body is required; if you have no filters to specify, send an empty JSON object (<code>{}</code>)."
         }
       }
     },
@@ -39599,7 +39599,7 @@
               }
             }
           },
-          "description": "The request body can include filters to customize the results. By default, data from all hostnames is included. The request body is required; if you have no filters or groupBy to specify, send an empty JSON object (<code>{}</code>)."
+          "description": "The request body can include filters to customize the results. By default, data from all hostnames is included. The request body is required; if you have no filters to specify, send an empty JSON object (<code>{}</code>)."
         }
       }
     },
