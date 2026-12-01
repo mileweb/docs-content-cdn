@@ -1862,8 +1862,8 @@ paths:
             default: self-only
             enum:
               - self-only
-              - self+children
               - children-only
+              - self+children
           in: header
           name: Report-Range
           description: An optional header that resellers can use to specify whether to include data from children customers. <table><tr><th>Value</th><th>Behavior</th></tr><tr><td>self-only</td><td>Include properties of the caller.</td></tr><tr><td>children-only</td><td>Include properties of children customers only.</td></tr><tr><td>self+children</td><td>Include properties of both the caller and children customers.</td></tr></table>
@@ -2225,11 +2225,11 @@ paths:
           description: 'Specify <i>true</i> to obtain a list of edge hostnames flagged for use with hostnames that have a Beian license, allowing them to be served by servers in mainland China. Specify <i>false</i> to retrieve only those edge hostnames without the Beian flag. By default, all edge hostnames are returned.'
         - schema:
             type: string
+            default: self-only
             enum:
               - self-only
-              - self+children
               - children-only
-            default: self-only
+              - self+children
           in: header
           name: Report-Range
           description: An optional header that resellers can use to specify whether to include data from children customers. <table><tr><th>Value</th><th>Behavior</th></tr><tr><td>self-only</td><td>Include edge hostnames of the caller.</td></tr><tr><td>children-only</td><td>Include edge hostnames of children customers only.</td></tr><tr><td>self+children</td><td>Include edge hostnames of both the caller and children customers.</td></tr></table>
@@ -2682,8 +2682,8 @@ paths:
             default: self-only
             enum:
               - self-only
-              - self+children
               - children-only
+              - self+children
           in: header
           name: Report-Range
           description: An optional header that resellers can use to specify whether to include data from children customers. <table><tr><th>Value</th><th>Behavior</th></tr><tr><td>self-only</td><td>Include certificates owned by or shared with the caller.</td></tr><tr><td>children-only</td><td>Include certificates owned by or shared with children customers only.</td></tr><tr><td>self+children</td><td>Include certificates owned by or shared with the caller or children customers.</td></tr></table>
@@ -3821,11 +3821,11 @@ paths:
           description: Enter an RFC 3339 format date to return validation tasks which were submitted no later than this date.
         - schema:
             type: string
+            default: self-only
             enum:
               - self-only
-              - self+children
               - children-only
-            default: self-only
+              - self+children
           in: header
           name: Report-Range
           description: An optional header that resellers can use to specify whether to include data from children customers. <table><tr><th>Value</th><th>Behavior</th></tr><tr><td>self-only</td><td>Include validation tasks of the caller.</td></tr><tr><td>children-only</td><td>Include validation tasks of children customers only.</td></tr><tr><td>self+children</td><td>Include validation tasks of both the caller and children customers.</td></tr></table>
@@ -4257,11 +4257,11 @@ paths:
           description: Enter an RFC 3339 format date to return deployments which were submitted no later than this date.
         - schema:
             type: string
+            default: self-only
             enum:
               - self-only
-              - self+children
               - children-only
-            default: self-only
+              - self+children
           in: header
           name: Report-Range
           description: An optional header that resellers can use to specify whether to include data from children customers. <table><tr><th>Value</th><th>Behavior</th></tr><tr><td>self-only</td><td>Include deployment tasks of the caller.</td></tr><tr><td>children-only</td><td>Include deployment tasks of children customers only</td></tr><tr><td>self+children</td><td>Include deployment tasks of both the caller and children customers.</td></tr></table>
@@ -4751,11 +4751,11 @@ paths:
           description: 'If you are a reseller, you can use this header to specify the ID of a child customer.'
         - schema:
             type: string
+            default: self-only
             enum:
               - self-only
-              - self+children
               - children-only
-            default: self-only
+              - self+children
           in: header
           name: Report-Range
           description: An optional header that resellers can use to specify whether to include data from children customers. <table><tr><th>Value</th><th>Behavior</th></tr><tr><td>self-only</td><td>Include hostnames of the caller.</td></tr><tr><td>children-only</td><td>Include hostnames of children customers only.</td></tr><tr><td>self+children</td><td>Include hostnames of both the caller and children customers.</td></tr></table>
@@ -5024,6 +5024,7 @@ paths:
           source: |
             ./cdnapi.sh POST /report/vol?type=fiveminutes -p -m 2024-10 -j body.json
       requestBody:
+        required: true
         content:
           application/json:
             schema:
@@ -5043,7 +5044,7 @@ paths:
                   filters:
                     hostnames:
                       - endtoendsds.domain.info
-        description: 'The request body can include filters to customize the results. By default, data from all hostnames is included.'
+        description: 'The request body can include filters to customize the results. By default, data from all hostnames is included. The request body is required; if you have no filters to specify, send an empty JSON object (<code>{}</code>).'
       parameters:
         - schema:
             type: string
@@ -5187,6 +5188,7 @@ paths:
       tags:
         - Reports
       requestBody:
+        required: true
         content:
           application/json:
             schema:
@@ -5199,7 +5201,7 @@ paths:
                       - endtoendsds.domain.info
                     serverGroups:
                       - standard
-        description: 'The request body can include filters to customize the results. By default, data from all hostnames and server groups will be included.'
+        description: 'The request body can include filters to customize the results. By default, data from all hostnames and server groups will be included. The request body is required; if you have no filters to specify, send an empty JSON object (<code>{}</code>).'
       parameters:
         - schema:
             type: string
@@ -5335,6 +5337,7 @@ paths:
           source: |
             ./cdnapi.sh POST /report/req?type=fiveminutes -p -m 2024-10 -j body.json
       requestBody:
+        required: true
         content:
           application/json:
             schema:
@@ -5345,7 +5348,7 @@ paths:
                   filters:
                     hostnames:
                       - endtoendsds.domain.info
-        description: 'The request body can include filters to customize the results. By default, data from all hostnames is included.'
+        description: 'The request body can include filters to customize the results. By default, data from all hostnames is included. The request body is required; if you have no filters to specify, send an empty JSON object (<code>{}</code>).'
       operationId: getEdgeRequests
       parameters:
         - schema:
@@ -5484,6 +5487,7 @@ paths:
       description: |
         Get the bandwidth in Mbps to CDN Pro edge servers during a time period. Query parameters let you specify the time period and scheme. Filter the results further by passing a <i>filters</i> object in the request. This report's data has a latency of less than two minutes.
       requestBody:
+        required: true
         content:
           application/json:
             schema:
@@ -5494,7 +5498,7 @@ paths:
                   filters:
                     hostnames:
                       - domain.info
-        description: 'The request body can include filters to customize the results. By default, data from all hostnames will be included.'
+        description: 'The request body can include filters to customize the results. By default, data from all hostnames will be included. The request body is required; if you have no filters to specify, send an empty JSON object (<code>{}</code>).'
       parameters:
         - schema:
             type: string
@@ -5671,6 +5675,7 @@ paths:
             ./cdnapi.sh POST /report/statusCodeDetails?type=fiveminutes -p -m 2024-10 -j body.json
       description: 'Gets details about HTTP status codes returned by requests to CDN Pro edge servers during a time period. Query parameters let you specify the time period, scheme, and granularity so you can monitor changes during the period. Filter the results further by passing a <i>filters</i> object in the request. This report''s data has a latency of up to thirty minutes.'
       requestBody:
+        required: true
         content:
           application/json:
             schema:
@@ -5729,7 +5734,7 @@ paths:
                   filters:
                     hostnames:
                       - domain.info
-        description: 'The request body can include filters to customize the results. By default, data from all hostnames are included.'
+        description: 'The request body can include filters to customize the results. By default, data from all hostnames are included. The request body is required; if you have no filters to specify, send an empty JSON object (<code>{}</code>).'
       parameters:
         - schema:
             type: string
@@ -5866,6 +5871,7 @@ paths:
             ./cdnapi.sh POST /report/reqOrigin?type=fiveminutes -p -m 2024-10 -j body.json
       description: Get the number of requests to your origin servers during a time period. Query parameters let you specify the time period and scheme. Filter the results further by passing a <i>filters</i> object in the request. This report's data has a latency of less than two minutes.
       requestBody:
+        required: true
         content:
           application/json:
             schema:
@@ -5876,7 +5882,7 @@ paths:
                   filters:
                     hostnames:
                       - domain.info
-        description: 'The request body can include filters to customize the results. By default, data from all hostnames are included.'
+        description: 'The request body can include filters to customize the results. By default, data from all hostnames are included. The request body is required; if you have no filters to specify, send an empty JSON object (<code>{}</code>).'
       parameters:
         - schema:
             type: string
@@ -6083,6 +6089,7 @@ paths:
             ./cdnapi.sh POST /report/statusCodeDetailsOrigin?type=fiveminutes -p -m 2024-10 -j body.json
       description: 'Gets details about HTTP status codes returned by requests to your origin servers during a time period. Query parameters let you specify the time period, scheme, and granularity so you can monitor changes during the period. Filter the results further by passing a <i>filters</i> object in the request. This report''s data has a latency of up to thirty minutes.'
       requestBody:
+        required: true
         content:
           application/json:
             schema:
@@ -6141,7 +6148,7 @@ paths:
                   filters:
                     hostnames:
                       - domain.info
-        description: 'The request body can include filters to customize the results. By default, data from all hostnames are included.'
+        description: 'The request body can include filters to customize the results. By default, data from all hostnames are included. The request body is required; if you have no filters to specify, send an empty JSON object (<code>{}</code>).'
       parameters:
         - schema:
             type: string
@@ -6333,6 +6340,7 @@ paths:
           name: On-Behalf-Of
           description: 'If you are a reseller, you can use this header to specify the ID of a child customer.'
       requestBody:
+        required: true
         content:
           application/json:
             schema:
@@ -6380,7 +6388,7 @@ paths:
                         x-stoplight:
                           id: v0es54cfi7n84
                         type: string
-        description: 'The request body can include filters to customize the results. By default, data from all hostnames will be included.'
+        description: 'The request body can include filters to customize the results. By default, data from all hostnames will be included. The request body is required; if you have no filters to specify, send an empty JSON object (<code>{}</code>).'
   /cdn/report/upVol:
     post:
       summary: Get the edge upload traffic volume
@@ -6466,6 +6474,7 @@ paths:
           source: |
             ./cdnapi.sh POST /report/upVol?type=fiveminutes -p -m 2024-10 -j body.json
       requestBody:
+        required: true
         content:
           application/json:
             schema:
@@ -6513,7 +6522,7 @@ paths:
                         x-stoplight:
                           id: h1sz5cbe4n7lp
                         type: string
-        description: 'The request body can include filters to customize the results. By default, data from all hostnames will be included.'
+        description: 'The request body can include filters to customize the results. By default, data from all hostnames will be included. The request body is required; if you have no filters to specify, send an empty JSON object (<code>{}</code>).'
       parameters:
         - schema:
             type: string
@@ -7063,11 +7072,11 @@ paths:
           description: 'A decimal value indicating the maximum success rate of purge requests to return. By default, all are returned.'
         - schema:
             type: string
+            default: self-only
             enum:
               - self-only
-              - self+children
               - children-only
-            default: self-only
+              - self+children
           in: header
           name: Report-Range
           description: An optional header that resellers can use to specify whether to include data from children customers. <table><tr><th>Value</th><th>Behavior</th></tr><tr><td>self-only</td><td>Include purge requests by the caller only.</td></tr><tr><td>children-only</td><td>Include purge requests by children customers only.</td></tr><tr><td>self+children</td><td>Include purge requests by both the caller and children customers.</td></tr></table>
@@ -7185,6 +7194,10 @@ paths:
           description: Maximum number of annotations to return.
         - schema:
             type: string
+            enum:
+              - self-only
+              - children-only
+              - self+children
           in: header
           name: Report-Range
           description: An optional header that resellers can use to specify whether to include annotations from children customers. <table><tr><th>Value</th><th>Behavior</th></tr><tr><td>self-only</td><td>Include annotations from the caller.</td></tr><tr><td>children-only</td><td>Only annotations owned by children customers will be included.</td></tr><tr><td>self+children</td><td>Include annotations of both the caller and children customers.</td></tr></table>
@@ -7979,7 +7992,17 @@ paths:
           in: header
           name: On-Behalf-Of
           description: 'If you are a reseller, you can use this header to specify the ID of a child customer.'
+        - schema:
+            type: string
+            enum:
+              - self-only
+              - children-only
+              - self+children
+          in: header
+          name: Report-Range
+          description: An optional header that resellers can use to specify whether to include data from children customers. <table><tr><th>Value</th><th>Behavior</th></tr><tr><td>self-only</td><td>Include hostnames from the caller.</td></tr><tr><td>children-only</td><td>Only hostnames owned by children customers will be included.</td></tr><tr><td>self+children</td><td>Include data from hostnames of both the caller and children customers.</td></tr></table>
       requestBody:
+        required: true
         content:
           application/json:
             schema:
@@ -7999,7 +8022,7 @@ paths:
                   filters:
                     serverGroups:
                       - standard
-        description: 'The request body can include filters to customize the results. By default, data from all hostnames are included.'
+        description: 'The request body can include filters to customize the results. By default, data from all hostnames are included. The request body is required; if you have no filters or groupBy to specify, send an empty JSON object (<code>{}</code>).'
     parameters: []
     get:
       summary: Get a summary of traffic volume
@@ -8243,6 +8266,15 @@ paths:
           in: header
           name: On-Behalf-Of
           description: 'If you are a reseller, you can use this header to specify the ID of a child customer.'
+        - schema:
+            type: string
+            enum:
+              - self-only
+              - children-only
+              - self+children
+          in: header
+          name: Report-Range
+          description: An optional header that resellers can use to specify whether to include data from children customers. <table><tr><th>Value</th><th>Behavior</th></tr><tr><td>self-only</td><td>Include hostnames from the caller.</td></tr><tr><td>children-only</td><td>Only hostnames owned by children customers will be included.</td></tr><tr><td>self+children</td><td>Include data from hostnames of both the caller and children customers.</td></tr></table>
   /ngadmin/contacts:
     post:
       summary: Create a portal user account
@@ -8621,11 +8653,11 @@ paths:
           description: 'Filter users by status.  An account can be <i>active</i>, which means login is allowed; <i>pending</i>, which means the user has been invited to use the portal but has not completed setting up an account; or <i>suspended</i>, which prevents logins.'
         - schema:
             type: string
+            default: self-only
             enum:
               - self-only
-              - self+children
               - children-only
-            default: self-only
+              - self+children
           in: header
           name: Report-Range
           description: An optional header that resellers can use to specify whether to include data from children customers. <table><tr><th>Value</th><th>Behavior</th></tr><tr><td>self-only</td><td>Include accounts of the caller.</td></tr><tr><td>children-only</td><td>Include  accounts of children customers only.</td></tr><tr><td>self+children</td><td>Include accounts of both the caller and children customers.</td></tr></table>
@@ -9289,8 +9321,8 @@ paths:
             default: self-only
             enum:
               - self-only
-              - self+children
               - children-only
+              - self+children
           in: header
           name: Report-Range
           description: An optional header that resellers can use to specify whether to include data from children customers. <table><tr><th>Value</th><th>Behavior</th></tr><tr><td>self-only</td><td>Include API accounts of the caller.</td></tr><tr><td>children-only</td><td>Include API accounts of children customers only.</td></tr><tr><td>self+children</td><td>Include API accounts of both the caller and children customers.</td></tr></table>
@@ -9798,7 +9830,17 @@ paths:
           name: type
           description: 'Indicates the granularity of returned data. By default, 00:00:00 in UTC is used as the beginning of a day. If you wish to use a different offset from UTC, you can append -12, -11, -10, -9, -8, -7, -6, -5, -4, -3, -2, -1, +1, +2, +3, +4, +5, +6, +7, +8, +9, +10, +11, +12, +13, +14.  For example, <code>type=daily+8</code> means the day as defined in UTC+8 time.'
           required: true
+        - schema:
+            type: string
+            enum:
+              - self-only
+              - children-only
+              - self+children
+          in: header
+          name: Report-Range
+          description: An optional header that resellers can use to specify whether to include data from children customers. <table><tr><th>Value</th><th>Behavior</th></tr><tr><td>self-only</td><td>Include edge hostnames from the caller.</td></tr><tr><td>children-only</td><td>Only edge hostnames owned by children customers will be included.</td></tr><tr><td>self+children</td><td>Include data from edge hostnames of both the caller and children customers.</td></tr></table>
       requestBody:
+        required: true
         content:
           application/json:
             schema:
@@ -9820,7 +9862,7 @@ paths:
                     edgeHostnames:
                       - myedgehost1.qtlglb.com
                       - myedgehost2.qtlglb.com
-        description: 'Optionally specify the edge hostnames to obtain statistics for them. If unspecified, data for all edge hostnames in your account will be returned.'
+        description: 'Optionally specify the edge hostnames to obtain statistics for them. If unspecified, data for all edge hostnames in your account will be returned. The request body is required; if you have no filters to specify, send an empty JSON object (<code>{}</code>).'
     parameters: []
   /cdn/report/edgeHostnameReqSummary:
     post:
@@ -9926,7 +9968,17 @@ paths:
           in: header
           name: On-Behalf-Of
           description: 'If you are a reseller, you can use this header to specify the ID of a child customer.'
+        - schema:
+            type: string
+            enum:
+              - self-only
+              - children-only
+              - self+children
+          in: header
+          name: Report-Range
+          description: An optional header that resellers can use to specify whether to include data from children customers. <table><tr><th>Value</th><th>Behavior</th></tr><tr><td>self-only</td><td>Include edge hostnames from the caller.</td></tr><tr><td>children-only</td><td>Only edge hostnames owned by children customers will be included.</td></tr><tr><td>self+children</td><td>Include data from edge hostnames of both the caller and children customers.</td></tr></table>
       requestBody:
+        required: true
         content:
           application/json:
             schema:
@@ -9960,7 +10012,7 @@ paths:
                     edgeHostnames:
                       - myedgehost1.qtlglb.com
                       - myedgehost2.qtlglb.com
-        description: You can request a breakdown of requests by edge hostname.
+        description: You can request a breakdown of requests by edge hostname. The request body is required; if you have no filters or groupBy to specify, send an empty JSON object (<code>{}</code>).
     parameters: []
     get:
       summary: Get edge hostname summary statistics
@@ -10068,6 +10120,15 @@ paths:
           in: query
           name: groupBy
           description: Specify "edgeHostnames" to get data for each edge hostname. Omit to get only a cumulative total.
+        - schema:
+            type: string
+            enum:
+              - self-only
+              - children-only
+              - self+children
+          in: header
+          name: Report-Range
+          description: An optional header that resellers can use to specify whether to include data from children customers. <table><tr><th>Value</th><th>Behavior</th></tr><tr><td>self-only</td><td>Include edge hostnames from the caller.</td></tr><tr><td>children-only</td><td>Only edge hostnames owned by children customers will be included.</td></tr><tr><td>self+children</td><td>Include data from edge hostnames of both the caller and children customers.</td></tr></table>
   /cdn/isps:
     get:
       summary: Get a list of ISPs
@@ -12670,8 +12731,8 @@ paths:
             default: self-only
             enum:
               - self-only
-              - self+children
               - children-only
+              - self+children
           in: header
           name: Report-Range
           description: An optional header that resellers can use to specify whether to include data from children customers. <table><tr><th>Value</th><th>Behavior</th></tr><tr><td>self-only</td><td>Return service quota of the caller only.</td></tr><tr><td>children-only</td><td>Include service quotas of children customers only.</td></tr><tr><td>self+children</td><td>Include service quotas of both the caller and children customers.</td></tr></table>
@@ -13057,6 +13118,10 @@ paths:
       parameters:
         - schema:
             type: string
+            enum:
+              - self-only
+              - children-only
+              - self+children
           in: header
           description: |
             An optional header that resellers can use to specify whether to include data from children customers. <table><tr><th>Value</th><th>Behavior</th></tr><tr><td>self-only</td><td>Include hostnames from the caller.</td></tr><tr><td>children-only</td><td>Only hostnames owned by children customers will be included.</td></tr><tr><td>self+children</td><td>Include data from hostnames of both the caller and children customers.</td></tr></table>
@@ -13097,6 +13162,7 @@ paths:
           name: scheme
           description: Choose whether to include HTTP and HTTPS traffic in the results. The default "all" includes both types of traffic.
       requestBody:
+        required: true
         content:
           application/json:
             schema:
@@ -13147,7 +13213,7 @@ paths:
                   filters:
                     hostnames:
                       - mydomain.com
-        description: 'The request body can include filters to customize the results. By default, data from all hostnames are included.'
+        description: 'The request body can include filters to customize the results. By default, data from all hostnames are included. The request body is required; if you have no filters to specify, send an empty JSON object (<code>{}</code>).'
   /cdn/report/fastOriginVol:
     post:
       summary: Get origin fast route traffic volume
@@ -13241,6 +13307,10 @@ paths:
       parameters:
         - schema:
             type: string
+            enum:
+              - self-only
+              - children-only
+              - self+children
           in: header
           name: Report-Range
           description: |
@@ -13281,6 +13351,7 @@ paths:
           name: scheme
           description: Choose whether to include HTTP and HTTPS traffic in the results. The default "all" includes both types of traffic.
       requestBody:
+        required: true
         content:
           application/json:
             schema:
@@ -13333,7 +13404,7 @@ paths:
                   filters:
                     hostnames:
                       - mydomain.com
-        description: 'The request body can include filters to customize the results. By default, data from all hostnames are included.'
+        description: 'The request body can include filters to customize the results. By default, data from all hostnames are included. The request body is required; if you have no filters to specify, send an empty JSON object (<code>{}</code>).'
   '/cdn/serviceQuotas/customer/{customerId}':
     parameters:
       - schema:
@@ -13638,6 +13709,10 @@ paths:
       parameters:
         - schema:
             type: string
+            enum:
+              - self-only
+              - children-only
+              - self+children
           in: header
           name: Report-Range
           description: An optional header that resellers can use to specify whether to include data from children customers. <table><tr><th>Value</th><th>Behavior</th></tr><tr><td>self-only</td><td>Include hostnames from the caller.</td></tr><tr><td>children-only</td><td>Only hostnames owned by children customers will be included.</td></tr><tr><td>self+children</td><td>Include data from hostnames of both the caller and children customers.</td></tr></table>
@@ -13679,6 +13754,7 @@ paths:
           description: Choose whether to include HTTP and HTTPS traffic in the results. The default "all" includes both types of traffic.
       description: Get the amount of CPU time in seconds used to handle requests for your content.
       requestBody:
+        required: true
         content:
           application/json:
             schema:
@@ -13730,7 +13806,7 @@ paths:
                   filters:
                     hostnames:
                       - endtoendsds.domain.info
-        description: 'The request body can include filters to customize the results. By default, data from all hostnames and server groups will be included.'
+        description: 'The request body can include filters to customize the results. By default, data from all hostnames and server groups will be included. The request body is required; if you have no filters to specify, send an empty JSON object (<code>{}</code>).'
   /cdn/report/avgEdgeRtt:
     post:
       summary: Get the average edge round trip time
@@ -13790,6 +13866,10 @@ paths:
       parameters:
         - schema:
             type: string
+            enum:
+              - self-only
+              - children-only
+              - self+children
           in: header
           name: Report-Range
           description: An optional header that resellers can use to specify whether to include data from children customers. <table><tr><th>Value</th><th>Behavior</th></tr><tr><td>self-only</td><td>Include hostnames from the caller.</td></tr><tr><td>children-only</td><td>Only hostnames owned by children customers will be included.</td></tr><tr><td>self+children</td><td>Include data from hostnames of both the caller and children customers.</td></tr></table>
@@ -13831,6 +13911,7 @@ paths:
           description: Choose whether to include HTTP and HTTPS traffic in the results. The default "all" includes both types of traffic.
       description: Get the average round trip time (RTT) between CDN Pro edge servers and clients for your content. The value is reported in microseconds and is averaged over all measured requests in each time interval.
       requestBody:
+        required: true
         content:
           application/json:
             schema:
@@ -13861,7 +13942,7 @@ paths:
                   filters:
                     hostnames:
                       - endtoendsds.domain.info
-        description: 'The request body can include filters to customize the results. By default, data from all hostnames will be included.'
+        description: 'The request body can include filters to customize the results. By default, data from all hostnames will be included. The request body is required; if you have no filters to specify, send an empty JSON object (<code>{}</code>).'
   '/cdn/hostnames/historical/{hostname}':
     parameters:
       - schema:
@@ -14326,8 +14407,8 @@ paths:
             default: self-only
             enum:
               - self-only
-              - self+children
               - children-only
+              - self+children
           in: header
           name: Report-Range
           description: An optional header that resellers can use to specify whether to include data from children customers. <table><tr><th>Value</th><th>Behavior</th></tr><tr><td>self-only</td><td>Include prefetch requests by the caller only.</td></tr><tr><td>children-only</td><td>Include prefetch requests by children customers only.</td></tr><tr><td>self+children</td><td>Include prefetch requests by both the caller and children customers.</td></tr></table>
@@ -14380,7 +14461,7 @@ paths:
                                 description: HTTP header value.
                       required:
                         - url
-                  metadata:
+                  metaData:
                     type: object
                     description: Details about the prefetch request's status.
                     properties:
@@ -15453,7 +15534,17 @@ paths:
           in: header
           name: On-Behalf-Of
           description: 'If you are a reseller, you can use this header to specify the ID of a child customer.'
+        - schema:
+            type: string
+            enum:
+              - self-only
+              - children-only
+              - self+children
+          in: header
+          name: Report-Range
+          description: An optional header that resellers can use to specify whether to include data from children customers. <table><tr><th>Value</th><th>Behavior</th></tr><tr><td>self-only</td><td>Include hostnames from the caller.</td></tr><tr><td>children-only</td><td>Only hostnames owned by children customers will be included.</td></tr><tr><td>self+children</td><td>Include data from hostnames of both the caller and children customers.</td></tr></table>
       requestBody:
+        required: true
         content:
           application/json:
             schema:
@@ -15473,7 +15564,7 @@ paths:
                   filters:
                     serverGroups:
                       - standard
-        description: 'The request body can include filters to customize the results. By default, data from all hostnames are included.'
+        description: 'The request body can include filters to customize the results. By default, data from all hostnames are included. The request body is required; if you have no filters or groupBy to specify, send an empty JSON object (<code>{}</code>).'
     get:
       summary: Get a summary of requests
       operationId: get-cdn-report-reqSummary
@@ -15538,6 +15629,15 @@ paths:
           in: query
           name: groupBy
           description: 'You can group results using any combination of up to two of ''hostnames'', ''serverGroups'', ''customerIds'', ''propertyHostnames'',  ''propertyIds'', and ''legacyTypes'' by specifying a comma-separated list of the keywords.'
+        - schema:
+            type: string
+            enum:
+              - self-only
+              - children-only
+              - self+children
+          in: header
+          name: Report-Range
+          description: An optional header that resellers can use to specify whether to include data from children customers. <table><tr><th>Value</th><th>Behavior</th></tr><tr><td>self-only</td><td>Include hostnames from the caller.</td></tr><tr><td>children-only</td><td>Only hostnames owned by children customers will be included.</td></tr><tr><td>self+children</td><td>Include data from hostnames of both the caller and children customers.</td></tr></table>
       tags:
         - Reports
   /cdn/webhooks:
@@ -15663,11 +15763,11 @@ paths:
           description: Maximum number of webhooks to return.
         - schema:
             type: string
+            default: self-only
             enum:
               - self-only
-              - self+children
               - children-only
-            default: self-only
+              - self+children
           in: header
           name: Report-Range
           description: An optional header that resellers can use to specify whether to include data from children customers. <table><tr><th>Value</th><th>Behavior</th></tr><tr><td>self-only</td><td>Return webhooks of the caller only.</td></tr><tr><td>children-only</td><td>Include webhooks of children customers only.</td></tr><tr><td>self+children</td><td>Include webhooks of both the caller and children customers.</td></tr></table>
@@ -16307,6 +16407,10 @@ paths:
           description: 'If you are a reseller, you can use this header to specify the ID of a child customer.'
         - schema:
             type: string
+            enum:
+              - self-only
+              - children-only
+              - self+children
           in: header
           name: Report-Range
           description: An optional header that resellers can use to specify whether to include data from children customers. <table><tr><th>Value</th><th>Behavior</th></tr><tr><td>self-only</td><td>Include secrets from the caller.</td></tr><tr><td>children-only</td><td>Only secrets owned by children customers will be included.</td></tr><tr><td>self+children</td><td>Include secrets of both the caller and children customers.</td></tr></table>
@@ -16861,6 +16965,10 @@ paths:
           description: Maximum number of log configurations to return.
         - schema:
             type: string
+            enum:
+              - self-only
+              - children-only
+              - self+children
           in: header
           name: Report-Range
           description: An optional header that resellers can use to specify whether to include data from children customers. <table><tr><th>Value</th><th>Behavior</th></tr><tr><td>self-only</td><td>Include log configurations from the caller.</td></tr><tr><td>children-only</td><td>Only log configurations owned by children customers will be included.</td></tr><tr><td>self+children</td><td>Include log configurations of both the caller and children customers.</td></tr></table>
@@ -16934,6 +17042,7 @@ paths:
       tags:
         - Log Configuration Management
       requestBody:
+        required: true
         content:
           application/json:
             schema:
@@ -16948,6 +17057,12 @@ paths:
                   logDownloadStorageDays: 14
                   logDownloadFileSpanMinutes: 30
         description: The request body describes the log format you want.
+      parameters:
+        - schema:
+            type: string
+          in: header
+          name: On-Behalf-Of
+          description: 'If you are a reseller, you can use this header to specify the ID of a child customer.'
   '/cdn/report/logConfigs/{id}':
     parameters:
       - schema:
@@ -17336,6 +17451,7 @@ paths:
 
         The URL is valid for 24 hours. If you need to download the logs again after that, you must make another request to this API to get a new URL.
       requestBody:
+        required: true
         content:
           application/json:
             schema:
@@ -17357,7 +17473,7 @@ paths:
                   filters:
                     hostnames:
                       - myreports.domain.info
-        description: Indicates the hostnames whose logs you want.
+        description: Indicates the hostnames whose logs you want. The request body is required; if you have no filters to specify, send an empty JSON object (<code>{}</code>).
     get:
       summary: Get access logs for a hostname
       operationId: get-cdn-report-logDownload
@@ -17595,7 +17711,17 @@ paths:
           in: query
           name: scheme
           description: 'Limit the results to the specified scheme. By default, all traffic is returned.'
+        - schema:
+            type: string
+            enum:
+              - self-only
+              - children-only
+              - self+children
+          in: header
+          name: Report-Range
+          description: An optional header that resellers can use to specify whether to include data from children customers. <table><tr><th>Value</th><th>Behavior</th></tr><tr><td>self-only</td><td>Include hostnames from the caller.</td></tr><tr><td>children-only</td><td>Only hostnames owned by children customers will be included.</td></tr><tr><td>self+children</td><td>Include data from hostnames of both the caller and children customers.</td></tr></table>
       requestBody:
+        required: true
         content:
           application/json:
             schema:
@@ -17688,7 +17814,7 @@ paths:
                 value:
                   groupBy:
                     - hostnames
-        description: 'The request body can include filters to customize the results. By default, data from all hostnames are included.'
+        description: 'The request body can include filters to customize the results. By default, data from all hostnames are included. The request body is required; if you have no filters or groupBy to specify, send an empty JSON object (<code>{}</code>).'
     get:
       summary: Get a summary of traffic bandwidth
       operationId: get-cdn-report-bandwidthSummary
@@ -17762,6 +17888,15 @@ paths:
           in: query
           name: groupBy
           description: 'You can group results using any combination of up to two of ''hostnames'', ''serverGroups'', ''customerIds'', '' propertyHostnames'',  and ''legacyTypes'' by specifying a comma-separated list of the keywords. Only resellers can specify ''customerIds''.'
+        - schema:
+            type: string
+            enum:
+              - self-only
+              - children-only
+              - self+children
+          in: header
+          name: Report-Range
+          description: An optional header that resellers can use to specify whether to include data from children customers. <table><tr><th>Value</th><th>Behavior</th></tr><tr><td>self-only</td><td>Include hostnames from the caller.</td></tr><tr><td>children-only</td><td>Only hostnames owned by children customers will be included.</td></tr><tr><td>self+children</td><td>Include data from hostnames of both the caller and children customers.</td></tr></table>
   /cdn/report/edgeStatusSummary:
     post:
       summary: Get a summary of status codes returned by edge servers
@@ -17851,7 +17986,17 @@ paths:
           in: header
           name: On-Behalf-Of
           description: 'If you are a reseller, you can use this header to specify the ID of a child customer.'
+        - schema:
+            type: string
+            enum:
+              - self-only
+              - children-only
+              - self+children
+          in: header
+          name: Report-Range
+          description: An optional header that resellers can use to specify whether to include data from children customers. <table><tr><th>Value</th><th>Behavior</th></tr><tr><td>self-only</td><td>Include hostnames from the caller.</td></tr><tr><td>children-only</td><td>Only hostnames owned by children customers will be included.</td></tr><tr><td>self+children</td><td>Include data from hostnames of both the caller and children customers.</td></tr></table>
       requestBody:
+        required: true
         content:
           application/json:
             schema:
@@ -17926,7 +18071,7 @@ paths:
                   groupBy:
                     - serverGroups
                     - customerIds
-        description: The request body can include options to customize the results.
+        description: The request body can include options to customize the results. The request body is required; if you have no filters or groupBy to specify, send an empty JSON object (<code>{}</code>).
     get:
       summary: Get a summary of status codes returned by edge servers
       operationId: get-cdn-reports-edgeStatusSummary
@@ -17996,6 +18141,15 @@ paths:
           in: query
           name: groupBy
           description: 'You can group results using any combination of up to two of ''hostnames'', ''serverGroups'', ''customerIds'', and ''propertyHostnames'' by specifying a comma-separated list of the keywords. Only resellers can specify ''customerIds''.'
+        - schema:
+            type: string
+            enum:
+              - self-only
+              - children-only
+              - self+children
+          in: header
+          name: Report-Range
+          description: An optional header that resellers can use to specify whether to include data from children customers. <table><tr><th>Value</th><th>Behavior</th></tr><tr><td>self-only</td><td>Include hostnames from the caller.</td></tr><tr><td>children-only</td><td>Only hostnames owned by children customers will be included.</td></tr><tr><td>self+children</td><td>Include data from hostnames of both the caller and children customers.</td></tr></table>
   /cdn/publicIpList:
     get:
       summary: Get IP addresses of the CDN
@@ -18228,7 +18382,17 @@ paths:
           in: header
           name: On-Behalf-Of
           description: 'If you are a reseller, you can use this header to specify the ID of a child customer.'
+        - schema:
+            type: string
+            enum:
+              - self-only
+              - children-only
+              - self+children
+          in: header
+          name: Report-Range
+          description: An optional header that resellers can use to specify whether to include data from children customers. <table><tr><th>Value</th><th>Behavior</th></tr><tr><td>self-only</td><td>Include hostnames from the caller.</td></tr><tr><td>children-only</td><td>Only hostnames owned by children customers will be included.</td></tr><tr><td>self+children</td><td>Include data from hostnames of both the caller and children customers.</td></tr></table>
       requestBody:
+        required: true
         content:
           application/json:
             schema:
@@ -18303,7 +18467,7 @@ paths:
                   groupBy:
                     - serverGroups
                     - customerIds
-        description: The request body can include options to filter and group the results.
+        description: The request body can include options to filter and group the results. The request body is required; if you have no filters or groupBy to specify, send an empty JSON object (<code>{}</code>).
     get:
       summary: Get a summary of status codes returned by origin servers
       operationId: get-cdn-reports-originStatusSummary
@@ -18373,6 +18537,15 @@ paths:
           in: query
           name: groupBy
           description: 'You can group results using any combination of up to two of ''hostnames'', ''serverGroups'', ''customerIds'', and ''propertyHostnames'' by specifying a comma-separated list of the keywords. Only resellers can specify ''customerIds''.'
+        - schema:
+            type: string
+            enum:
+              - self-only
+              - children-only
+              - self+children
+          in: header
+          name: Report-Range
+          description: An optional header that resellers can use to specify whether to include data from children customers. <table><tr><th>Value</th><th>Behavior</th></tr><tr><td>self-only</td><td>Include hostnames from the caller.</td></tr><tr><td>children-only</td><td>Only hostnames owned by children customers will be included.</td></tr><tr><td>self+children</td><td>Include data from hostnames of both the caller and children customers.</td></tr></table>
   /cdn/report/cpuSummary:
     post:
       summary: Get a summary of CPU usage
@@ -18458,7 +18631,17 @@ paths:
           in: header
           name: On-Behalf-Of
           description: 'If you are a reseller, you can use this header to specify the ID of a child customer.'
+        - schema:
+            type: string
+            enum:
+              - self-only
+              - children-only
+              - self+children
+          in: header
+          name: Report-Range
+          description: An optional header that resellers can use to specify whether to include data from children customers. <table><tr><th>Value</th><th>Behavior</th></tr><tr><td>self-only</td><td>Include hostnames from the caller.</td></tr><tr><td>children-only</td><td>Only hostnames owned by children customers will be included.</td></tr><tr><td>self+children</td><td>Include data from hostnames of both the caller and children customers.</td></tr></table>
       requestBody:
+        required: true
         content:
           application/json:
             schema:
@@ -18529,7 +18712,7 @@ paths:
                 value:
                   groupBy:
                     - hostnames
-        description: 'The request body can include filters to customize the results. By default, data from all hostnames are included.'
+        description: 'The request body can include filters to customize the results. By default, data from all hostnames are included. The request body is required; if you have no filters or groupBy to specify, send an empty JSON object (<code>{}</code>).'
     parameters: []
     get:
       summary: Get a summary of CPU usage
@@ -18616,6 +18799,15 @@ paths:
           in: header
           name: On-Behalf-Of
           description: 'If you are a reseller, you can use this header to specify the ID of a child customer.'
+        - schema:
+            type: string
+            enum:
+              - self-only
+              - children-only
+              - self+children
+          in: header
+          name: Report-Range
+          description: An optional header that resellers can use to specify whether to include data from children customers. <table><tr><th>Value</th><th>Behavior</th></tr><tr><td>self-only</td><td>Include hostnames from the caller.</td></tr><tr><td>children-only</td><td>Only hostnames owned by children customers will be included.</td></tr><tr><td>self+children</td><td>Include data from hostnames of both the caller and children customers.</td></tr></table>
   /cdn/prefetches/prefetchTokens:
     get:
       summary: Get available prefetch requests
@@ -18962,6 +19154,11 @@ paths:
           in: query
           name: search
           description: 'The value of the search parameter is matched on the name, description, and destinationURL fields of log aggregation points. Partial matches are supported.'
+        - schema:
+            type: string
+          in: header
+          name: On-Behalf-Of
+          description: 'If you are a reseller, you can use this header to specify the ID of a child customer.'
     post:
       summary: Create a log aggregation point
       tags:
@@ -19123,6 +19320,12 @@ paths:
                 - name
                 - destinationURL
         description: The request body defines the parameters of the aggregation point.
+      parameters:
+        - schema:
+            type: string
+          in: header
+          name: On-Behalf-Of
+          description: 'If you are a reseller, you can use this header to specify the ID of a child customer.'
   '/cdn/logAggregationPoints/{id}':
     parameters:
       - schema:
@@ -19274,7 +19477,12 @@ paths:
           source: |
             ./cdnapi.sh GET /logAggregationPoints/12
       description: Use this API to get details about a log aggregation point.
-      parameters: []
+      parameters:
+        - schema:
+            type: string
+          in: header
+          name: On-Behalf-Of
+          description: 'If you are a reseller, you can use this header to specify the ID of a child customer.'
     delete:
       summary: Delete a log aggregation point
       tags:
@@ -19305,6 +19513,12 @@ paths:
           source: |
             ./cdnapi.sh DELETE /logAggregationPoints/12
       description: Use this API to delete a log aggregation point.
+      parameters:
+        - schema:
+            type: string
+          in: header
+          name: On-Behalf-Of
+          description: 'If you are a reseller, you can use this header to specify the ID of a child customer.'
     patch:
       summary: Update a log aggregation point
       tags:
@@ -19445,6 +19659,11 @@ paths:
           in: header
           name: If-Unmodified-Since
           description: 'The date and time at which the resource is expected to have been last modified, in RFC 1123 format. If the resource has been modified after this date, the server will reject the request with a 412 response.'
+        - schema:
+            type: string
+          in: header
+          name: On-Behalf-Of
+          description: 'If you are a reseller, you can use this header to specify the ID of a child customer.'
   /ngadmin/ipDetails:
     post:
       summary: Check if IP addresses belong to the CDN Pro platform
@@ -19623,6 +19842,7 @@ paths:
           description: |
             An optional header that resellers can use to specify whether to include data from children customers. <table><tr><th>Value</th><th>Behavior</th></tr><tr><td>self-only</td><td>Include hostnames from the caller.</td></tr><tr><td>children-only</td><td>Only hostnames owned by children customers will be included.</td></tr><tr><td>self+children</td><td>Include data from hostnames of both the caller and children customers.</td></tr></table>
       requestBody:
+        required: true
         content:
           application/json:
             schema:
@@ -19653,7 +19873,7 @@ paths:
                       description: List of content codes for which to return data. Content codes can be defined in your properties' <i>loadBalancerLogic</i> field by setting values for the variable $content_code.
                       items:
                         type: string
-        description: 'The request body can include filters to customize the results. By default, data from all hostnames is included.'
+        description: 'The request body can include filters to customize the results. By default, data from all hostnames is included. The request body is required; if you have no filters to specify, send an empty JSON object (<code>{}</code>).'
   /cdn/report/bandwidthL7:
     post:
       summary: Get the L7 traffic bandwidth
@@ -19750,6 +19970,7 @@ paths:
           description: |
             An optional header that resellers can use to specify whether to include data from children customers. <table><tr><th>Value</th><th>Behavior</th></tr><tr><td>self-only</td><td>Include hostnames from the caller.</td></tr><tr><td>children-only</td><td>Only hostnames owned by children customers will be included.</td></tr><tr><td>self+children</td><td>Include data from hostnames of both the caller and children customers.</td></tr></table>          
       requestBody:
+        required: true
         content:
           application/json:
             schema:
@@ -19775,7 +19996,7 @@ paths:
                       description: List of content codes for which to return data. Content codes can be defined in your properties' <i>loadBalancerLogic</i> field by setting values for the variable $content_code.
                       items:
                         type: string
-        description: 'The request body can include filters to customize the results. By default, data from all hostnames is included.'
+        description: 'The request body can include filters to customize the results. By default, data from all hostnames is included. The request body is required; if you have no filters to specify, send an empty JSON object (<code>{}</code>).'
   /cdn/report/volL7Summary:
     post:
       summary: Get a summary of L7 traffic volume
@@ -19874,10 +20095,15 @@ paths:
           description: 'If you are a reseller, you can use this header to specify the ID of a child customer.'
         - schema:
             type: string
+            enum:
+              - self-only
+              - children-only
+              - self+children
           in: header
           name: Report-Range
           description: An optional header that resellers can use to specify whether to include data from children customers. <table><tr><th>Value</th><th>Behavior</th></tr><tr><td>self-only</td><td>Include hostnames from the caller.</td></tr><tr><td>children-only</td><td>Only hostnames owned by children customers will be included.</td></tr><tr><td>self+children</td><td>Include data from hostnames of both the caller and children customers.</td></tr></table>
       requestBody:
+        required: true
         content:
           application/json:
             schema:
@@ -19926,7 +20152,7 @@ paths:
                   filters: {}
                   groupBy:
                     - hostnames
-        description: 'The request body can include filters to customize the results. By default, data from all hostnames are included.'
+        description: 'The request body can include filters to customize the results. By default, data from all hostnames are included. The request body is required; if you have no filters or groupBy to specify, send an empty JSON object (<code>{}</code>).'
     parameters: []
     get:
       summary: Get a summary of L7 traffic volume
@@ -20022,6 +20248,10 @@ paths:
           description: 'You can group results using any combination of up to two of ''hostnames'', ''propertyHostnames'', and ''contentCodes'' by specifying a comma-separated list of the keywords.'
         - schema:
             type: string
+            enum:
+              - self-only
+              - children-only
+              - self+children
           in: header
           name: Report-Range
           description: An optional header that resellers can use to specify whether to include data from children customers. <table><tr><th>Value</th><th>Behavior</th></tr><tr><td>self-only</td><td>Include hostnames from the caller.</td></tr><tr><td>children-only</td><td>Only hostnames owned by children customers will be included.</td></tr><tr><td>self+children</td><td>Include data from hostnames of both the caller and children customers.</td></tr></table>
@@ -20108,10 +20338,15 @@ paths:
           required: true
         - schema:
             type: string
+            enum:
+              - self-only
+              - children-only
+              - self+children
           in: header
           name: Report-Range
           description: An optional header that resellers can use to specify whether to include data from children customers. <table><tr><th>Value</th><th>Behavior</th></tr><tr><td>self-only</td><td>Include hostnames from the caller.</td></tr><tr><td>children-only</td><td>Only hostnames owned by children customers will be included.</td></tr><tr><td>self+children</td><td>Include data from hostnames of both the caller and children customers.</td></tr></table>
       requestBody:
+        required: true
         content:
           application/json:
             schema:
@@ -20155,7 +20390,7 @@ paths:
                 value:
                   groupBy:
                     - hostnames
-        description: 'The request body can include filters to customize the results. By default, data from all hostnames are included.'
+        description: 'The request body can include filters to customize the results. By default, data from all hostnames are included. The request body is required; if you have no filters or groupBy to specify, send an empty JSON object (<code>{}</code>).'
     get:
       summary: Get a summary of layer 7 traffic bandwidth
       operationId: get-cdn-report-bandwidthL7Summary
@@ -20191,6 +20426,10 @@ paths:
           description: 'You can group results using any combination of up to two of ''hostnames'', ''propertyHostnames'', and ''contentCodes'' by specifying a comma-separated list of the keywords.'
         - schema:
             type: string
+            enum:
+              - self-only
+              - children-only
+              - self+children
           in: header
           name: Report-Range
           description: An optional header that resellers can use to specify whether to include data from children customers. <table><tr><th>Value</th><th>Behavior</th></tr><tr><td>self-only</td><td>Include hostnames from the caller.</td></tr><tr><td>children-only</td><td>Only hostnames owned by children customers will be included.</td></tr><tr><td>self+children</td><td>Include data from hostnames of both the caller and children customers.</td></tr></table>
@@ -20439,12 +20678,14 @@ paths:
       parameters:
         - schema:
             type: string
+            format: date-time
           in: query
           name: startdate
           required: true
           description: 'RFC 3339 date indicating the beginning of the time period. The time must be specified using the UTC timezone. Example: <code>startdate=2025-03-14T00:00:00Z</code>'
         - schema:
             type: string
+            format: date-time
           in: query
           name: enddate
           description: 'RFC 3339 date indicating the end of the time period. The time must be specified using the UTC timezone. Example: <code>enddate=2025-03-18T00:00:00Z</code>'

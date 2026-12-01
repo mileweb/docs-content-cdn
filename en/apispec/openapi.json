@@ -5729,8 +5729,8 @@
               "default": "self-only",
               "enum": [
                 "self-only",
-                "self+children",
-                "children-only"
+                "children-only",
+                "self+children"
               ]
             },
             "in": "header",
@@ -6415,12 +6415,12 @@
           {
             "schema": {
               "type": "string",
+              "default": "self-only",
               "enum": [
                 "self-only",
-                "self+children",
-                "children-only"
-              ],
-              "default": "self-only"
+                "children-only",
+                "self+children"
+              ]
             },
             "in": "header",
             "name": "Report-Range",
@@ -7101,8 +7101,8 @@
               "default": "self-only",
               "enum": [
                 "self-only",
-                "self+children",
-                "children-only"
+                "children-only",
+                "self+children"
               ]
             },
             "in": "header",
@@ -8738,12 +8738,12 @@
           {
             "schema": {
               "type": "string",
+              "default": "self-only",
               "enum": [
                 "self-only",
-                "self+children",
-                "children-only"
-              ],
-              "default": "self-only"
+                "children-only",
+                "self+children"
+              ]
             },
             "in": "header",
             "name": "Report-Range",
@@ -9362,12 +9362,12 @@
           {
             "schema": {
               "type": "string",
+              "default": "self-only",
               "enum": [
                 "self-only",
-                "self+children",
-                "children-only"
-              ],
-              "default": "self-only"
+                "children-only",
+                "self+children"
+              ]
             },
             "in": "header",
             "name": "Report-Range",
@@ -10262,12 +10262,12 @@
           {
             "schema": {
               "type": "string",
+              "default": "self-only",
               "enum": [
                 "self-only",
-                "self+children",
-                "children-only"
-              ],
-              "default": "self-only"
+                "children-only",
+                "self+children"
+              ]
             },
             "in": "header",
             "name": "Report-Range",
@@ -10866,6 +10866,7 @@
           }
         ],
         "requestBody": {
+          "required": true,
           "content": {
             "application/json": {
               "schema": {
@@ -11038,7 +11039,7 @@
               }
             }
           },
-          "description": "The request body can include filters to customize the results. By default, data from all hostnames is included."
+          "description": "The request body can include filters to customize the results. By default, data from all hostnames is included. The request body is required; if you have no filters to specify, send an empty JSON object (<code>{}</code>)."
         },
         "parameters": [
           {
@@ -11368,6 +11369,7 @@
           "Reports"
         ],
         "requestBody": {
+          "required": true,
           "content": {
             "application/json": {
               "schema": {
@@ -11458,7 +11460,7 @@
               }
             }
           },
-          "description": "The request body can include filters to customize the results. By default, data from all hostnames and server groups will be included."
+          "description": "The request body can include filters to customize the results. By default, data from all hostnames and server groups will be included. The request body is required; if you have no filters to specify, send an empty JSON object (<code>{}</code>)."
         },
         "parameters": [
           {
@@ -11781,6 +11783,7 @@
           }
         ],
         "requestBody": {
+          "required": true,
           "content": {
             "application/json": {
               "schema": {
@@ -11868,7 +11871,7 @@
               }
             }
           },
-          "description": "The request body can include filters to customize the results. By default, data from all hostnames is included."
+          "description": "The request body can include filters to customize the results. By default, data from all hostnames is included. The request body is required; if you have no filters to specify, send an empty JSON object (<code>{}</code>)."
         },
         "operationId": "getEdgeRequests",
         "parameters": [
@@ -12193,6 +12196,7 @@
         ],
         "description": "Get the bandwidth in Mbps to CDN Pro edge servers during a time period. Query parameters let you specify the time period and scheme. Filter the results further by passing a <i>filters</i> object in the request. This report's data has a latency of less than two minutes.\n",
         "requestBody": {
+          "required": true,
           "content": {
             "application/json": {
               "schema": {
@@ -12280,7 +12284,7 @@
               }
             }
           },
-          "description": "The request body can include filters to customize the results. By default, data from all hostnames will be included."
+          "description": "The request body can include filters to customize the results. By default, data from all hostnames will be included. The request body is required; if you have no filters to specify, send an empty JSON object (<code>{}</code>)."
         },
         "parameters": [
           {
@@ -12810,6 +12814,7 @@
         ],
         "description": "Gets details about HTTP status codes returned by requests to CDN Pro edge servers during a time period. Query parameters let you specify the time period, scheme, and granularity so you can monitor changes during the period. Filter the results further by passing a <i>filters</i> object in the request. This report's data has a latency of up to thirty minutes.",
         "requestBody": {
+          "required": true,
           "content": {
             "application/json": {
               "schema": {
@@ -12897,7 +12902,7 @@
               }
             }
           },
-          "description": "The request body can include filters to customize the results. By default, data from all hostnames are included."
+          "description": "The request body can include filters to customize the results. By default, data from all hostnames are included. The request body is required; if you have no filters to specify, send an empty JSON object (<code>{}</code>)."
         },
         "parameters": [
           {
@@ -13221,6 +13226,7 @@
         ],
         "description": "Get the number of requests to your origin servers during a time period. Query parameters let you specify the time period and scheme. Filter the results further by passing a <i>filters</i> object in the request. This report's data has a latency of less than two minutes.",
         "requestBody": {
+          "required": true,
           "content": {
             "application/json": {
               "schema": {
@@ -13308,7 +13314,7 @@
               }
             }
           },
-          "description": "The request body can include filters to customize the results. By default, data from all hostnames are included."
+          "description": "The request body can include filters to customize the results. By default, data from all hostnames are included. The request body is required; if you have no filters to specify, send an empty JSON object (<code>{}</code>)."
         },
         "parameters": [
           {
@@ -13898,6 +13904,7 @@
         ],
         "description": "Gets details about HTTP status codes returned by requests to your origin servers during a time period. Query parameters let you specify the time period, scheme, and granularity so you can monitor changes during the period. Filter the results further by passing a <i>filters</i> object in the request. This report's data has a latency of up to thirty minutes.",
         "requestBody": {
+          "required": true,
           "content": {
             "application/json": {
               "schema": {
@@ -13985,7 +13992,7 @@
               }
             }
           },
-          "description": "The request body can include filters to customize the results. By default, data from all hostnames are included."
+          "description": "The request body can include filters to customize the results. By default, data from all hostnames are included. The request body is required; if you have no filters to specify, send an empty JSON object (<code>{}</code>)."
         },
         "parameters": [
           {
@@ -14384,6 +14391,7 @@
           }
         ],
         "requestBody": {
+          "required": true,
           "content": {
             "application/json": {
               "schema": {
@@ -14454,7 +14462,7 @@
               }
             }
           },
-          "description": "The request body can include filters to customize the results. By default, data from all hostnames will be included."
+          "description": "The request body can include filters to customize the results. By default, data from all hostnames will be included. The request body is required; if you have no filters to specify, send an empty JSON object (<code>{}</code>)."
         }
       }
     },
@@ -14703,6 +14711,7 @@
           }
         ],
         "requestBody": {
+          "required": true,
           "content": {
             "application/json": {
               "schema": {
@@ -14773,7 +14782,7 @@
               }
             }
           },
-          "description": "The request body can include filters to customize the results. By default, data from all hostnames will be included."
+          "description": "The request body can include filters to customize the results. By default, data from all hostnames will be included. The request body is required; if you have no filters to specify, send an empty JSON object (<code>{}</code>)."
         },
         "parameters": [
           {
@@ -15523,12 +15532,12 @@
           {
             "schema": {
               "type": "string",
+              "default": "self-only",
               "enum": [
                 "self-only",
-                "self+children",
-                "children-only"
-              ],
-              "default": "self-only"
+                "children-only",
+                "self+children"
+              ]
             },
             "in": "header",
             "name": "Report-Range",
@@ -15775,7 +15784,12 @@
           },
           {
             "schema": {
-              "type": "string"
+              "type": "string",
+              "enum": [
+                "self-only",
+                "children-only",
+                "self+children"
+              ]
             },
             "in": "header",
             "name": "Report-Range",
@@ -17119,9 +17133,23 @@
             "in": "header",
             "name": "On-Behalf-Of",
             "description": "If you are a reseller, you can use this header to specify the ID of a child customer."
+          },
+          {
+            "schema": {
+              "type": "string",
+              "enum": [
+                "self-only",
+                "children-only",
+                "self+children"
+              ]
+            },
+            "in": "header",
+            "name": "Report-Range",
+            "description": "An optional header that resellers can use to specify whether to include data from children customers. <table><tr><th>Value</th><th>Behavior</th></tr><tr><td>self-only</td><td>Include hostnames from the caller.</td></tr><tr><td>children-only</td><td>Only hostnames owned by children customers will be included.</td></tr><tr><td>self+children</td><td>Include data from hostnames of both the caller and children customers.</td></tr></table>"
           }
         ],
         "requestBody": {
+          "required": true,
           "content": {
             "application/json": {
               "schema": {
@@ -17255,7 +17283,7 @@
               }
             }
           },
-          "description": "The request body can include filters to customize the results. By default, data from all hostnames are included."
+          "description": "The request body can include filters to customize the results. By default, data from all hostnames are included. The request body is required; if you have no filters or groupBy to specify, send an empty JSON object (<code>{}</code>)."
         }
       },
       "parameters": [],
@@ -17714,6 +17742,19 @@
             "in": "header",
             "name": "On-Behalf-Of",
             "description": "If you are a reseller, you can use this header to specify the ID of a child customer."
+          },
+          {
+            "schema": {
+              "type": "string",
+              "enum": [
+                "self-only",
+                "children-only",
+                "self+children"
+              ]
+            },
+            "in": "header",
+            "name": "Report-Range",
+            "description": "An optional header that resellers can use to specify whether to include data from children customers. <table><tr><th>Value</th><th>Behavior</th></tr><tr><td>self-only</td><td>Include hostnames from the caller.</td></tr><tr><td>children-only</td><td>Only hostnames owned by children customers will be included.</td></tr><tr><td>self+children</td><td>Include data from hostnames of both the caller and children customers.</td></tr></table>"
           }
         ]
       }
@@ -18361,12 +18402,12 @@
           {
             "schema": {
               "type": "string",
+              "default": "self-only",
               "enum": [
                 "self-only",
-                "self+children",
-                "children-only"
-              ],
-              "default": "self-only"
+                "children-only",
+                "self+children"
+              ]
             },
             "in": "header",
             "name": "Report-Range",
@@ -19324,8 +19365,8 @@
               "default": "self-only",
               "enum": [
                 "self-only",
-                "self+children",
-                "children-only"
+                "children-only",
+                "self+children"
               ]
             },
             "in": "header",
@@ -20310,9 +20351,23 @@
             "name": "type",
             "description": "Indicates the granularity of returned data. By default, 00:00:00 in UTC is used as the beginning of a day. If you wish to use a different offset from UTC, you can append -12, -11, -10, -9, -8, -7, -6, -5, -4, -3, -2, -1, +1, +2, +3, +4, +5, +6, +7, +8, +9, +10, +11, +12, +13, +14.  For example, <code>type=daily+8</code> means the day as defined in UTC+8 time.",
             "required": true
+          },
+          {
+            "schema": {
+              "type": "string",
+              "enum": [
+                "self-only",
+                "children-only",
+                "self+children"
+              ]
+            },
+            "in": "header",
+            "name": "Report-Range",
+            "description": "An optional header that resellers can use to specify whether to include data from children customers. <table><tr><th>Value</th><th>Behavior</th></tr><tr><td>self-only</td><td>Include edge hostnames from the caller.</td></tr><tr><td>children-only</td><td>Only edge hostnames owned by children customers will be included.</td></tr><tr><td>self+children</td><td>Include data from edge hostnames of both the caller and children customers.</td></tr></table>"
           }
         ],
         "requestBody": {
+          "required": true,
           "content": {
             "application/json": {
               "schema": {
@@ -20347,7 +20402,7 @@
               }
             }
           },
-          "description": "Optionally specify the edge hostnames to obtain statistics for them. If unspecified, data for all edge hostnames in your account will be returned."
+          "description": "Optionally specify the edge hostnames to obtain statistics for them. If unspecified, data for all edge hostnames in your account will be returned. The request body is required; if you have no filters to specify, send an empty JSON object (<code>{}</code>)."
         }
       },
       "parameters": []
@@ -20634,9 +20689,23 @@
             "in": "header",
             "name": "On-Behalf-Of",
             "description": "If you are a reseller, you can use this header to specify the ID of a child customer."
+          },
+          {
+            "schema": {
+              "type": "string",
+              "enum": [
+                "self-only",
+                "children-only",
+                "self+children"
+              ]
+            },
+            "in": "header",
+            "name": "Report-Range",
+            "description": "An optional header that resellers can use to specify whether to include data from children customers. <table><tr><th>Value</th><th>Behavior</th></tr><tr><td>self-only</td><td>Include edge hostnames from the caller.</td></tr><tr><td>children-only</td><td>Only edge hostnames owned by children customers will be included.</td></tr><tr><td>self+children</td><td>Include data from edge hostnames of both the caller and children customers.</td></tr></table>"
           }
         ],
         "requestBody": {
+          "required": true,
           "content": {
             "application/json": {
               "schema": {
@@ -20688,7 +20757,7 @@
               }
             }
           },
-          "description": "You can request a breakdown of requests by edge hostname."
+          "description": "You can request a breakdown of requests by edge hostname. The request body is required; if you have no filters or groupBy to specify, send an empty JSON object (<code>{}</code>)."
         }
       },
       "parameters": [],
@@ -20978,6 +21047,19 @@
             "in": "query",
             "name": "groupBy",
             "description": "Specify \"edgeHostnames\" to get data for each edge hostname. Omit to get only a cumulative total."
+          },
+          {
+            "schema": {
+              "type": "string",
+              "enum": [
+                "self-only",
+                "children-only",
+                "self+children"
+              ]
+            },
+            "in": "header",
+            "name": "Report-Range",
+            "description": "An optional header that resellers can use to specify whether to include data from children customers. <table><tr><th>Value</th><th>Behavior</th></tr><tr><td>self-only</td><td>Include edge hostnames from the caller.</td></tr><tr><td>children-only</td><td>Only edge hostnames owned by children customers will be included.</td></tr><tr><td>self+children</td><td>Include data from edge hostnames of both the caller and children customers.</td></tr></table>"
           }
         ]
       }
@@ -26043,8 +26125,8 @@
               "default": "self-only",
               "enum": [
                 "self-only",
-                "self+children",
-                "children-only"
+                "children-only",
+                "self+children"
               ]
             },
             "in": "header",
@@ -27274,7 +27356,12 @@
         "parameters": [
           {
             "schema": {
-              "type": "string"
+              "type": "string",
+              "enum": [
+                "self-only",
+                "children-only",
+                "self+children"
+              ]
             },
             "in": "header",
             "description": "An optional header that resellers can use to specify whether to include data from children customers. <table><tr><th>Value</th><th>Behavior</th></tr><tr><td>self-only</td><td>Include hostnames from the caller.</td></tr><tr><td>children-only</td><td>Only hostnames owned by children customers will be included.</td></tr><tr><td>self+children</td><td>Include data from hostnames of both the caller and children customers.</td></tr></table>\n",
@@ -27333,6 +27420,7 @@
           }
         ],
         "requestBody": {
+          "required": true,
           "content": {
             "application/json": {
               "schema": {
@@ -27406,7 +27494,7 @@
               }
             }
           },
-          "description": "The request body can include filters to customize the results. By default, data from all hostnames are included."
+          "description": "The request body can include filters to customize the results. By default, data from all hostnames are included. The request body is required; if you have no filters to specify, send an empty JSON object (<code>{}</code>)."
         }
       }
     },
@@ -27544,7 +27632,12 @@
         "parameters": [
           {
             "schema": {
-              "type": "string"
+              "type": "string",
+              "enum": [
+                "self-only",
+                "children-only",
+                "self+children"
+              ]
             },
             "in": "header",
             "name": "Report-Range",
@@ -27603,6 +27696,7 @@
           }
         ],
         "requestBody": {
+          "required": true,
           "content": {
             "application/json": {
               "schema": {
@@ -27682,7 +27776,7 @@
               }
             }
           },
-          "description": "The request body can include filters to customize the results. By default, data from all hostnames are included."
+          "description": "The request body can include filters to customize the results. By default, data from all hostnames are included. The request body is required; if you have no filters to specify, send an empty JSON object (<code>{}</code>)."
         }
       }
     },
@@ -29080,7 +29174,12 @@
         "parameters": [
           {
             "schema": {
-              "type": "string"
+              "type": "string",
+              "enum": [
+                "self-only",
+                "children-only",
+                "self+children"
+              ]
             },
             "in": "header",
             "name": "Report-Range",
@@ -29141,6 +29240,7 @@
         ],
         "description": "Get the amount of CPU time in seconds used to handle requests for your content.",
         "requestBody": {
+          "required": true,
           "content": {
             "application/json": {
               "schema": {
@@ -29216,7 +29316,7 @@
               }
             }
           },
-          "description": "The request body can include filters to customize the results. By default, data from all hostnames and server groups will be included."
+          "description": "The request body can include filters to customize the results. By default, data from all hostnames and server groups will be included. The request body is required; if you have no filters to specify, send an empty JSON object (<code>{}</code>)."
         }
       }
     },
@@ -29416,7 +29516,12 @@
         "parameters": [
           {
             "schema": {
-              "type": "string"
+              "type": "string",
+              "enum": [
+                "self-only",
+                "children-only",
+                "self+children"
+              ]
             },
             "in": "header",
             "name": "Report-Range",
@@ -29477,6 +29582,7 @@
         ],
         "description": "Get the average round trip time (RTT) between CDN Pro edge servers and clients for your content. The value is reported in microseconds and is averaged over all measured requests in each time interval.",
         "requestBody": {
+          "required": true,
           "content": {
             "application/json": {
               "schema": {
@@ -29524,7 +29630,7 @@
               }
             }
           },
-          "description": "The request body can include filters to customize the results. By default, data from all hostnames will be included."
+          "description": "The request body can include filters to customize the results. By default, data from all hostnames will be included. The request body is required; if you have no filters to specify, send an empty JSON object (<code>{}</code>)."
         }
       }
     },
@@ -30197,8 +30303,8 @@
               "default": "self-only",
               "enum": [
                 "self-only",
-                "self+children",
-                "children-only"
+                "children-only",
+                "self+children"
               ]
             },
             "in": "header",
@@ -30273,7 +30379,7 @@
                         ]
                       }
                     },
-                    "metadata": {
+                    "metaData": {
                       "type": "object",
                       "description": "Details about the prefetch request's status.",
                       "properties": {
@@ -31855,9 +31961,23 @@
             "in": "header",
             "name": "On-Behalf-Of",
             "description": "If you are a reseller, you can use this header to specify the ID of a child customer."
+          },
+          {
+            "schema": {
+              "type": "string",
+              "enum": [
+                "self-only",
+                "children-only",
+                "self+children"
+              ]
+            },
+            "in": "header",
+            "name": "Report-Range",
+            "description": "An optional header that resellers can use to specify whether to include data from children customers. <table><tr><th>Value</th><th>Behavior</th></tr><tr><td>self-only</td><td>Include hostnames from the caller.</td></tr><tr><td>children-only</td><td>Only hostnames owned by children customers will be included.</td></tr><tr><td>self+children</td><td>Include data from hostnames of both the caller and children customers.</td></tr></table>"
           }
         ],
         "requestBody": {
+          "required": true,
           "content": {
             "application/json": {
               "schema": {
@@ -31992,7 +32112,7 @@
               }
             }
           },
-          "description": "The request body can include filters to customize the results. By default, data from all hostnames are included."
+          "description": "The request body can include filters to customize the results. By default, data from all hostnames are included. The request body is required; if you have no filters or groupBy to specify, send an empty JSON object (<code>{}</code>)."
         }
       },
       "get": {
@@ -32176,6 +32296,19 @@
             "in": "query",
             "name": "groupBy",
             "description": "You can group results using any combination of up to two of 'hostnames', 'serverGroups', 'customerIds', 'propertyHostnames',  'propertyIds', and 'legacyTypes' by specifying a comma-separated list of the keywords."
+          },
+          {
+            "schema": {
+              "type": "string",
+              "enum": [
+                "self-only",
+                "children-only",
+                "self+children"
+              ]
+            },
+            "in": "header",
+            "name": "Report-Range",
+            "description": "An optional header that resellers can use to specify whether to include data from children customers. <table><tr><th>Value</th><th>Behavior</th></tr><tr><td>self-only</td><td>Include hostnames from the caller.</td></tr><tr><td>children-only</td><td>Only hostnames owned by children customers will be included.</td></tr><tr><td>self+children</td><td>Include data from hostnames of both the caller and children customers.</td></tr></table>"
           }
         ],
         "tags": [
@@ -32355,12 +32488,12 @@
           {
             "schema": {
               "type": "string",
+              "default": "self-only",
               "enum": [
                 "self-only",
-                "self+children",
-                "children-only"
-              ],
-              "default": "self-only"
+                "children-only",
+                "self+children"
+              ]
             },
             "in": "header",
             "name": "Report-Range",
@@ -33248,7 +33381,12 @@
           },
           {
             "schema": {
-              "type": "string"
+              "type": "string",
+              "enum": [
+                "self-only",
+                "children-only",
+                "self+children"
+              ]
             },
             "in": "header",
             "name": "Report-Range",
@@ -34089,7 +34227,12 @@
           },
           {
             "schema": {
-              "type": "string"
+              "type": "string",
+              "enum": [
+                "self-only",
+                "children-only",
+                "self+children"
+              ]
             },
             "in": "header",
             "name": "Report-Range",
@@ -34203,6 +34346,7 @@
           "Log Configuration Management"
         ],
         "requestBody": {
+          "required": true,
           "content": {
             "application/json": {
               "schema": {
@@ -34269,7 +34413,17 @@
             }
           },
           "description": "The request body describes the log format you want."
-        }
+        },
+        "parameters": [
+          {
+            "schema": {
+              "type": "string"
+            },
+            "in": "header",
+            "name": "On-Behalf-Of",
+            "description": "If you are a reseller, you can use this header to specify the ID of a child customer."
+          }
+        ]
       }
     },
     "/cdn/report/logConfigs/{id}": {
@@ -34954,6 +35108,7 @@
         ],
         "description": "Get access logs representing requests to one or more hostnames in your deployed properties. These logs contain data from requests made 2 or more hours earlier. By default, only logs within the past 14 days are available, and they are separated into files each covering part of a day.\n\nTo obtain logs for a hostname, you must first specify the format of the logs by <a href=\"/apidocs/log-configuration-management/post-cdn-report-logconfigs\">creating a log configuration</a> that applies to the hostname. Requests to your content made after the applicable log configuration has been created will be logged. Otherwise, no logs will be available for download.\n\nFor example, suppose you define a log configuration format as follows:\n<br/>\n<pre>\n%cltip %rmtuser [%utctime] \"%method %url %protocol\" %statuscode %rspsize \"%referer\" \"%ua\" %rsptime\n</pre>\n\nThis API will return a list of available logs such as:\n\n<pre>\n{\n  \"logs\":[\n          {\n          \"dateFrom\":\"2024-03-21T00:00:00Z\",\n          \"dateTo\":\"2024-03-21T00:29:59Z\",\n          \"fileSize\":105878,          \"logUrl\":\"https://logdcenter.chinanetcenter.com/logd/v2/download/0621c8fc87ba5d548ab0a878ff6f077351d082ecdf60cbd6d60e98?traceId=ac6d696c657765625f74657374cf0000018e604202d8cd1e39\",\n          \"hostname\":\"mydomain.domain.info\"\n          }\n        ]\n}\n</pre>\n\nThe logUrl field contains a URL to a gzip-compressed log file consisting of rows such as the following:<br/>\n<pre>\n9.8.7.6 - [21/Mar/2024:19:59:57 +0000] \"GET http://mydomain.domain.info/i/js/tab.js HTTP/1.1\" 304 529 \"http://mydomain.domain.info/?q=downloads\" \"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/95.0.4638.54 Safari/537.36\" 76\n</pre>\n\nThe URL is valid for 24 hours. If you need to download the logs again after that, you must make another request to this API to get a new URL.\n",
         "requestBody": {
+          "required": true,
           "content": {
             "application/json": {
               "schema": {
@@ -34988,7 +35143,7 @@
               }
             }
           },
-          "description": "Indicates the hostnames whose logs you want."
+          "description": "Indicates the hostnames whose logs you want. The request body is required; if you have no filters to specify, send an empty JSON object (<code>{}</code>)."
         }
       },
       "get": {
@@ -35408,9 +35563,23 @@
             "in": "query",
             "name": "scheme",
             "description": "Limit the results to the specified scheme. By default, all traffic is returned."
+          },
+          {
+            "schema": {
+              "type": "string",
+              "enum": [
+                "self-only",
+                "children-only",
+                "self+children"
+              ]
+            },
+            "in": "header",
+            "name": "Report-Range",
+            "description": "An optional header that resellers can use to specify whether to include data from children customers. <table><tr><th>Value</th><th>Behavior</th></tr><tr><td>self-only</td><td>Include hostnames from the caller.</td></tr><tr><td>children-only</td><td>Only hostnames owned by children customers will be included.</td></tr><tr><td>self+children</td><td>Include data from hostnames of both the caller and children customers.</td></tr></table>"
           }
         ],
         "requestBody": {
+          "required": true,
           "content": {
             "application/json": {
               "schema": {
@@ -35544,7 +35713,7 @@
               }
             }
           },
-          "description": "The request body can include filters to customize the results. By default, data from all hostnames are included."
+          "description": "The request body can include filters to customize the results. By default, data from all hostnames are included. The request body is required; if you have no filters or groupBy to specify, send an empty JSON object (<code>{}</code>)."
         }
       },
       "get": {
@@ -35757,6 +35926,19 @@
             "in": "query",
             "name": "groupBy",
             "description": "You can group results using any combination of up to two of 'hostnames', 'serverGroups', 'customerIds', ' propertyHostnames',  and 'legacyTypes' by specifying a comma-separated list of the keywords. Only resellers can specify 'customerIds'."
+          },
+          {
+            "schema": {
+              "type": "string",
+              "enum": [
+                "self-only",
+                "children-only",
+                "self+children"
+              ]
+            },
+            "in": "header",
+            "name": "Report-Range",
+            "description": "An optional header that resellers can use to specify whether to include data from children customers. <table><tr><th>Value</th><th>Behavior</th></tr><tr><td>self-only</td><td>Include hostnames from the caller.</td></tr><tr><td>children-only</td><td>Only hostnames owned by children customers will be included.</td></tr><tr><td>self+children</td><td>Include data from hostnames of both the caller and children customers.</td></tr></table>"
           }
         ]
       }
@@ -35982,9 +36164,23 @@
             "in": "header",
             "name": "On-Behalf-Of",
             "description": "If you are a reseller, you can use this header to specify the ID of a child customer."
+          },
+          {
+            "schema": {
+              "type": "string",
+              "enum": [
+                "self-only",
+                "children-only",
+                "self+children"
+              ]
+            },
+            "in": "header",
+            "name": "Report-Range",
+            "description": "An optional header that resellers can use to specify whether to include data from children customers. <table><tr><th>Value</th><th>Behavior</th></tr><tr><td>self-only</td><td>Include hostnames from the caller.</td></tr><tr><td>children-only</td><td>Only hostnames owned by children customers will be included.</td></tr><tr><td>self+children</td><td>Include data from hostnames of both the caller and children customers.</td></tr></table>"
           }
         ],
         "requestBody": {
+          "required": true,
           "content": {
             "application/json": {
               "schema": {
@@ -36091,7 +36287,7 @@
               }
             }
           },
-          "description": "The request body can include options to customize the results."
+          "description": "The request body can include options to customize the results. The request body is required; if you have no filters or groupBy to specify, send an empty JSON object (<code>{}</code>)."
         }
       },
       "get": {
@@ -36284,6 +36480,19 @@
             "in": "query",
             "name": "groupBy",
             "description": "You can group results using any combination of up to two of 'hostnames', 'serverGroups', 'customerIds', and 'propertyHostnames' by specifying a comma-separated list of the keywords. Only resellers can specify 'customerIds'."
+          },
+          {
+            "schema": {
+              "type": "string",
+              "enum": [
+                "self-only",
+                "children-only",
+                "self+children"
+              ]
+            },
+            "in": "header",
+            "name": "Report-Range",
+            "description": "An optional header that resellers can use to specify whether to include data from children customers. <table><tr><th>Value</th><th>Behavior</th></tr><tr><td>self-only</td><td>Include hostnames from the caller.</td></tr><tr><td>children-only</td><td>Only hostnames owned by children customers will be included.</td></tr><tr><td>self+children</td><td>Include data from hostnames of both the caller and children customers.</td></tr></table>"
           }
         ]
       }
@@ -36675,9 +36884,23 @@
             "in": "header",
             "name": "On-Behalf-Of",
             "description": "If you are a reseller, you can use this header to specify the ID of a child customer."
+          },
+          {
+            "schema": {
+              "type": "string",
+              "enum": [
+                "self-only",
+                "children-only",
+                "self+children"
+              ]
+            },
+            "in": "header",
+            "name": "Report-Range",
+            "description": "An optional header that resellers can use to specify whether to include data from children customers. <table><tr><th>Value</th><th>Behavior</th></tr><tr><td>self-only</td><td>Include hostnames from the caller.</td></tr><tr><td>children-only</td><td>Only hostnames owned by children customers will be included.</td></tr><tr><td>self+children</td><td>Include data from hostnames of both the caller and children customers.</td></tr></table>"
           }
         ],
         "requestBody": {
+          "required": true,
           "content": {
             "application/json": {
               "schema": {
@@ -36784,7 +37007,7 @@
               }
             }
           },
-          "description": "The request body can include options to filter and group the results."
+          "description": "The request body can include options to filter and group the results. The request body is required; if you have no filters or groupBy to specify, send an empty JSON object (<code>{}</code>)."
         }
       },
       "get": {
@@ -36977,6 +37200,19 @@
             "in": "query",
             "name": "groupBy",
             "description": "You can group results using any combination of up to two of 'hostnames', 'serverGroups', 'customerIds', and 'propertyHostnames' by specifying a comma-separated list of the keywords. Only resellers can specify 'customerIds'."
+          },
+          {
+            "schema": {
+              "type": "string",
+              "enum": [
+                "self-only",
+                "children-only",
+                "self+children"
+              ]
+            },
+            "in": "header",
+            "name": "Report-Range",
+            "description": "An optional header that resellers can use to specify whether to include data from children customers. <table><tr><th>Value</th><th>Behavior</th></tr><tr><td>self-only</td><td>Include hostnames from the caller.</td></tr><tr><td>children-only</td><td>Only hostnames owned by children customers will be included.</td></tr><tr><td>self+children</td><td>Include data from hostnames of both the caller and children customers.</td></tr></table>"
           }
         ]
       }
@@ -37192,9 +37428,23 @@
             "in": "header",
             "name": "On-Behalf-Of",
             "description": "If you are a reseller, you can use this header to specify the ID of a child customer."
+          },
+          {
+            "schema": {
+              "type": "string",
+              "enum": [
+                "self-only",
+                "children-only",
+                "self+children"
+              ]
+            },
+            "in": "header",
+            "name": "Report-Range",
+            "description": "An optional header that resellers can use to specify whether to include data from children customers. <table><tr><th>Value</th><th>Behavior</th></tr><tr><td>self-only</td><td>Include hostnames from the caller.</td></tr><tr><td>children-only</td><td>Only hostnames owned by children customers will be included.</td></tr><tr><td>self+children</td><td>Include data from hostnames of both the caller and children customers.</td></tr></table>"
           }
         ],
         "requestBody": {
+          "required": true,
           "content": {
             "application/json": {
               "schema": {
@@ -37295,7 +37545,7 @@
               }
             }
           },
-          "description": "The request body can include filters to customize the results. By default, data from all hostnames are included."
+          "description": "The request body can include filters to customize the results. By default, data from all hostnames are included. The request body is required; if you have no filters or groupBy to specify, send an empty JSON object (<code>{}</code>)."
         }
       },
       "parameters": [],
@@ -37511,6 +37761,19 @@
             "in": "header",
             "name": "On-Behalf-Of",
             "description": "If you are a reseller, you can use this header to specify the ID of a child customer."
+          },
+          {
+            "schema": {
+              "type": "string",
+              "enum": [
+                "self-only",
+                "children-only",
+                "self+children"
+              ]
+            },
+            "in": "header",
+            "name": "Report-Range",
+            "description": "An optional header that resellers can use to specify whether to include data from children customers. <table><tr><th>Value</th><th>Behavior</th></tr><tr><td>self-only</td><td>Include hostnames from the caller.</td></tr><tr><td>children-only</td><td>Only hostnames owned by children customers will be included.</td></tr><tr><td>self+children</td><td>Include data from hostnames of both the caller and children customers.</td></tr></table>"
           }
         ]
       }
@@ -38007,6 +38270,14 @@
             "in": "query",
             "name": "search",
             "description": "The value of the search parameter is matched on the name, description, and destinationURL fields of log aggregation points. Partial matches are supported."
+          },
+          {
+            "schema": {
+              "type": "string"
+            },
+            "in": "header",
+            "name": "On-Behalf-Of",
+            "description": "If you are a reseller, you can use this header to specify the ID of a child customer."
           }
         ]
       },
@@ -38237,7 +38508,17 @@
             }
           },
           "description": "The request body defines the parameters of the aggregation point."
-        }
+        },
+        "parameters": [
+          {
+            "schema": {
+              "type": "string"
+            },
+            "in": "header",
+            "name": "On-Behalf-Of",
+            "description": "If you are a reseller, you can use this header to specify the ID of a child customer."
+          }
+        ]
       }
     },
     "/cdn/logAggregationPoints/{id}": {
@@ -38437,7 +38718,16 @@
           }
         ],
         "description": "Use this API to get details about a log aggregation point.",
-        "parameters": []
+        "parameters": [
+          {
+            "schema": {
+              "type": "string"
+            },
+            "in": "header",
+            "name": "On-Behalf-Of",
+            "description": "If you are a reseller, you can use this header to specify the ID of a child customer."
+          }
+        ]
       },
       "delete": {
         "summary": "Delete a log aggregation point",
@@ -38483,7 +38773,17 @@
             "source": "./cdnapi.sh DELETE /logAggregationPoints/12\n"
           }
         ],
-        "description": "Use this API to delete a log aggregation point."
+        "description": "Use this API to delete a log aggregation point.",
+        "parameters": [
+          {
+            "schema": {
+              "type": "string"
+            },
+            "in": "header",
+            "name": "On-Behalf-Of",
+            "description": "If you are a reseller, you can use this header to specify the ID of a child customer."
+          }
+        ]
       },
       "patch": {
         "summary": "Update a log aggregation point",
@@ -38688,6 +38988,14 @@
             "in": "header",
             "name": "If-Unmodified-Since",
             "description": "The date and time at which the resource is expected to have been last modified, in RFC 1123 format. If the resource has been modified after this date, the server will reject the request with a 412 response."
+          },
+          {
+            "schema": {
+              "type": "string"
+            },
+            "in": "header",
+            "name": "On-Behalf-Of",
+            "description": "If you are a reseller, you can use this header to specify the ID of a child customer."
           }
         ]
       }
@@ -39067,6 +39375,7 @@
           }
         ],
         "requestBody": {
+          "required": true,
           "content": {
             "application/json": {
               "schema": {
@@ -39110,7 +39419,7 @@
               }
             }
           },
-          "description": "The request body can include filters to customize the results. By default, data from all hostnames is included."
+          "description": "The request body can include filters to customize the results. By default, data from all hostnames is included. The request body is required; if you have no filters to specify, send an empty JSON object (<code>{}</code>)."
         }
       }
     },
@@ -39362,6 +39671,7 @@
           }
         ],
         "requestBody": {
+          "required": true,
           "content": {
             "application/json": {
               "schema": {
@@ -39399,7 +39709,7 @@
               }
             }
           },
-          "description": "The request body can include filters to customize the results. By default, data from all hostnames is included."
+          "description": "The request body can include filters to customize the results. By default, data from all hostnames is included. The request body is required; if you have no filters to specify, send an empty JSON object (<code>{}</code>)."
         }
       }
     },
@@ -39682,7 +39992,12 @@
           },
           {
             "schema": {
-              "type": "string"
+              "type": "string",
+              "enum": [
+                "self-only",
+                "children-only",
+                "self+children"
+              ]
             },
             "in": "header",
             "name": "Report-Range",
@@ -39690,6 +40005,7 @@
           }
         ],
         "requestBody": {
+          "required": true,
           "content": {
             "application/json": {
               "schema": {
@@ -39762,7 +40078,7 @@
               }
             }
           },
-          "description": "The request body can include filters to customize the results. By default, data from all hostnames are included."
+          "description": "The request body can include filters to customize the results. By default, data from all hostnames are included. The request body is required; if you have no filters or groupBy to specify, send an empty JSON object (<code>{}</code>)."
         }
       },
       "parameters": [],
@@ -40042,7 +40358,12 @@
           },
           {
             "schema": {
-              "type": "string"
+              "type": "string",
+              "enum": [
+                "self-only",
+                "children-only",
+                "self+children"
+              ]
             },
             "in": "header",
             "name": "Report-Range",
@@ -40254,7 +40575,12 @@
           },
           {
             "schema": {
-              "type": "string"
+              "type": "string",
+              "enum": [
+                "self-only",
+                "children-only",
+                "self+children"
+              ]
             },
             "in": "header",
             "name": "Report-Range",
@@ -40262,6 +40588,7 @@
           }
         ],
         "requestBody": {
+          "required": true,
           "content": {
             "application/json": {
               "schema": {
@@ -40327,7 +40654,7 @@
               }
             }
           },
-          "description": "The request body can include filters to customize the results. By default, data from all hostnames are included."
+          "description": "The request body can include filters to customize the results. By default, data from all hostnames are included. The request body is required; if you have no filters or groupBy to specify, send an empty JSON object (<code>{}</code>)."
         }
       },
       "get": {
@@ -40379,7 +40706,12 @@
           },
           {
             "schema": {
-              "type": "string"
+              "type": "string",
+              "enum": [
+                "self-only",
+                "children-only",
+                "self+children"
+              ]
             },
             "in": "header",
             "name": "Report-Range",
@@ -40891,7 +41223,8 @@
         "parameters": [
           {
             "schema": {
-              "type": "string"
+              "type": "string",
+              "format": "date-time"
             },
             "in": "query",
             "name": "startdate",
@@ -40900,7 +41233,8 @@
           },
           {
             "schema": {
-              "type": "string"
+              "type": "string",
+              "format": "date-time"
             },
             "in": "query",
             "name": "enddate",
