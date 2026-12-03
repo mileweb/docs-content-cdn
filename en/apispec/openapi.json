@@ -37841,7 +37841,17 @@
             "source": "./cdnapi.sh GET /prefetches/prefetchTokens\n"
           }
         ],
-        "description": "This API indicates the number of prefetch requests you can make. Your <a href=\"/apidocs/cdn-product-management/get-cdn-servicequotas-customer-customerid\">service quota</a> specifies a daily limit on prefetch requests. You can temporarily exceed the limit during a day, but it will reduce the number of prefetches available during the next day."
+        "description": "This API indicates the number of prefetch requests you can make. Your <a href=\"/apidocs/cdn-product-management/get-cdn-servicequotas-customer-customerid\">service quota</a> specifies a daily limit on prefetch requests. You can temporarily exceed the limit during a day, but it will reduce the number of prefetches available during the next day.",
+        "parameters": [
+          {
+            "schema": {
+              "type": "string"
+            },
+            "in": "header",
+            "name": "On-Behalf-Of",
+            "description": "If you are a reseller, you can use this header to specify the ID of a child customer."
+          }
+        ]
       }
     },
     "/cdn/shields": {
