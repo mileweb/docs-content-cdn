@@ -1426,7 +1426,7 @@ msgstr "获取加速项目版本"
 #. /paths/~1cdn~1properties~1{propertyID}~1versions~1{version}/get/parameters/0/description
 #. /paths/~1cdn~1properties~1{propertyID}~1versions~1{version}/patch/parameters/0/description
 #. /paths/~1cdn~1properties~1{propertyID}~1versions~1{version}/delete/parameters/0/description
-#. (+115 more)
+#. (+117 more)
 msgid ""
 "If you are a reseller, you can use this header to specify the ID of a child "
 "customer."
