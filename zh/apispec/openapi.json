@@ -37841,7 +37841,17 @@
             "source": "./cdnapi.sh GET /prefetches/prefetchTokens\n"
           }
         ],
-        "description": "本 API 用于查询您可发起的预取请求数量。您的<a href=\"/apidocs/cdn-product-management/get-cdn-servicequotas-customer-customerid\">服务配额</a>规定了预取请求的每日上限。您可以在某一天内临时超出该上限，但这会减少次日可用的预取次数。"
+        "description": "本 API 用于查询您可发起的预取请求数量。您的<a href=\"/apidocs/cdn-product-management/get-cdn-servicequotas-customer-customerid\">服务配额</a>规定了预取请求的每日上限。您可以在某一天内临时超出该上限，但这会减少次日可用的预取次数。",
+        "parameters": [
+          {
+            "schema": {
+              "type": "string"
+            },
+            "in": "header",
+            "name": "On-Behalf-Of",
+            "description": "如果您是代理商，可以使用此请求头指定子客户的 ID。"
+          }
+        ]
       }
     },
     "/cdn/shields": {
