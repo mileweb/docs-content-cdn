@@ -22595,72 +22595,6 @@
           },
           "description": "Specify the fields to be updated.  Omitted fields will be unchanged. Settings within the <i>configs</i> field can only be set by a reseller on behalf of a child customer."
         }
-      },
-      "delete": {
-        "summary": "Delete a customer",
-        "operationId": "delete-ngadmin-customers-id",
-        "responses": {
-          "204": {
-            "description": "The customer was deleted."
-          },
-          "404": {
-            "description": "The customer could not be found.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "properties": {
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  }
-                },
-                "examples": {
-                  "Invalid customer ID": {
-                    "value": {
-                      "code": "InvalidCustomerId",
-                      "message": "The specified customer ID does not exist or the caller doesn't have access to this resource."
-                    }
-                  }
-                }
-              }
-            }
-          },
-          "409": {
-            "description": "The customer could not be deleted because it is still configured with a product. <a href=\"/apidocs/customer-management/patch-ngadmin-customers-id\">Update the customer</a> to remove the product before trying again.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "properties": {
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  }
-                },
-                "examples": {
-                  "Has products": {
-                    "value": {
-                      "code": "HasProducts",
-                      "message": "This customer still has access to at least one product. The caller has to call update customer API first to remove all product access."
-                    }
-                  }
-                }
-              }
-            }
-          }
-        },
-        "description": "In the past, resellers could use this API to delete a child customer. This API has been deprecated. A reseller can instead disable a child customer by <a href=\"/apidocs/customer-management/patch-ngadmin-customers-id\">updating the customer</a>'s configuration to remove its products and modifying its status to \"suspended\".\n",
-        "tags": [
-          "Customer Management"
-        ],
-        "deprecated": true
       }
     },
     "/ngadmin/customers": {
@@ -23748,6 +23682,14 @@
             "in": "query",
             "name": "regionalOffices",
             "description": "Comma-separated list of regional offices of customers to return. A case insensitive search for the regional offices will be done.  You can specify a value ending with an asterisk character, '*', in which case all customers whose regional offices begin with the preceding characters will be returned."
+          },
+          {
+            "schema": {
+              "type": "string"
+            },
+            "in": "header",
+            "name": "On-Behalf-Of",
+            "description": "If you are a reseller, you can use this header to specify the ID of a child customer."
           }
         ]
       }
