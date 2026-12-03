@@ -4054,8 +4054,22 @@ msgid "A list of validation tasks"
 msgstr "验证任务列表"
 
 #. /paths/~1cdn~1validations/get/responses/200/content/application~1json/schema/properties/count/description
-msgid "Total number of validation tasks"
-msgstr "验证任务总数"
+msgid ""
+"Total number of validation tasks that match the query parameters and the "
+"time range. It does not depend on <code>before</code>, so it stays the same "
+"on every page."
+msgstr ""
+"符合查询参数和时间范围的验证任务总数。它不受 <code>before</code> 影响，因此在"
+"每一页上都相同。"
+
+#. /paths/~1cdn~1validations/get/responses/200/content/application~1json/schema/properties/hasMore/description
+msgid ""
+"Whether more validation tasks follow the ones in this response. To get them, "
+"call again with <code>before</code> set to the ID of the last task in this "
+"response."
+msgstr ""
+"此响应中的任务之后是否还有更多验证任务。如需获取，请再次调用，并将 "
+"<code>before</code> 设置为此响应中最后一个任务的 ID。"
 
 #. /paths/~1cdn~1validations/get/responses/200/content/application~1json/schema/properties/validations/description
 msgid ""
@@ -4121,14 +4135,22 @@ msgstr ""
 msgid "The request was invalid. Refer to the response body for more details."
 msgstr "请求无效。详情请参阅响应体。"
 
+#. /paths/~1cdn~1validations/get/responses/404/description
+#. /paths/~1cdn~1deploymentTasks/get/responses/404/description
+msgid "The task specified in <code>before</code> was not found."
+msgstr "未找到 <code>before</code> 中指定的任务。"
+
 #. /paths/~1cdn~1validations/get/description
 msgid ""
 "Get a list of property validation tasks including the associated property "
 "ID, version, submission time, and status. Filter the results using the query "
-"parameters."
+"parameters. The tasks are returned newest first by submission time. To page "
+"through them, either set <code>offset</code>, or set <code>before</code> to "
+"the ID of the last task of the previous page."
 msgstr ""
 "获取加速项目验证任务列表，包括关联的加速项目 ID、版本、提交时间和状态。您可以"
-"使用查询参数筛选结果。"
+"使用查询参数筛选结果。任务按提交时间从新到旧返回。如需翻页，可以设置 "
+"<code>offset</code>，或将 <code>before</code> 设置为上一页最后一个任务的 ID。"
 
 #. /paths/~1cdn~1validations/get/parameters/0/description
 msgid "Return validation tasks associated only with a specific property ID."
@@ -4143,39 +4165,52 @@ msgid "Indicates the maximum number of validation tasks to return."
 msgstr "表示要返回的验证任务的最大数量。"
 
 #. /paths/~1cdn~1validations/get/parameters/3/description
-msgid "Indicates the index of the first validation task to return."
-msgstr "表示要返回的第一个验证任务的索引。"
+msgid ""
+"Indicates the index of the first validation task to return. It cannot be "
+"used together with <code>before</code>."
+msgstr ""
+"表示要返回的第一个验证任务的索引。不能与 <code>before</code> 同时使用。"
 
 #. /paths/~1cdn~1validations/get/parameters/4/description
+msgid ""
+"ID of a validation task. Only the tasks listed after it are returned, so "
+"setting it to the ID of the last task of the previous page returns the next "
+"page. Unlike <code>offset</code>, it is not affected by tasks submitted "
+"between the calls. It cannot be used together with <code>offset</code>."
+msgstr ""
+"一个验证任务的 ID。只返回列表中排在该任务之后的任务，因此将其设置为上一页最后"
+"一个任务的 ID 即可返回下一页。与 <code>offset</code> 不同，它不受两次调用之间"
+"新提交的任务影响。不能与 <code>offset</code> 同时使用。"
+
+#. /paths/~1cdn~1validations/get/parameters/5/description
 msgid ""
 "The results will be filtered based on the presence of the value as a "
 "validation task ID or in a task name."
 msgstr "根据该值是否作为验证任务 ID 或出现在任务名称中来筛选结果。"
 
-#. /paths/~1cdn~1validations/get/parameters/5/description
-msgid ""
-"Return results sorted by when the task was submitted (submissionTime) or "
-"when the task was completed (finishTime). "
-msgstr ""
-"按任务的提交时间（submissionTime）或完成时间（finishTime）对结果进行排序。"
-
 #. /paths/~1cdn~1validations/get/parameters/6/description
-msgid "Return results sorted in ascending (asc) or descending (desc) order.\n"
-msgstr "按升序（asc）或降序（desc）对结果进行排序。\n"
-
-#. /paths/~1cdn~1validations/get/parameters/8/description
-msgid ""
-"Enter an RFC 3339 format date to return validation tasks which were "
-"submitted by this date."
-msgstr "输入 RFC 3339 格式的日期，返回在此日期之前提交的验证任务。"
+#. /paths/~1cdn~1validations/get/parameters/7/description
+#. /paths/~1cdn~1deploymentTasks/get/parameters/8/description
+#. (+1 more)
+msgid "Ignored. The tasks are always returned newest first by submission time."
+msgstr "已忽略。任务始终按提交时间从新到旧返回。"
 
 #. /paths/~1cdn~1validations/get/parameters/9/description
+msgid ""
+"Enter an RFC 3339 format date to return validation tasks which were "
+"submitted no earlier than this date. If it is not specified, it is 7 days "
+"before <code>enddate</code> or the current time, whichever is earlier."
+msgstr ""
+"输入 RFC 3339 格式的日期，返回不早于此日期提交的验证任务。如未指定，则为 "
+"<code>enddate</code> 与当前时间中较早者之前 7 天。"
+
+#. /paths/~1cdn~1validations/get/parameters/10/description
 msgid ""
 "Enter an RFC 3339 format date to return validation tasks which were "
 "submitted no later than this date."
 msgstr "输入 RFC 3339 格式的日期，返回不晚于此日期提交的验证任务。"
 
-#. /paths/~1cdn~1validations/get/parameters/10/description
+#. /paths/~1cdn~1validations/get/parameters/11/description
 msgid ""
 "An optional header that resellers can use to specify whether to include data "
 "from children customers. <table><tr><th>Value</th><th>Behavior</th></"
@@ -4190,7 +4225,7 @@ msgstr ""
 "tr><tr><td>self+children</td><td>同时包含调用者和子客户的验证任务。</td></"
 "tr></table>"
 
-#. /paths/~1cdn~1validations/get/parameters/11/description
+#. /paths/~1cdn~1validations/get/parameters/12/description
 msgid ""
 "Filter based on the task's status. By default, tasks are returned regardless "
 "of their status."
@@ -4397,8 +4432,22 @@ msgstr ""
 "返回执行部署的客户的 ID。"
 
 #. /paths/~1cdn~1deploymentTasks/get/responses/200/content/application~1json/schema/properties/count/description
-msgid "Total number of deployment tasks."
-msgstr "部署任务总数。"
+msgid ""
+"Total number of deployment tasks that match the query parameters and the "
+"time range. It does not depend on <code>before</code>, so it stays the same "
+"on every page."
+msgstr ""
+"符合查询参数和时间范围的部署任务总数。它不受 <code>before</code> 影响，因此在"
+"每一页上都相同。"
+
+#. /paths/~1cdn~1deploymentTasks/get/responses/200/content/application~1json/schema/properties/hasMore/description
+msgid ""
+"Whether more deployment tasks follow the ones in this response. To get them, "
+"call again with <code>before</code> set to the ID of the last task in this "
+"response."
+msgstr ""
+"此响应中的任务之后是否还有更多部署任务。如需获取，请再次调用，并将 "
+"<code>before</code> 设置为此响应中最后一个任务的 ID。"
 
 #. /paths/~1cdn~1deploymentTasks/get/responses/400/description
 #. /paths/~1cdn~1annotationsList/post/responses/400/description
@@ -4409,63 +4458,74 @@ msgstr "API 调用无效。详情请参阅响应体。"
 msgid ""
 "Get a summary of deployment tasks. Filter results using the query "
 "parameters. If you specify more than one query parameter, only the tasks "
-"meeting all criteria will be returned."
+"meeting all criteria will be returned. The tasks are returned newest first "
+"by submission time. To page through them, either set <code>offset</code>, or "
+"set <code>before</code> to the ID of the last task of the previous page."
 msgstr ""
 "获取部署任务的概要列表。您可以使用查询参数筛选结果。如果指定了多个查询参数，"
-"则只返回满足所有条件的任务。"
+"则只返回满足所有条件的任务。任务按提交时间从新到旧返回。如需翻页，可以设置 "
+"<code>offset</code>，或将 <code>before</code> 设置为上一页最后一个任务的 ID。"
 
 #. /paths/~1cdn~1deploymentTasks/get/parameters/0/description
-msgid "Index of the first task to return. "
-msgstr "要返回的第一个任务的索引。"
+msgid ""
+"Index of the first task to return. It cannot be used together with "
+"<code>before</code>."
+msgstr "要返回的第一个任务的索引。不能与 <code>before</code> 同时使用。"
 
 #. /paths/~1cdn~1deploymentTasks/get/parameters/1/description
+msgid ""
+"ID of a deployment task. Only the tasks listed after it are returned, so "
+"setting it to the ID of the last task of the previous page returns the next "
+"page. Unlike <code>offset</code>, it is not affected by tasks submitted "
+"between the calls. It cannot be used together with <code>offset</code>."
+msgstr ""
+"一个部署任务的 ID。只返回列表中排在该任务之后的任务，因此将其设置为上一页最后"
+"一个任务的 ID 即可返回下一页。与 <code>offset</code> 不同，它不受两次调用之间"
+"新提交的任务影响。不能与 <code>offset</code> 同时使用。"
+
+#. /paths/~1cdn~1deploymentTasks/get/parameters/2/description
 msgid "Maximum number of tasks to return."
 msgstr "要返回的最大任务数。"
 
-#. /paths/~1cdn~1deploymentTasks/get/parameters/2/description
+#. /paths/~1cdn~1deploymentTasks/get/parameters/3/description
 msgid "Only return deployment tasks related to this property."
 msgstr "仅返回与此加速项目相关的部署任务。"
 
-#. /paths/~1cdn~1deploymentTasks/get/parameters/3/description
+#. /paths/~1cdn~1deploymentTasks/get/parameters/4/description
 msgid "Only return deployment tasks related to this certificate."
 msgstr "仅返回与此证书相关的部署任务。"
 
-#. /paths/~1cdn~1deploymentTasks/get/parameters/4/description
+#. /paths/~1cdn~1deploymentTasks/get/parameters/5/description
 msgid ""
 "Return deployment tasks to a particular environment. By default, all tasks "
 "are returned."
 msgstr "返回部署到特定环境的部署任务。默认返回所有任务。"
 
-#. /paths/~1cdn~1deploymentTasks/get/parameters/5/description
+#. /paths/~1cdn~1deploymentTasks/get/parameters/6/description
 msgid ""
 "Filter based on text in the deployment name or in a property's hostname."
 msgstr "根据部署名称或加速项目的加速域名中的文本进行过滤。"
 
-#. /paths/~1cdn~1deploymentTasks/get/parameters/6/description
+#. /paths/~1cdn~1deploymentTasks/get/parameters/7/description
 msgid "A comma-separated list of task IDs indicating which ones to return."
 msgstr "以逗号分隔的任务 ID 列表，指定要返回哪些任务。"
 
-#. /paths/~1cdn~1deploymentTasks/get/parameters/7/description
-msgid "Return results sorted by this value."
-msgstr "按此值对结果排序。"
-
-#. /paths/~1cdn~1deploymentTasks/get/parameters/8/description
-msgid "Return results in this order."
-msgstr "按此顺序返回结果。"
-
-#. /paths/~1cdn~1deploymentTasks/get/parameters/10/description
-msgid ""
-"Enter an RFC 3339 format date to return deployments which were submitted by "
-"this date."
-msgstr "输入 RFC 3339 格式的日期，返回截至该日期提交的部署。"
-
 #. /paths/~1cdn~1deploymentTasks/get/parameters/11/description
+msgid ""
+"Enter an RFC 3339 format date to return deployments which were submitted no "
+"earlier than this date. If it is not specified, it is 7 days before "
+"<code>enddate</code> or the current time, whichever is earlier."
+msgstr ""
+"输入 RFC 3339 格式的日期，返回不早于此日期提交的部署。如未指定，则为 "
+"<code>enddate</code> 与当前时间中较早者之前 7 天。"
+
+#. /paths/~1cdn~1deploymentTasks/get/parameters/12/description
 msgid ""
 "Enter an RFC 3339 format date to return deployments which were submitted no "
 "later than this date."
 msgstr "输入 RFC 3339 格式的日期，返回不晚于该日期提交的部署。"
 
-#. /paths/~1cdn~1deploymentTasks/get/parameters/12/description
+#. /paths/~1cdn~1deploymentTasks/get/parameters/13/description
 msgid ""
 "An optional header that resellers can use to specify whether to include data "
 "from children customers. <table><tr><th>Value</th><th>Behavior</th></"
@@ -4480,7 +4540,7 @@ msgstr ""
 "tr><tr><td>self+children</td><td>同时包含调用者和子客户的部署任务。</td></"
 "tr></table>"
 
-#. /paths/~1cdn~1deploymentTasks/get/parameters/13/description
+#. /paths/~1cdn~1deploymentTasks/get/parameters/14/description
 msgid ""
 "Filter based on the deployment task's status. By default, tasks are returned "
 "regardless of their status."
@@ -5896,10 +5956,12 @@ msgstr "获取刷新请求列表。刷新记录保留十五天。您可以通过
 #. /paths/~1cdn~1purges/get/parameters/0/description
 msgid ""
 "RFC 3339 date indicating the beginning of the time period. It must be in UTC "
-"time, for example, \"2019-11-01T01:00:00Z\"."
+"time, for example, \"2019-11-01T01:00:00Z\". If it is not specified, it is 7 "
+"days before <code>enddate</code> or the current time, whichever is earlier."
 msgstr ""
 "RFC 3339 格式的日期，表示时间段的开始时间。必须为 UTC 时间，例如 "
-"\"2019-11-01T01:00:00Z\"。"
+"\"2019-11-01T01:00:00Z\"。如未指定，则为 <code>enddate</code> 与当前时间中较"
+"早者之前 7 天。"
 
 #. /paths/~1cdn~1purges/get/parameters/1/description
 msgid ""
@@ -10505,10 +10567,12 @@ msgstr "获取预取请求列表。预取记录保留十五天。您可以通过
 #. /paths/~1cdn~1prefetches/get/parameters/0/description
 msgid ""
 "RFC 3339 date indicating the beginning of the time period. It must be in UTC "
-"time, for example, \"2021-03-01T01:00:00Z\"."
+"time, for example, \"2021-03-01T01:00:00Z\". If it is not specified, it is 7 "
+"days before <code>enddate</code> or the current time, whichever is earlier."
 msgstr ""
 "RFC 3339 格式的日期，表示时间段的开始时间。必须为 UTC 时间，例如 "
-"\"2021-03-01T01:00:00Z\"。"
+"\"2021-03-01T01:00:00Z\"。如未指定，则为 <code>enddate</code> 与当前时间中较"
+"早者之前 7 天。"
 
 #. /paths/~1cdn~1prefetches/get/parameters/1/description
 msgid ""
@@ -14556,6 +14620,32 @@ msgstr ""
 #~ msgstr "删除客户"
 
 #~ msgid ""
+#~ "Enter an RFC 3339 format date to return deployments which were submitted "
+#~ "by this date."
+#~ msgstr "输入 RFC 3339 格式的日期，返回截至该日期提交的部署。"
+
+#~ msgid ""
+#~ "Enter an RFC 3339 format date to return validation tasks which were "
+#~ "submitted by this date."
+#~ msgstr "输入 RFC 3339 格式的日期，返回在此日期之前提交的验证任务。"
+
+#~ msgid ""
+#~ "Get a list of property validation tasks including the associated property "
+#~ "ID, version, submission time, and status. Filter the results using the "
+#~ "query parameters."
+#~ msgstr ""
+#~ "获取加速项目验证任务列表，包括关联的加速项目 ID、版本、提交时间和状态。您"
+#~ "可以使用查询参数筛选结果。"
+
+#~ msgid ""
+#~ "Get a summary of deployment tasks. Filter results using the query "
+#~ "parameters. If you specify more than one query parameter, only the tasks "
+#~ "meeting all criteria will be returned."
+#~ msgstr ""
+#~ "获取部署任务的概要列表。您可以使用查询参数筛选结果。如果指定了多个查询参"
+#~ "数，则只返回满足所有条件的任务。"
+
+#~ msgid ""
 #~ "In the past, resellers could use this API to delete a child customer. "
 #~ "This API has been deprecated. A reseller can instead disable a child "
 #~ "customer by <a href=\"/apidocs/customer-management/patch-ngadmin-"
@@ -14565,6 +14655,9 @@ msgstr ""
 #~ "过去，代理商可以使用此 API 删除子客户。此 API 现已弃用。代理商可以改为通过"
 #~ "<a href=\"/apidocs/customer-management/patch-ngadmin-customers-id\">修改客"
 #~ "户</a>配置来停用子客户：移除其产品，并将其状态修改为 \"suspended\"。\n"
+
+#~ msgid "Index of the first task to return. "
+#~ msgstr "要返回的第一个任务的索引。"
 
 #~ msgid "Indicates the hostnames whose logs you want."
 #~ msgstr "指定您需要获取哪些加速域名的日志。"
@@ -14576,6 +14669,9 @@ msgstr ""
 #~ msgstr ""
 #~ "指定您需要获取哪些加速域名的日志。请求体为必填项；如果没有需要指定的过滤条"
 #~ "件或分组方式（groupBy），请发送一个空 JSON 对象（<code>{}</code>）。"
+
+#~ msgid "Indicates the index of the first validation task to return."
+#~ msgstr "表示要返回的第一个验证任务的索引。"
 
 #~ msgid ""
 #~ "Optionally specify the edge hostnames to obtain statistics for them. If "
@@ -14593,6 +14689,36 @@ msgstr ""
 #~ "您可以选择指定调度域名，以获取这些调度域名的统计数据。如未指定，将返回您账"
 #~ "户下所有调度域名的数据。请求体为必填项；如果没有需要指定的过滤条件或分组方"
 #~ "式（groupBy），请发送一个空 JSON 对象（<code>{}</code>）。"
+
+#~ msgid ""
+#~ "RFC 3339 date indicating the beginning of the time period. It must be in "
+#~ "UTC time, for example, \"2019-11-01T01:00:00Z\"."
+#~ msgstr ""
+#~ "RFC 3339 格式的日期，表示时间段的开始时间。必须为 UTC 时间，例如 "
+#~ "\"2019-11-01T01:00:00Z\"。"
+
+#~ msgid ""
+#~ "RFC 3339 date indicating the beginning of the time period. It must be in "
+#~ "UTC time, for example, \"2021-03-01T01:00:00Z\"."
+#~ msgstr ""
+#~ "RFC 3339 格式的日期，表示时间段的开始时间。必须为 UTC 时间，例如 "
+#~ "\"2021-03-01T01:00:00Z\"。"
+
+#~ msgid "Return results in this order."
+#~ msgstr "按此顺序返回结果。"
+
+#~ msgid "Return results sorted by this value."
+#~ msgstr "按此值对结果排序。"
+
+#~ msgid ""
+#~ "Return results sorted by when the task was submitted (submissionTime) or "
+#~ "when the task was completed (finishTime). "
+#~ msgstr ""
+#~ "按任务的提交时间（submissionTime）或完成时间（finishTime）对结果进行排序。"
+
+#~ msgid ""
+#~ "Return results sorted in ascending (asc) or descending (desc) order.\n"
+#~ msgstr "按升序（asc）或降序（desc）对结果进行排序。\n"
 
 #~ msgid ""
 #~ "Returns a count of API call records made by the calling customer. "
@@ -14695,6 +14821,12 @@ msgstr ""
 #~ msgid ""
 #~ "The request body can include options to filter and group the results."
 #~ msgstr "请求体可以包含用于筛选和分组结果的选项。"
+
+#~ msgid "Total number of deployment tasks."
+#~ msgstr "部署任务总数。"
+
+#~ msgid "Total number of validation tasks"
+#~ msgstr "验证任务总数"
 
 #~ msgid "You can request a breakdown of requests by edge hostname."
 #~ msgstr "您可以请求按调度域名细分的请求数据。"
