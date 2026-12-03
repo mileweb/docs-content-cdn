@@ -1426,7 +1426,7 @@ msgstr "获取加速项目版本"
 #. /paths/~1cdn~1properties~1{propertyID}~1versions~1{version}/get/parameters/0/description
 #. /paths/~1cdn~1properties~1{propertyID}~1versions~1{version}/patch/parameters/0/description
 #. /paths/~1cdn~1properties~1{propertyID}~1versions~1{version}/delete/parameters/0/description
-#. (+118 more)
+#. (+122 more)
 msgid ""
 "If you are a reseller, you can use this header to specify the ID of a child "
 "customer."
@@ -8272,39 +8272,6 @@ msgstr ""
 "指定要修改的字段，省略的字段将保持不变。<i>configs</i> 字段中的设置只能由代理"
 "商代表子客户进行设置。"
 
-#. /paths/~1ngadmin~1customers~1{id}/delete/summary
-msgid "Delete a customer"
-msgstr "删除客户"
-
-#. /paths/~1ngadmin~1customers~1{id}/delete/responses/204/description
-msgid "The customer was deleted."
-msgstr "客户已删除。"
-
-#. /paths/~1ngadmin~1customers~1{id}/delete/responses/404/description
-msgid "The customer could not be found."
-msgstr "找不到该客户。"
-
-#. /paths/~1ngadmin~1customers~1{id}/delete/responses/409/description
-msgid ""
-"The customer could not be deleted because it is still configured with a "
-"product. <a href=\"/apidocs/customer-management/patch-ngadmin-customers-"
-"id\">Update the customer</a> to remove the product before trying again."
-msgstr ""
-"无法删除该客户，因为该客户仍配置有产品。请先<a href=\"/apidocs/customer-"
-"management/patch-ngadmin-customers-id\">修改客户</a>以移除产品，然后重试。"
-
-#. /paths/~1ngadmin~1customers~1{id}/delete/description
-msgid ""
-"In the past, resellers could use this API to delete a child customer. This "
-"API has been deprecated. A reseller can instead disable a child customer by "
-"<a href=\"/apidocs/customer-management/patch-ngadmin-customers-id\">updating "
-"the customer</a>'s configuration to remove its products and modifying its "
-"status to \"suspended\".\n"
-msgstr ""
-"过去，代理商可以使用此 API 删除子客户。此 API 现已弃用。代理商可以改为通过<a "
-"href=\"/apidocs/customer-management/patch-ngadmin-customers-id\">修改客户</a>"
-"配置来停用子客户：移除其产品，并将其状态修改为 \"suspended\"。\n"
-
 #. /paths/~1ngadmin~1customers/post/summary
 msgid "Create a customer"
 msgstr "创建客户"
@@ -14585,6 +14552,20 @@ msgstr ""
 "您可以通过这些 API 创建日志汇聚点，即从 CDN Pro 服务器接收原始日志条目的接收 "
 "URL。此选项适用于使用 realTimeLog 高级功能的客户。"
 
+#~ msgid "Delete a customer"
+#~ msgstr "删除客户"
+
+#~ msgid ""
+#~ "In the past, resellers could use this API to delete a child customer. "
+#~ "This API has been deprecated. A reseller can instead disable a child "
+#~ "customer by <a href=\"/apidocs/customer-management/patch-ngadmin-"
+#~ "customers-id\">updating the customer</a>'s configuration to remove its "
+#~ "products and modifying its status to \"suspended\".\n"
+#~ msgstr ""
+#~ "过去，代理商可以使用此 API 删除子客户。此 API 现已弃用。代理商可以改为通过"
+#~ "<a href=\"/apidocs/customer-management/patch-ngadmin-customers-id\">修改客"
+#~ "户</a>配置来停用子客户：移除其产品，并将其状态修改为 \"suspended\"。\n"
+
 #~ msgid "Indicates the hostnames whose logs you want."
 #~ msgstr "指定您需要获取哪些加速域名的日志。"
 
@@ -14642,6 +14623,20 @@ msgstr ""
 #~ "帮助您快速上手并集成 API。其 <a href=\"https://github.com/mileweb/"
 #~ "CDNProSDK/tree/master/cdn/bash\">bash</a> 版本包含本文档示例中使用的 "
 #~ "\"cdnapi.sh\" 脚本。</p>"
+
+#~ msgid ""
+#~ "The customer could not be deleted because it is still configured with a "
+#~ "product. <a href=\"/apidocs/customer-management/patch-ngadmin-customers-"
+#~ "id\">Update the customer</a> to remove the product before trying again."
+#~ msgstr ""
+#~ "无法删除该客户，因为该客户仍配置有产品。请先<a href=\"/apidocs/customer-"
+#~ "management/patch-ngadmin-customers-id\">修改客户</a>以移除产品，然后重试。"
+
+#~ msgid "The customer could not be found."
+#~ msgstr "找不到该客户。"
+
+#~ msgid "The customer was deleted."
+#~ msgstr "客户已删除。"
 
 #~ msgid ""
 #~ "The request body can include filters to customize the results. By "

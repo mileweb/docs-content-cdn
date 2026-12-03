@@ -21784,7 +21784,17 @@
             "source": "./adminapi.sh GET /customers/me -p\n"
           }
         ],
-        "description": "获取客户的配置详情。"
+        "description": "获取客户的配置详情。",
+        "parameters": [
+          {
+            "schema": {
+              "type": "string"
+            },
+            "in": "header",
+            "name": "On-Behalf-Of",
+            "description": "如果您是代理商，可以使用此请求头指定子客户的 ID。"
+          }
+        ]
       },
       "patch": {
         "summary": "修改客户",
@@ -22594,73 +22604,17 @@
             }
           },
           "description": "指定要修改的字段，省略的字段将保持不变。<i>configs</i> 字段中的设置只能由代理商代表子客户进行设置。"
-        }
-      },
-      "delete": {
-        "summary": "删除客户",
-        "operationId": "delete-ngadmin-customers-id",
-        "responses": {
-          "204": {
-            "description": "客户已删除。"
-          },
-          "404": {
-            "description": "找不到该客户。",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "properties": {
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  }
-                },
-                "examples": {
-                  "Invalid customer ID": {
-                    "value": {
-                      "code": "InvalidCustomerId",
-                      "message": "The specified customer ID does not exist or the caller doesn't have access to this resource."
-                    }
-                  }
-                }
-              }
-            }
-          },
-          "409": {
-            "description": "无法删除该客户，因为该客户仍配置有产品。请先<a href=\"/apidocs/customer-management/patch-ngadmin-customers-id\">修改客户</a>以移除产品，然后重试。",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "properties": {
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  }
-                },
-                "examples": {
-                  "Has products": {
-                    "value": {
-                      "code": "HasProducts",
-                      "message": "This customer still has access to at least one product. The caller has to call update customer API first to remove all product access."
-                    }
-                  }
-                }
-              }
-            }
-          }
         },
-        "description": "过去，代理商可以使用此 API 删除子客户。此 API 现已弃用。代理商可以改为通过<a href=\"/apidocs/customer-management/patch-ngadmin-customers-id\">修改客户</a>配置来停用子客户：移除其产品，并将其状态修改为 \"suspended\"。\n",
-        "tags": [
-          "Customer Management"
-        ],
-        "deprecated": true
+        "parameters": [
+          {
+            "schema": {
+              "type": "string"
+            },
+            "in": "header",
+            "name": "On-Behalf-Of",
+            "description": "如果您是代理商，可以使用此请求头指定子客户的 ID。"
+          }
+        ]
       }
     },
     "/ngadmin/customers": {
@@ -23377,7 +23331,17 @@
             }
           },
           "description": "请求体描述新的客户账户。"
-        }
+        },
+        "parameters": [
+          {
+            "schema": {
+              "type": "string"
+            },
+            "in": "header",
+            "name": "On-Behalf-Of",
+            "description": "如果您是代理商，可以使用此请求头指定子客户的 ID。"
+          }
+        ]
       },
       "get": {
         "summary": "获取客户列表",
@@ -23748,6 +23712,14 @@
             "in": "query",
             "name": "regionalOffices",
             "description": "要返回的客户所属区域办事处列表，以逗号分隔。区域办事处的搜索不区分大小写。您可以指定以星号 '*' 结尾的值，此时将返回区域办事处以星号前字符开头的所有客户。"
+          },
+          {
+            "schema": {
+              "type": "string"
+            },
+            "in": "header",
+            "name": "On-Behalf-Of",
+            "description": "如果您是代理商，可以使用此请求头指定子客户的 ID。"
           }
         ]
       }
