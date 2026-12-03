@@ -10364,12 +10364,6 @@ paths:
           source: |
             ./adminapi.sh GET /customers/me -p
       description: Obtain configuration details for a customer.
-      parameters:
-        - schema:
-            type: string
-          in: header
-          name: On-Behalf-Of
-          description: 'If you are a reseller, you can use this header to specify the ID of a child customer.'
     patch:
       summary: Update a customer
       tags:
@@ -10556,12 +10550,6 @@ paths:
                   portalSettings:
                     enforce2fa: true
         description: Specify the fields to be updated.  Omitted fields will be unchanged. Settings within the <i>configs</i> field can only be set by a reseller on behalf of a child customer.
-      parameters:
-        - schema:
-            type: string
-          in: header
-          name: On-Behalf-Of
-          description: 'If you are a reseller, you can use this header to specify the ID of a child customer.'
   /ngadmin/customers:
     parameters: []
     post:
@@ -10825,12 +10813,6 @@ paths:
                     enforce2fa: true
                     passwordExpirationDays: 41
         description: The request body describes the new customer account.
-      parameters:
-        - schema:
-            type: string
-          in: header
-          name: On-Behalf-Of
-          description: 'If you are a reseller, you can use this header to specify the ID of a child customer.'
     get:
       summary: Get list of customers
       tags:

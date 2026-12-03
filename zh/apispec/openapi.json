@@ -21784,17 +21784,7 @@
             "source": "./adminapi.sh GET /customers/me -p\n"
           }
         ],
-        "description": "获取客户的配置详情。",
-        "parameters": [
-          {
-            "schema": {
-              "type": "string"
-            },
-            "in": "header",
-            "name": "On-Behalf-Of",
-            "description": "如果您是代理商，可以使用此请求头指定子客户的 ID。"
-          }
-        ]
+        "description": "获取客户的配置详情。"
       },
       "patch": {
         "summary": "修改客户",
@@ -22604,17 +22594,7 @@
             }
           },
           "description": "指定要修改的字段，省略的字段将保持不变。<i>configs</i> 字段中的设置只能由代理商代表子客户进行设置。"
-        },
-        "parameters": [
-          {
-            "schema": {
-              "type": "string"
-            },
-            "in": "header",
-            "name": "On-Behalf-Of",
-            "description": "如果您是代理商，可以使用此请求头指定子客户的 ID。"
-          }
-        ]
+        }
       }
     },
     "/ngadmin/customers": {
@@ -23331,17 +23311,7 @@
             }
           },
           "description": "请求体描述新的客户账户。"
-        },
-        "parameters": [
-          {
-            "schema": {
-              "type": "string"
-            },
-            "in": "header",
-            "name": "On-Behalf-Of",
-            "description": "如果您是代理商，可以使用此请求头指定子客户的 ID。"
-          }
-        ]
+        }
       },
       "get": {
         "summary": "获取客户列表",
