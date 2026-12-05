@@ -8467,8 +8467,12 @@
                   "properties": {
                     "count": {
                       "type": "integer",
-                      "description": "验证任务总数",
+                      "description": "符合查询参数和时间范围的验证任务总数。它不受 <code>before</code> 影响，因此在每一页上都相同。",
                       "minimum": 0
+                    },
+                    "hasMore": {
+                      "type": "boolean",
+                      "description": "此响应中的任务之后是否还有更多验证任务。如需获取，请再次调用，并将 <code>before</code> 设置为此响应中最后一个任务的 ID。"
                     },
                     "validations": {
                       "type": "array",
@@ -8543,6 +8547,7 @@
                   },
                   "required": [
                     "count",
+                    "hasMore",
                     "validations"
                   ]
                 },
@@ -8550,6 +8555,7 @@
                   "Response containing a subset of all validation tasks": {
                     "value": {
                       "count": 21859,
+                      "hasMore": true,
                       "validations": [
                         {
                           "id": "5dca226ff9e9cc0001df7b31",
@@ -8615,6 +8621,12 @@
                       "message": "The requested offset exceeds the total number of records."
                     }
                   },
+                  "Offset used with before": {
+                    "value": {
+                      "code": "InvalidListOffset",
+                      "message": "offset and before cannot be used together."
+                    }
+                  },
                   "Invalid property version": {
                     "value": {
                       "code": "InvalidPropertyVersion",
@@ -8636,6 +8648,32 @@
                 }
               }
             }
+          },
+          "404": {
+            "description": "未找到 <code>before</code> 中指定的任务。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "code": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "examples": {
+                  "Invalid before": {
+                    "value": {
+                      "code": "InvalidBefore",
+                      "message": "The item '5dca2266f9e9cc0001df7b2f' specified in before was not found."
+                    }
+                  }
+                }
+              }
+            }
           }
         },
         "operationId": "queryPropertyValidationList",
@@ -8646,7 +8684,7 @@
             "source": "./cdnapi.sh GET /validations\n"
           }
         ],
-        "description": "获取加速项目验证任务列表，包括关联的加速项目 ID、版本、提交时间和状态。您可以使用查询参数筛选结果。",
+        "description": "获取加速项目验证任务列表，包括关联的加速项目 ID、版本、提交时间和状态。您可以使用查询参数筛选结果。任务按提交时间从新到旧返回。如需翻页，可以设置 <code>offset</code>，或将 <code>before</code> 设置为上一页最后一个任务的 ID。",
         "parameters": [
           {
             "schema": {
@@ -8683,7 +8721,15 @@
             },
             "in": "query",
             "name": "offset",
-            "description": "表示要返回的第一个验证任务的索引。"
+            "description": "表示要返回的第一个验证任务的索引。不能与 <code>before</code> 同时使用。"
+          },
+          {
+            "schema": {
+              "type": "string"
+            },
+            "in": "query",
+            "name": "before",
+            "description": "一个验证任务的 ID。只返回列表中排在该任务之后的任务，因此将其设置为上一页最后一个任务的 ID 即可返回下一页。与 <code>offset</code> 不同，它不受两次调用之间新提交的任务影响。不能与 <code>offset</code> 同时使用。"
           },
           {
             "schema": {
@@ -8699,12 +8745,12 @@
               "enum": [
                 "submissionTime",
                 "finishTime"
-              ],
-              "default": "finishTime"
+              ]
             },
             "in": "query",
             "name": "sortBy",
-            "description": "按任务的提交时间（submissionTime）或完成时间（finishTime）对结果进行排序。"
+            "deprecated": true,
+            "description": "已忽略。任务始终按提交时间从新到旧返回。"
           },
           {
             "schema": {
@@ -8712,12 +8758,12 @@
               "enum": [
                 "asc",
                 "desc"
-              ],
-              "default": "desc"
+              ]
             },
             "in": "query",
             "name": "sortOrder",
-            "description": "按升序（asc）或降序（desc）对结果进行排序。\n"
+            "deprecated": true,
+            "description": "已忽略。任务始终按提交时间从新到旧返回。"
           },
           {
             "schema": {
@@ -8734,7 +8780,7 @@
             },
             "in": "query",
             "name": "startdate",
-            "description": "输入 RFC 3339 格式的日期，返回在此日期之前提交的验证任务。"
+            "description": "输入 RFC 3339 格式的日期，返回不早于此日期提交的验证任务。如未指定，则为 <code>enddate</code> 与当前时间中较早者之前 7 天。"
           },
           {
             "schema": {
@@ -9167,14 +9213,19 @@
                     },
                     "count": {
                       "type": "integer",
-                      "description": "部署任务总数。",
+                      "description": "符合查询参数和时间范围的部署任务总数。它不受 <code>before</code> 影响，因此在每一页上都相同。",
                       "exclusiveMinimum": false,
                       "minimum": 0
+                    },
+                    "hasMore": {
+                      "type": "boolean",
+                      "description": "此响应中的任务之后是否还有更多部署任务。如需获取，请再次调用，并将 <code>before</code> 设置为此响应中最后一个任务的 ID。"
                     }
                   },
                   "required": [
                     "deploy",
-                    "count"
+                    "count",
+                    "hasMore"
                   ]
                 },
                 "examples": {
@@ -9191,7 +9242,8 @@
                           "apiRequestId": "43ee8bf183891802"
                         }
                       ],
-                      "count": 10
+                      "count": 10,
+                      "hasMore": true
                     }
                   }
                 }
@@ -9226,6 +9278,12 @@
                       "message": "The value of limit should be an integer."
                     }
                   },
+                  "Offset used with before": {
+                    "value": {
+                      "code": "InvalidListOffset",
+                      "message": "offset and before cannot be used together."
+                    }
+                  },
                   "Invalid start date": {
                     "value": {
                       "code": "InvalidStartDate",
@@ -9241,9 +9299,35 @@
                 }
               }
             }
+          },
+          "404": {
+            "description": "未找到 <code>before</code> 中指定的任务。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "code": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "examples": {
+                  "Invalid before": {
+                    "value": {
+                      "code": "InvalidBefore",
+                      "message": "The item '094e1ecd-a2f3-425e-ac1f-c1d4fac8b686' specified in before was not found."
+                    }
+                  }
+                }
+              }
+            }
           }
         },
-        "description": "获取部署任务的概要列表。您可以使用查询参数筛选结果。如果指定了多个查询参数，则只返回满足所有条件的任务。",
+        "description": "获取部署任务的概要列表。您可以使用查询参数筛选结果。如果指定了多个查询参数，则只返回满足所有条件的任务。任务按提交时间从新到旧返回。如需翻页，可以设置 <code>offset</code>，或将 <code>before</code> 设置为上一页最后一个任务的 ID。",
         "operationId": "queryDeploymentTaskList",
         "x-codeSamples": [
           {
@@ -9261,7 +9345,15 @@
             },
             "in": "query",
             "name": "offset",
-            "description": "要返回的第一个任务的索引。"
+            "description": "要返回的第一个任务的索引。不能与 <code>before</code> 同时使用。"
+          },
+          {
+            "schema": {
+              "type": "string"
+            },
+            "in": "query",
+            "name": "before",
+            "description": "一个部署任务的 ID。只返回列表中排在该任务之后的任务，因此将其设置为上一页最后一个任务的 ID 即可返回下一页。与 <code>offset</code> 不同，它不受两次调用之间新提交的任务影响。不能与 <code>offset</code> 同时使用。"
           },
           {
             "schema": {
@@ -9320,7 +9412,6 @@
           {
             "schema": {
               "type": "string",
-              "default": "finishTime",
               "enum": [
                 "submissionTime",
                 "finishTime"
@@ -9328,12 +9419,12 @@
             },
             "in": "query",
             "name": "sortBy",
-            "description": "按此值对结果排序。"
+            "deprecated": true,
+            "description": "已忽略。任务始终按提交时间从新到旧返回。"
           },
           {
             "schema": {
               "type": "string",
-              "default": "desc",
               "enum": [
                 "asc",
                 "desc"
@@ -9341,7 +9432,8 @@
             },
             "in": "query",
             "name": "sortOrder",
-            "description": "按此顺序返回结果。"
+            "deprecated": true,
+            "description": "已忽略。任务始终按提交时间从新到旧返回。"
           },
           {
             "schema": {
@@ -9358,7 +9450,7 @@
             },
             "in": "query",
             "name": "startdate",
-            "description": "输入 RFC 3339 格式的日期，返回截至该日期提交的部署。"
+            "description": "输入 RFC 3339 格式的日期，返回不早于此日期提交的部署。如未指定，则为 <code>enddate</code> 与当前时间中较早者之前 7 天。"
           },
           {
             "schema": {
@@ -15442,7 +15534,7 @@
             },
             "in": "query",
             "name": "startdate",
-            "description": "RFC 3339 格式的日期，表示时间段的开始时间。必须为 UTC 时间，例如 \"2019-11-01T01:00:00Z\"。"
+            "description": "RFC 3339 格式的日期，表示时间段的开始时间。必须为 UTC 时间，例如 \"2019-11-01T01:00:00Z\"。如未指定，则为 <code>enddate</code> 与当前时间中较早者之前 7 天。"
           },
           {
             "schema": {
@@ -30188,7 +30280,7 @@
             },
             "in": "query",
             "name": "startdate",
-            "description": "RFC 3339 格式的日期，表示时间段的开始时间。必须为 UTC 时间，例如 \"2021-03-01T01:00:00Z\"。"
+            "description": "RFC 3339 格式的日期，表示时间段的开始时间。必须为 UTC 时间，例如 \"2021-03-01T01:00:00Z\"。如未指定，则为 <code>enddate</code> 与当前时间中较早者之前 7 天。"
           },
           {
             "schema": {
