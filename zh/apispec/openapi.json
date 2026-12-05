@@ -32689,7 +32689,7 @@
                   },
                   "credentials": {
                     "type": "object",
-                    "description": "传递给该 URL 的凭据（可选）。如果需要凭据，您的服务器应以与我们相同的方式支持 HTTP Basic 认证，请参阅<a href=\"/apidocs\">认证概述</a>。特别是，<i>password</i> 将是使用当前日期编码后的 secretKey。",
+                    "description": "传递给该 URL 的凭据（可选）。如果需要凭据，您的服务器应以与我们相同的方式支持 HTTP Basic 认证，请参阅<a href=\"#security-details\">认证概述</a>。特别是，<i>password</i> 将是使用当前日期编码后的 secretKey。",
                     "properties": {
                       "user": {
                         "type": "string",
@@ -32776,7 +32776,7 @@
                     },
                     "credentials": {
                       "type": "object",
-                      "description": "传递给该 URL 的凭据（可选）。如果需要凭据，您的服务器应以与我们相同的方式支持 HTTP Basic 认证，请参阅<a href=\"/apidocs\">认证概述</a>。特别是，<i>password</i> 将是使用当前日期编码后的 secretKey。",
+                      "description": "传递给该 URL 的凭据（可选）。如果需要凭据，您的服务器应以与我们相同的方式支持 HTTP Basic 认证，请参阅<a href=\"#security-details\">认证概述</a>。特别是，<i>password</i> 将是使用当前日期编码后的 secretKey。",
                       "properties": {
                         "user": {
                           "type": "string",
@@ -32982,7 +32982,7 @@
                   },
                   "credentials": {
                     "type": "object",
-                    "description": "传递给该 URL 的凭据（可选）。如果需要凭据，您的服务器应以与我们相同的方式支持 HTTP Basic 认证，请参阅<a href=\"/apidocs\">认证概述</a>。特别是，<i>password</i> 将是使用当前日期编码后的 secretKey。",
+                    "description": "传递给该 URL 的凭据（可选）。如果需要凭据，您的服务器应以与我们相同的方式支持 HTTP Basic 认证，请参阅<a href=\"#security-details\">认证概述</a>。特别是，<i>password</i> 将是使用当前日期编码后的 secretKey。",
                     "properties": {
                       "user": {
                         "type": "string",

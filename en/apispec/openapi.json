@@ -32689,7 +32689,7 @@
                   },
                   "credentials": {
                     "type": "object",
-                    "description": "Optional credentials passed to the URL. If requiring credentials your server should support HTTP Basic authentication the same way we do. Refer to <a href=\"/apidocs\">Authentication summary</a>. In particular, the <i>password</i> will be the secretKey encoded with the current date.",
+                    "description": "Optional credentials passed to the URL. If requiring credentials your server should support HTTP Basic authentication the same way we do. Refer to <a href=\"#security-details\">Authentication summary</a>. In particular, the <i>password</i> will be the secretKey encoded with the current date.",
                     "properties": {
                       "user": {
                         "type": "string",
@@ -32776,7 +32776,7 @@
                     },
                     "credentials": {
                       "type": "object",
-                      "description": "Optional credentials passed to the URL. If requiring credentials your server should support HTTP Basic authentication the same way we do. Refer to <a href=\"/apidocs\">Authentication summary</a>. In particular, the <i>password</i> will be the secretKey encoded with the current date.",
+                      "description": "Optional credentials passed to the URL. If requiring credentials your server should support HTTP Basic authentication the same way we do. Refer to <a href=\"#security-details\">Authentication summary</a>. In particular, the <i>password</i> will be the secretKey encoded with the current date.",
                       "properties": {
                         "user": {
                           "type": "string",
@@ -32982,7 +32982,7 @@
                   },
                   "credentials": {
                     "type": "object",
-                    "description": "Optional credentials passed to the URL. If requiring credentials your server should support HTTP Basic authentication the same way we do. Refer to <a href=\"/apidocs\">Authentication summary</a>. In particular, the <i>password</i> will be the secretKey encoded with the current date.",
+                    "description": "Optional credentials passed to the URL. If requiring credentials your server should support HTTP Basic authentication the same way we do. Refer to <a href=\"#security-details\">Authentication summary</a>. In particular, the <i>password</i> will be the secretKey encoded with the current date.",
                     "properties": {
                       "user": {
                         "type": "string",

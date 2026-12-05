@@ -11527,12 +11527,12 @@ msgstr ""
 msgid ""
 "Optional credentials passed to the URL. If requiring credentials your server "
 "should support HTTP Basic authentication the same way we do. Refer to <a "
-"href=\"/apidocs\">Authentication summary</a>. In particular, the "
+"href=\"#security-details\">Authentication summary</a>. In particular, the "
 "<i>password</i> will be the secretKey encoded with the current date."
 msgstr ""
 "传递给该 URL 的凭据（可选）。如果需要凭据，您的服务器应以与我们相同的方式支"
-"持 HTTP Basic 认证，请参阅<a href=\"/apidocs\">认证概述</a>。特别是，"
-"<i>password</i> 将是使用当前日期编码后的 secretKey。"
+"持 HTTP Basic 认证，请参阅<a href=\"#security-details\">认证概述</a>。特别"
+"是，<i>password</i> 将是使用当前日期编码后的 secretKey。"
 
 #. /paths/~1cdn~1webhooks/post/requestBody/content/application~1json/schema/properties/credentials/properties/user/description
 #. /paths/~1cdn~1webhooks~1{id}/get/responses/200/content/application~1json/schema/properties/credentials/properties/user/description
@@ -14672,6 +14672,16 @@ msgstr ""
 
 #~ msgid "Indicates the index of the first validation task to return."
 #~ msgstr "表示要返回的第一个验证任务的索引。"
+
+#~ msgid ""
+#~ "Optional credentials passed to the URL. If requiring credentials your "
+#~ "server should support HTTP Basic authentication the same way we do. Refer "
+#~ "to <a href=\"/apidocs\">Authentication summary</a>. In particular, the "
+#~ "<i>password</i> will be the secretKey encoded with the current date."
+#~ msgstr ""
+#~ "传递给该 URL 的凭据（可选）。如果需要凭据，您的服务器应以与我们相同的方式"
+#~ "支持 HTTP Basic 认证，请参阅<a href=\"/apidocs\">认证概述</a>。特别是，"
+#~ "<i>password</i> 将是使用当前日期编码后的 secretKey。"
 
 #~ msgid ""
 #~ "Optionally specify the edge hostnames to obtain statistics for them. If "
