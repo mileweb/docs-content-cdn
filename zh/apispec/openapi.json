@@ -8908,7 +8908,7 @@
                   },
                   "webhook": {
                     "type": "string",
-                    "description": "验证任务完成时要调用的 Webhook 的 ID。"
+                    "description": "验证任务完成时要调用的 Webhook 的 ID。该 Webhook URL 通过 HTTP POST 调用，JSON 请求体如下：\n<code>\n{\n  \"subject\": \"CDN Pro Task Event\",\n  \"taskType\": \"propertyValidation\",\n  \"taskId\": \"5f1a2b3c4d5e6f7890abcdef\",\n  \"succeeded\": false,\n  \"message\": \"unknown directive \\\"prox_pass\\\" in edge logic line 12\"\n}\n</code>"
                   }
                 },
                 "required": [
@@ -9744,7 +9744,7 @@
                   },
                   "webhook": {
                     "type": "string",
-                    "description": "部署任务完成时要调用的 Webhook 的 ID。"
+                    "description": "部署任务完成时要调用的 Webhook 的 ID。该 Webhook URL 通过 HTTP POST 调用，JSON 请求体如下：\n<code>\n{\n  \"subject\": \"CDN Pro Task Event\",\n  \"taskType\": \"deployment\",\n  \"taskId\": \"a91c0e7b6d4f4e2a9c1b8d7055e3aa10\",\n  \"succeeded\": false,\n  \"message\": \"Error - property version 3 failed to deploy,Warning - hostname www.example.com was skipped\"\n}\n</code>"
                   }
                 },
                 "required": [
@@ -15253,7 +15253,7 @@
                   },
                   "webhook": {
                     "type": "string",
-                    "description": "刷新任务完成时要调用的 Webhook 的 ID。"
+                    "description": "刷新任务完成时要调用的 Webhook 的 ID。该 Webhook URL 通过 HTTP POST 调用，JSON 请求体如下。一次调用可以报告多个刷新任务：\n<code>\n{\n  \"subject\": \"CDN Pro Task Event\",\n  \"taskType\": \"purge\",\n  \"taskList\": [\n    { \"taskId\": \"purge-2\", \"successRate\": 100, \"message\": null },\n    { \"taskId\": \"purge-ok\", \"successRate\": 50, \"message\": null }\n  ]\n}\n</code>"
                   },
                   "regexPatterns": {
                     "type": "array",
@@ -30051,7 +30051,7 @@
                   },
                   "webhook": {
                     "type": "string",
-                    "description": "预取任务完成时要调用的 Webhook 的 ID。"
+                    "description": "预取任务完成时要调用的 Webhook 的 ID。该 Webhook URL 通过 HTTP POST 调用，JSON 请求体如下：\n<code>\n{\n  \"subject\": \"CDN Pro Task Event\",\n  \"taskType\": \"prefetch\",\n  \"taskList\": [\n    { \"taskId\": \"fcd6b8c027ac4fcff70c6b37\", \"successRate\": 90, \"message\": null }\n  ]\n}\n</code>"
                   }
                 },
                 "required": [
@@ -32685,7 +32685,7 @@
                   "url": {
                     "type": "string",
                     "maxLength": 250,
-                    "description": "异步任务完成时将调用的 URL。调用使用 HTTP POST 方法，请求体为 JSON 格式：\n<code>\n{ \"subject\": \"{some text}\",\n  \"taskType\": \"{task type}\",\n  \"taskList\": [\n    { \"taskId\": \"{task id 1}\",\n      ...\n    },\n    { \"taskId\": \"{task id 2}\",\n      ...\n    }\n  ]\n}\n</code>"
+                    "description": "引用此 Webhook 的异步任务完成时，将使用 HTTP POST 调用该 URL。JSON 请求体因任务而异。请参阅<a href=\"/apidocs/deployment-management/createdeployment\">创建部署任务</a>、<a href=\"/apidocs/property-validation/createvalidationtask\">创建验证任务</a>、<a href=\"/apidocs/content-management/createpurge\">创建刷新请求</a>或<a href=\"/apidocs/content-management/post-cdn-prefetches\">创建预取请求</a>时的 webhook 字段。"
                   },
                   "credentials": {
                     "type": "object",
@@ -32771,7 +32771,7 @@
                     },
                     "url": {
                       "type": "string",
-                      "description": "异步任务完成时将调用的 URL。调用使用 HTTP POST 方法，请求体为 JSON 格式：\n<code>\n{ \"subject\": \"{some text}\",\n  \"taskType\": \"{task type}\",\n  \"taskList\": [\n    { \"taskId\": \"{task id 1}\",\n      ...\n    },\n    { \"taskId\": \"{task id 2}\",\n      ...\n    }\n  ]\n}\n</code>\n",
+                      "description": "引用此 Webhook 的异步任务完成时，将使用 HTTP POST 调用该 URL。JSON 请求体因任务而异。请参阅<a href=\"/apidocs/deployment-management/createdeployment\">创建部署任务</a>、<a href=\"/apidocs/property-validation/createvalidationtask\">创建验证任务</a>、<a href=\"/apidocs/content-management/createpurge\">创建刷新请求</a>或<a href=\"/apidocs/content-management/post-cdn-prefetches\">创建预取请求</a>时的 webhook 字段。",
                       "maxLength": 250
                     },
                     "credentials": {
@@ -32978,7 +32978,7 @@
                   "url": {
                     "type": "string",
                     "maxLength": 250,
-                    "description": "异步任务完成时将调用的 URL。调用使用 HTTP POST 方法，请求体为 JSON 格式：\n<code>\n{ \"subject\": \"{some text}\",\n  \"taskType\": \"{task type}\",\n  \"taskList\": [\n    { \"taskId\": \"{task id 1}\",\n      ...\n    },\n    { \"taskId\": \"{task id 2}\",\n      ...\n    }\n  ]\n}\n</code>"
+                    "description": "引用此 Webhook 的异步任务完成时，将使用 HTTP POST 调用该 URL。JSON 请求体因任务而异。请参阅<a href=\"/apidocs/deployment-management/createdeployment\">创建部署任务</a>、<a href=\"/apidocs/property-validation/createvalidationtask\">创建验证任务</a>、<a href=\"/apidocs/content-management/createpurge\">创建刷新请求</a>或<a href=\"/apidocs/content-management/post-cdn-prefetches\">创建预取请求</a>时的 webhook 字段。"
                   },
                   "credentials": {
                     "type": "object",

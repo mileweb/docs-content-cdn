@@ -8908,7 +8908,7 @@
                   },
                   "webhook": {
                     "type": "string",
-                    "description": "ID of a webhook to call when the validation task completes."
+                    "description": "ID of a webhook to call when the validation task completes. The webhook URL is called with HTTP POST and this JSON body:\n<code>\n{\n  \"subject\": \"CDN Pro Task Event\",\n  \"taskType\": \"propertyValidation\",\n  \"taskId\": \"5f1a2b3c4d5e6f7890abcdef\",\n  \"succeeded\": false,\n  \"message\": \"unknown directive \\\"prox_pass\\\" in edge logic line 12\"\n}\n</code>"
                   }
                 },
                 "required": [
@@ -9744,7 +9744,7 @@
                   },
                   "webhook": {
                     "type": "string",
-                    "description": "ID of a webhook to call when the deployment task completes."
+                    "description": "ID of a webhook to call when the deployment task completes. The webhook URL is called with HTTP POST and this JSON body:\n<code>\n{\n  \"subject\": \"CDN Pro Task Event\",\n  \"taskType\": \"deployment\",\n  \"taskId\": \"a91c0e7b6d4f4e2a9c1b8d7055e3aa10\",\n  \"succeeded\": false,\n  \"message\": \"Error - property version 3 failed to deploy,Warning - hostname www.example.com was skipped\"\n}\n</code>"
                   }
                 },
                 "required": [
@@ -15253,7 +15253,7 @@
                   },
                   "webhook": {
                     "type": "string",
-                    "description": "ID of a webhook to call when the purge task completes."
+                    "description": "ID of a webhook to call when the purge task completes. The webhook URL is called with HTTP POST and this JSON body. One call can report several purge tasks:\n<code>\n{\n  \"subject\": \"CDN Pro Task Event\",\n  \"taskType\": \"purge\",\n  \"taskList\": [\n    { \"taskId\": \"purge-2\", \"successRate\": 100, \"message\": null },\n    { \"taskId\": \"purge-ok\", \"successRate\": 50, \"message\": null }\n  ]\n}\n</code>"
                   },
                   "regexPatterns": {
                     "type": "array",
@@ -30051,7 +30051,7 @@
                   },
                   "webhook": {
                     "type": "string",
-                    "description": "ID of a webhook to call when the prefetch task completes."
+                    "description": "ID of a webhook to call when the prefetch task completes. The webhook URL is called with HTTP POST and this JSON body:\n<code>\n{\n  \"subject\": \"CDN Pro Task Event\",\n  \"taskType\": \"prefetch\",\n  \"taskList\": [\n    { \"taskId\": \"fcd6b8c027ac4fcff70c6b37\", \"successRate\": 90, \"message\": null }\n  ]\n}\n</code>"
                   }
                 },
                 "required": [
@@ -32685,7 +32685,7 @@
                   "url": {
                     "type": "string",
                     "maxLength": 250,
-                    "description": "That URL that will be called when the asynchronous task has completed. The HTTP POST method will be used. The body will in JSON format:\n<code>\n{ \"subject\": \"{some text}\",\n  \"taskType\": \"{task type}\",\n  \"taskList\": [\n    { \"taskId\": \"{task id 1}\",\n      ...\n    },\n    { \"taskId\": \"{task id 2}\",\n      ...\n    }\n  ]\n}\n</code>"
+                    "description": "The URL that is called with HTTP POST when an asynchronous task that references this webhook completes. The JSON body depends on the task. See the webhook field when <a href=\"/apidocs/deployment-management/createdeployment\">creating a deployment task</a>, <a href=\"/apidocs/property-validation/createvalidationtask\">creating a validation task</a>, <a href=\"/apidocs/content-management/createpurge\">creating a purge request</a>, or <a href=\"/apidocs/content-management/post-cdn-prefetches\">creating a prefetch request</a>."
                   },
                   "credentials": {
                     "type": "object",
@@ -32771,7 +32771,7 @@
                     },
                     "url": {
                       "type": "string",
-                      "description": "That URL that will be called when the asynchronous task has completed. The HTTP POST method will be used. The body will in JSON format:\n<code>\n{ \"subject\": \"{some text}\",\n  \"taskType\": \"{task type}\",\n  \"taskList\": [\n    { \"taskId\": \"{task id 1}\",\n      ...\n    },\n    { \"taskId\": \"{task id 2}\",\n      ...\n    }\n  ]\n}\n</code>\n",
+                      "description": "The URL that is called with HTTP POST when an asynchronous task that references this webhook completes. The JSON body depends on the task. See the webhook field when <a href=\"/apidocs/deployment-management/createdeployment\">creating a deployment task</a>, <a href=\"/apidocs/property-validation/createvalidationtask\">creating a validation task</a>, <a href=\"/apidocs/content-management/createpurge\">creating a purge request</a>, or <a href=\"/apidocs/content-management/post-cdn-prefetches\">creating a prefetch request</a>.",
                       "maxLength": 250
                     },
                     "credentials": {
@@ -32978,7 +32978,7 @@
                   "url": {
                     "type": "string",
                     "maxLength": 250,
-                    "description": "That URL that will be called when the asynchronous task has completed. The HTTP POST method will be used. The body will in JSON format:\n<code>\n{ \"subject\": \"{some text}\",\n  \"taskType\": \"{task type}\",\n  \"taskList\": [\n    { \"taskId\": \"{task id 1}\",\n      ...\n    },\n    { \"taskId\": \"{task id 2}\",\n      ...\n    }\n  ]\n}\n</code>"
+                    "description": "The URL that is called with HTTP POST when an asynchronous task that references this webhook completes. The JSON body depends on the task. See the webhook field when <a href=\"/apidocs/deployment-management/createdeployment\">creating a deployment task</a>, <a href=\"/apidocs/property-validation/createvalidationtask\">creating a validation task</a>, <a href=\"/apidocs/content-management/createpurge\">creating a purge request</a>, or <a href=\"/apidocs/content-management/post-cdn-prefetches\">creating a prefetch request</a>."
                   },
                   "credentials": {
                     "type": "object",

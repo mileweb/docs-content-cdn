@@ -3936,7 +3936,17 @@ paths:
                   description: Indicates the version of the property to validate.
                 webhook:
                   type: string
-                  description: ID of a webhook to call when the validation task completes.
+                  description: |-
+                    ID of a webhook to call when the validation task completes. The webhook URL is called with HTTP POST and this JSON body:
+                    <code>
+                    {
+                      "subject": "CDN Pro Task Event",
+                      "taskType": "propertyValidation",
+                      "taskId": "5f1a2b3c4d5e6f7890abcdef",
+                      "succeeded": false,
+                      "message": "unknown directive \"prox_pass\" in edge logic line 12"
+                    }
+                    </code>
               required:
                 - propertyId
                 - version
@@ -4484,7 +4494,17 @@ paths:
                   $ref: ./models/deploymentactions.v1.yaml
                 webhook:
                   type: string
-                  description: ID of a webhook to call when the deployment task completes.
+                  description: |-
+                    ID of a webhook to call when the deployment task completes. The webhook URL is called with HTTP POST and this JSON body:
+                    <code>
+                    {
+                      "subject": "CDN Pro Task Event",
+                      "taskType": "deployment",
+                      "taskId": "a91c0e7b6d4f4e2a9c1b8d7055e3aa10",
+                      "succeeded": false,
+                      "message": "Error - property version 3 failed to deploy,Warning - hostname www.example.com was skipped"
+                    }
+                    </code>
               required:
                 - target
                 - actions
@@ -6859,7 +6879,18 @@ paths:
                   description: Specify if the purge request applies to the staging or production environment.
                 webhook:
                   type: string
-                  description: ID of a webhook to call when the purge task completes.
+                  description: |-
+                    ID of a webhook to call when the purge task completes. The webhook URL is called with HTTP POST and this JSON body. One call can report several purge tasks:
+                    <code>
+                    {
+                      "subject": "CDN Pro Task Event",
+                      "taskType": "purge",
+                      "taskList": [
+                        { "taskId": "purge-2", "successRate": 100, "message": null },
+                        { "taskId": "purge-ok", "successRate": 50, "message": null }
+                      ]
+                    }
+                    </code>
                 regexPatterns:
                   type: array
                   description: |-
@@ -14230,7 +14261,17 @@ paths:
                   format: date-time
                 webhook:
                   type: string
-                  description: ID of a webhook to call when the prefetch task completes.
+                  description: |-
+                    ID of a webhook to call when the prefetch task completes. The webhook URL is called with HTTP POST and this JSON body:
+                    <code>
+                    {
+                      "subject": "CDN Pro Task Event",
+                      "taskType": "prefetch",
+                      "taskList": [
+                        { "taskId": "fcd6b8c027ac4fcff70c6b37", "successRate": 90, "message": null }
+                      ]
+                    }
+                    </code>
               required:
                 - fileList
             examples:
@@ -15894,20 +15935,7 @@ paths:
                   type: string
                   maxLength: 250
                   description: |-
-                    That URL that will be called when the asynchronous task has completed. The HTTP POST method will be used. The body will in JSON format:
-                    <code>
-                    { "subject": "{some text}",
-                      "taskType": "{task type}",
-                      "taskList": [
-                        { "taskId": "{task id 1}",
-                          ...
-                        },
-                        { "taskId": "{task id 2}",
-                          ...
-                        }
-                      ]
-                    }
-                    </code>
+                    The URL that is called with HTTP POST when an asynchronous task that references this webhook completes. The JSON body depends on the task. See the webhook field when <a href="/apidocs/deployment-management/createdeployment">creating a deployment task</a>, <a href="/apidocs/property-validation/createvalidationtask">creating a validation task</a>, <a href="/apidocs/content-management/createpurge">creating a purge request</a>, or <a href="/apidocs/content-management/post-cdn-prefetches">creating a prefetch request</a>.
                 credentials:
                   type: object
                   description: 'Optional credentials passed to the URL. If requiring credentials your server should support HTTP Basic authentication the same way we do. Refer to <a href="#security-details">Authentication summary</a>. In particular, the <i>password</i> will be the secretKey encoded with the current date.'
@@ -15966,21 +15994,8 @@ paths:
                     maxLength: 500
                   url:
                     type: string
-                    description: |
-                      That URL that will be called when the asynchronous task has completed. The HTTP POST method will be used. The body will in JSON format:
-                      <code>
-                      { "subject": "{some text}",
-                        "taskType": "{task type}",
-                        "taskList": [
-                          { "taskId": "{task id 1}",
-                            ...
-                          },
-                          { "taskId": "{task id 2}",
-                            ...
-                          }
-                        ]
-                      }
-                      </code>
+                    description: |-
+                      The URL that is called with HTTP POST when an asynchronous task that references this webhook completes. The JSON body depends on the task. See the webhook field when <a href="/apidocs/deployment-management/createdeployment">creating a deployment task</a>, <a href="/apidocs/property-validation/createvalidationtask">creating a validation task</a>, <a href="/apidocs/content-management/createpurge">creating a purge request</a>, or <a href="/apidocs/content-management/post-cdn-prefetches">creating a prefetch request</a>.
                     maxLength: 250
                   credentials:
                     type: object
@@ -16121,20 +16136,7 @@ paths:
                   type: string
                   maxLength: 250
                   description: |-
-                    That URL that will be called when the asynchronous task has completed. The HTTP POST method will be used. The body will in JSON format:
-                    <code>
-                    { "subject": "{some text}",
-                      "taskType": "{task type}",
-                      "taskList": [
-                        { "taskId": "{task id 1}",
-                          ...
-                        },
-                        { "taskId": "{task id 2}",
-                          ...
-                        }
-                      ]
-                    }
-                    </code>
+                    The URL that is called with HTTP POST when an asynchronous task that references this webhook completes. The JSON body depends on the task. See the webhook field when <a href="/apidocs/deployment-management/createdeployment">creating a deployment task</a>, <a href="/apidocs/property-validation/createvalidationtask">creating a validation task</a>, <a href="/apidocs/content-management/createpurge">creating a purge request</a>, or <a href="/apidocs/content-management/post-cdn-prefetches">creating a prefetch request</a>.
                 credentials:
                   type: object
                   description: 'Optional credentials passed to the URL. If requiring credentials your server should support HTTP Basic authentication the same way we do. Refer to <a href="#security-details">Authentication summary</a>. In particular, the <i>password</i> will be the secretKey encoded with the current date.'
