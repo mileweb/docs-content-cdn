@@ -3631,8 +3631,11 @@ paths:
                 properties:
                   count:
                     type: integer
-                    description: Total number of validation tasks
+                    description: Total number of validation tasks that match the query parameters and the time range. It does not depend on <code>before</code>, so it stays the same on every page.
                     minimum: 0
+                  hasMore:
+                    type: boolean
+                    description: Whether more validation tasks follow the ones in this response. To get them, call again with <code>before</code> set to the ID of the last task in this response.
                   validations:
                     type: array
                     description: Summarizes validation tasks. Further details about a validation task can be obtained by calling the <a href="/apidocs/property-validation/queryvalidationtask">Query a property validation task API</a>.
@@ -3689,11 +3692,13 @@ paths:
                         - apiRequestId
                 required:
                   - count
+                  - hasMore
                   - validations
               examples:
                 Response containing a subset of all validation tasks:
                   value:
                     count: 21859
+                    hasMore: true
                     validations:
                       - id: 5dca226ff9e9cc0001df7b31
                         propertyId: 1b15ba70abecdbe54c5fdefe
@@ -3738,6 +3743,10 @@ paths:
                   value:
                     code: InvalidListOffset
                     message: The requested offset exceeds the total number of records.
+                Offset used with before:
+                  value:
+                    code: InvalidListOffset
+                    message: offset and before cannot be used together.
                 Invalid property version:
                   value:
                     code: InvalidPropertyVersion
@@ -3750,13 +3759,29 @@ paths:
                   value:
                     code: InvalidStatus
                     message: Invalid field 'status'.
+        '404':
+          description: The task specified in <code>before</code> was not found.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: string
+                  message:
+                    type: string
+              examples:
+                Invalid before:
+                  value:
+                    code: InvalidBefore
+                    message: The item '5dca2266f9e9cc0001df7b2f' specified in before was not found.
       operationId: queryPropertyValidationList
       x-codeSamples:
         - lang: bash
           label: CDNProSDK-bash
           source: |
             ./cdnapi.sh GET /validations
-      description: 'Get a list of property validation tasks including the associated property ID, version, submission time, and status. Filter the results using the query parameters.'
+      description: 'Get a list of property validation tasks including the associated property ID, version, submission time, and status. Filter the results using the query parameters. The tasks are returned newest first by submission time. To page through them, either set <code>offset</code>, or set <code>before</code> to the ID of the last task of the previous page.'
       parameters:
         - schema:
             type: string
@@ -3783,7 +3808,12 @@ paths:
             minimum: 0
           in: query
           name: offset
-          description: Indicates the index of the first validation task to return.
+          description: Indicates the index of the first validation task to return. It cannot be used together with <code>before</code>.
+        - schema:
+            type: string
+          in: query
+          name: before
+          description: ID of a validation task. Only the tasks listed after it are returned, so setting it to the ID of the last task of the previous page returns the next page. Unlike <code>offset</code>, it is not affected by tasks submitted between the calls. It cannot be used together with <code>offset</code>.
         - schema:
             type: string
           in: query
@@ -3794,20 +3824,19 @@ paths:
             enum:
               - submissionTime
               - finishTime
-            default: finishTime
           in: query
           name: sortBy
-          description: 'Return results sorted by when the task was submitted (submissionTime) or when the task was completed (finishTime). '
+          deprecated: true
+          description: Ignored. The tasks are always returned newest first by submission time.
         - schema:
             type: string
             enum:
               - asc
               - desc
-            default: desc
           in: query
           name: sortOrder
-          description: |
-            Return results sorted in ascending (asc) or descending (desc) order.
+          deprecated: true
+          description: Ignored. The tasks are always returned newest first by submission time.
         - schema:
             type: string
           in: header
@@ -3818,7 +3847,7 @@ paths:
             format: date-time
           in: query
           name: startdate
-          description: Enter an RFC 3339 format date to return validation tasks which were submitted by this date.
+          description: Enter an RFC 3339 format date to return validation tasks which were submitted no earlier than this date. If it is not specified, it is 7 days before <code>enddate</code> or the current time, whichever is earlier.
         - schema:
             type: string
             format: date-time
@@ -3907,7 +3936,17 @@ paths:
                   description: Indicates the version of the property to validate.
                 webhook:
                   type: string
-                  description: ID of a webhook to call when the validation task completes.
+                  description: |-
+                    ID of a webhook to call when the validation task completes. The webhook URL is called with HTTP POST and this JSON body:
+                    <code>
+                    {
+                      "subject": "CDN Pro Task Event",
+                      "taskType": "propertyValidation",
+                      "taskId": "5f1a2b3c4d5e6f7890abcdef",
+                      "succeeded": false,
+                      "message": "unknown directive \"prox_pass\" in edge logic line 12"
+                    }
+                    </code>
               required:
                 - propertyId
                 - version
@@ -4130,12 +4169,16 @@ paths:
                         - apiRequestId
                   count:
                     type: integer
-                    description: Total number of deployment tasks.
+                    description: Total number of deployment tasks that match the query parameters and the time range. It does not depend on <code>before</code>, so it stays the same on every page.
                     exclusiveMinimum: false
                     minimum: 0
+                  hasMore:
+                    type: boolean
+                    description: Whether more deployment tasks follow the ones in this response. To get them, call again with <code>before</code> set to the ID of the last task in this response.
                 required:
                   - deploy
                   - count
+                  - hasMore
               examples:
                 Example of one deployment task returned out of a list of 10.:
                   value:
@@ -4148,6 +4191,7 @@ paths:
                         target: production
                         apiRequestId: 43ee8bf183891802
                     count: 10
+                    hasMore: true
         '400':
           description: The API call was invalid. Refer to the response body for details.
           content:
@@ -4168,6 +4212,10 @@ paths:
                   value:
                     code: InvalidListLimit
                     message: The value of limit should be an integer.
+                Offset used with before:
+                  value:
+                    code: InvalidListOffset
+                    message: offset and before cannot be used together.
                 Invalid start date:
                   value:
                     code: InvalidStartDate
@@ -4176,7 +4224,23 @@ paths:
                   value:
                     code: InvalidStatus
                     message: Invalid field 'status'.
-      description: 'Get a summary of deployment tasks. Filter results using the query parameters. If you specify more than one query parameter, only the tasks meeting all criteria will be returned.'
+        '404':
+          description: The task specified in <code>before</code> was not found.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: string
+                  message:
+                    type: string
+              examples:
+                Invalid before:
+                  value:
+                    code: InvalidBefore
+                    message: The item '094e1ecd-a2f3-425e-ac1f-c1d4fac8b686' specified in before was not found.
+      description: 'Get a summary of deployment tasks. Filter results using the query parameters. If you specify more than one query parameter, only the tasks meeting all criteria will be returned. The tasks are returned newest first by submission time. To page through them, either set <code>offset</code>, or set <code>before</code> to the ID of the last task of the previous page.'
       operationId: queryDeploymentTaskList
       x-codeSamples:
         - lang: bash
@@ -4190,7 +4254,12 @@ paths:
             default: 0
           in: query
           name: offset
-          description: 'Index of the first task to return. '
+          description: Index of the first task to return. It cannot be used together with <code>before</code>.
+        - schema:
+            type: string
+          in: query
+          name: before
+          description: ID of a deployment task. Only the tasks listed after it are returned, so setting it to the ID of the last task of the previous page returns the next page. Unlike <code>offset</code>, it is not affected by tasks submitted between the calls. It cannot be used together with <code>offset</code>.
         - schema:
             type: number
             default: 100
@@ -4228,22 +4297,22 @@ paths:
           description: A comma-separated list of task IDs indicating which ones to return.
         - schema:
             type: string
-            default: finishTime
             enum:
               - submissionTime
               - finishTime
           in: query
           name: sortBy
-          description: Return results sorted by this value.
+          deprecated: true
+          description: Ignored. The tasks are always returned newest first by submission time.
         - schema:
             type: string
-            default: desc
             enum:
               - asc
               - desc
           in: query
           name: sortOrder
-          description: Return results in this order.
+          deprecated: true
+          description: Ignored. The tasks are always returned newest first by submission time.
         - schema:
             type: string
           in: header
@@ -4254,7 +4323,7 @@ paths:
             format: date-time
           in: query
           name: startdate
-          description: Enter an RFC 3339 format date to return deployments which were submitted by this date.
+          description: Enter an RFC 3339 format date to return deployments which were submitted no earlier than this date. If it is not specified, it is 7 days before <code>enddate</code> or the current time, whichever is earlier.
         - schema:
             type: string
             format: date-time
@@ -4425,7 +4494,17 @@ paths:
                   $ref: ./models/deploymentactions.v1.yaml
                 webhook:
                   type: string
-                  description: ID of a webhook to call when the deployment task completes.
+                  description: |-
+                    ID of a webhook to call when the deployment task completes. The webhook URL is called with HTTP POST and this JSON body:
+                    <code>
+                    {
+                      "subject": "CDN Pro Task Event",
+                      "taskType": "deployment",
+                      "taskId": "a91c0e7b6d4f4e2a9c1b8d7055e3aa10",
+                      "succeeded": false,
+                      "message": "Error - property version 3 failed to deploy,Warning - hostname www.example.com was skipped"
+                    }
+                    </code>
               required:
                 - target
                 - actions
@@ -6800,7 +6879,18 @@ paths:
                   description: Specify if the purge request applies to the staging or production environment.
                 webhook:
                   type: string
-                  description: ID of a webhook to call when the purge task completes.
+                  description: |-
+                    ID of a webhook to call when the purge task completes. The webhook URL is called with HTTP POST and this JSON body. One call can report several purge tasks:
+                    <code>
+                    {
+                      "subject": "CDN Pro Task Event",
+                      "taskType": "purge",
+                      "taskList": [
+                        { "taskId": "purge-2", "successRate": 100, "message": null },
+                        { "taskId": "purge-ok", "successRate": 50, "message": null }
+                      ]
+                    }
+                    </code>
                 regexPatterns:
                   type: array
                   description: |-
@@ -7010,7 +7100,7 @@ paths:
             format: date-time
           in: query
           name: startdate
-          description: 'RFC 3339 date indicating the beginning of the time period. It must be in UTC time, for example, "2019-11-01T01:00:00Z".'
+          description: 'RFC 3339 date indicating the beginning of the time period. It must be in UTC time, for example, "2019-11-01T01:00:00Z". If it is not specified, it is 7 days before <code>enddate</code> or the current time, whichever is earlier.'
         - schema:
             type: string
             maxLength: 0
@@ -14171,7 +14261,17 @@ paths:
                   format: date-time
                 webhook:
                   type: string
-                  description: ID of a webhook to call when the prefetch task completes.
+                  description: |-
+                    ID of a webhook to call when the prefetch task completes. The webhook URL is called with HTTP POST and this JSON body:
+                    <code>
+                    {
+                      "subject": "CDN Pro Task Event",
+                      "taskType": "prefetch",
+                      "taskList": [
+                        { "taskId": "fcd6b8c027ac4fcff70c6b37", "successRate": 90, "message": null }
+                      ]
+                    }
+                    </code>
               required:
                 - fileList
             examples:
@@ -14329,7 +14429,7 @@ paths:
             format: date-time
           in: query
           name: startdate
-          description: 'RFC 3339 date indicating the beginning of the time period. It must be in UTC time, for example, "2021-03-01T01:00:00Z".'
+          description: 'RFC 3339 date indicating the beginning of the time period. It must be in UTC time, for example, "2021-03-01T01:00:00Z". If it is not specified, it is 7 days before <code>enddate</code> or the current time, whichever is earlier.'
         - schema:
             type: string
             format: date-time
@@ -15668,6 +15768,13 @@ paths:
                           type: integer
                           description: Total number of times the webhook has been called.
                           minimum: 0
+                        lastStatus:
+                          type: string
+                          description: 'Result of the most recent call, after retries. Either the HTTP status code returned by your server, such as <code>200</code> or <code>503</code>, or one of: <code>DNS Failed</code>, <code>Invalid IP</code>, <code>Unreachable</code>, <code>Connect Timeout</code>, <code>Read Timeout</code>, <code>TLS Error</code>, <code>Proxy Error</code>. Omitted if the webhook has not been called since it was created or since its URL last changed.'
+                        lastDurationInSec:
+                          type: number
+                          format: double
+                          description: How long the most recent call took in seconds, to three decimal places, including any retries and the pauses between them. Omitted when lastStatus is not returned.
                         hasCredentials:
                           type: boolean
                           description: Whether the webhook requires credentials to access.
@@ -15691,7 +15798,10 @@ paths:
                         name: purgeNotification
                         description: Tell me when the purge has completed
                         creationTime: '2021-04-20T13:18:49Z'
-                        totalCalls: 0
+                        lastCallTime: '2021-04-21T08:02:11Z'
+                        totalCalls: 1
+                        lastStatus: '200'
+                        lastDurationInSec: 0.412
                         hasCredentials: true
         '400':
           description: The request was invaild. Refer to the response body for details.
@@ -15783,7 +15893,23 @@ paths:
                 Invalid URL:
                   value:
                     code: InvalidURL
-                    message: The entered value for URL is invalid or longer than 250 characters.
+                    message: The entered value for URL is not a valid URL.
+                URL too long:
+                  value:
+                    code: InvalidURL
+                    message: The URL is longer than 250 characters.
+                URL scheme not allowed:
+                  value:
+                    code: InvalidURL
+                    message: The URL has to begin with http:// or https://.
+                Host not resolvable:
+                  value:
+                    code: InvalidURL
+                    message: The hostname hooks.example.com is not resolvable.
+                URL not allowed:
+                  value:
+                    code: InvalidURL
+                    message: The hostname intranet.example.com resolves to a private or reserved address, not a public internet address.
                 Invalid credential:
                   value:
                     code: InvalidCredential
@@ -15835,23 +15961,12 @@ paths:
                   type: string
                   maxLength: 250
                   description: |-
-                    That URL that will be called when the asynchronous task has completed. The HTTP POST method will be used. The body will in JSON format:
-                    <code>
-                    { "subject": "{some text}",
-                      "taskType": "{task type}",
-                      "taskList": [
-                        { "taskId": "{task id 1}",
-                          ...
-                        },
-                        { "taskId": "{task id 2}",
-                          ...
-                        }
-                      ]
-                    }
-                    </code>
+                    The URL that is called with HTTP POST when an asynchronous task that references this webhook completes. The JSON body depends on the task. See the webhook field when <a href="/apidocs/deployment-management/createdeployment">creating a deployment task</a>, <a href="/apidocs/property-validation/createvalidationtask">creating a validation task</a>, <a href="/apidocs/content-management/createpurge">creating a purge request</a>, or <a href="/apidocs/content-management/post-cdn-prefetches">creating a prefetch request</a>.
+
+                    The URL must use http or https and must not contain a user name or password. Its host must resolve to a public internet address: names that do not resolve, private and reserved addresses, and our own CDN domains are rejected with <code>InvalidURL</code>, and the message says which rule the URL broke. The address is checked again before each call. Redirects are not followed, so a 3xx response counts as a failed call.
                 credentials:
                   type: object
-                  description: 'Optional credentials passed to the URL. If requiring credentials your server should support HTTP Basic authentication the same way we do. Refer to <a href="/apidocs">Authentication summary</a>. In particular, the <i>password</i> will be the secretKey encoded with the current date.'
+                  description: 'Optional credentials passed to the URL. If requiring credentials your server should support HTTP Basic authentication the same way we do. Refer to <a href="#security-details">Authentication summary</a>. In particular, the <i>password</i> will be the secretKey encoded with the current date.'
                   properties:
                     user:
                       type: string
@@ -15907,32 +16022,19 @@ paths:
                     maxLength: 500
                   url:
                     type: string
-                    description: |
-                      That URL that will be called when the asynchronous task has completed. The HTTP POST method will be used. The body will in JSON format:
-                      <code>
-                      { "subject": "{some text}",
-                        "taskType": "{task type}",
-                        "taskList": [
-                          { "taskId": "{task id 1}",
-                            ...
-                          },
-                          { "taskId": "{task id 2}",
-                            ...
-                          }
-                        ]
-                      }
-                      </code>
+                    description: |-
+                      The URL that is called with HTTP POST when an asynchronous task that references this webhook completes. The JSON body depends on the task. See the webhook field when <a href="/apidocs/deployment-management/createdeployment">creating a deployment task</a>, <a href="/apidocs/property-validation/createvalidationtask">creating a validation task</a>, <a href="/apidocs/content-management/createpurge">creating a purge request</a>, or <a href="/apidocs/content-management/post-cdn-prefetches">creating a prefetch request</a>.
                     maxLength: 250
                   credentials:
                     type: object
-                    description: 'Optional credentials passed to the URL. If requiring credentials your server should support HTTP Basic authentication the same way we do. Refer to <a href="/apidocs">Authentication summary</a>. In particular, the <i>password</i> will be the secretKey encoded with the current date.'
+                    description: 'Optional credentials passed to the URL. If requiring credentials your server should support HTTP Basic authentication the same way we do. Refer to <a href="#security-details">Authentication summary</a>. In particular, the <i>password</i> will be the secretKey encoded with the current date.'
                     properties:
                       user:
                         type: string
                         description: The username passed to the URL on your server.
                       secretKey:
                         type: string
-                        description: A string that is encoded with the date and passed in the Authorization header to your server.
+                        description: A string that is encoded with the date and passed in the Authorization header to your server. For security, the middle of the value is masked out by asterisk characters when you retrieve the webhook.
                     required:
                       - user
                       - secretKey
@@ -15955,6 +16057,13 @@ paths:
                         type: integer
                         minimum: 0
                         description: Number of times the webhook has been called.
+                      lastStatus:
+                        type: string
+                        description: 'Result of the most recent call, after retries. Either the HTTP status code returned by your server, such as <code>200</code> or <code>503</code>, or one of: <code>DNS Failed</code>, <code>Invalid IP</code>, <code>Unreachable</code>, <code>Connect Timeout</code>, <code>Read Timeout</code>, <code>TLS Error</code>, <code>Proxy Error</code>. Omitted if the webhook has not been called since it was created or since its URL last changed.'
+                      lastDurationInSec:
+                        type: number
+                        format: double
+                        description: How long the most recent call took in seconds, to three decimal places, including any retries and the pauses between them. Omitted when lastStatus is not returned.
                     required:
                       - creationTime
                 required:
@@ -15968,10 +16077,13 @@ paths:
                     url: 'http://www.abc.gogogoch1234.co.uk'
                     credentials:
                       user: aaaetest
-                      secretKey: adqwefqfrferw
+                      secretKey: ad****rw
                     metaData:
                       creationTime: '2021-04-20T13:18:49Z'
-                      totalCalls: 0
+                      lastCallTime: '2021-04-21T08:02:11Z'
+                      totalCalls: 1
+                      lastStatus: Read Timeout
+                      lastDurationInSec: 92.031
         '404':
           description: The specified webhook was not found.
           content:
@@ -16008,6 +16120,38 @@ paths:
       responses:
         '204':
           description: The webhook was successfully updated.
+        '400':
+          description: The request was invalid. Refer to the response body for details.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: string
+                  message:
+                    type: string
+              examples:
+                Invalid URL:
+                  value:
+                    code: InvalidURL
+                    message: The entered value for URL is not a valid URL.
+                URL too long:
+                  value:
+                    code: InvalidURL
+                    message: The URL is longer than 250 characters.
+                URL scheme not allowed:
+                  value:
+                    code: InvalidURL
+                    message: The URL has to begin with http:// or https://.
+                Host not resolvable:
+                  value:
+                    code: InvalidURL
+                    message: The hostname hooks.example.com is not resolvable.
+                URL not allowed:
+                  value:
+                    code: InvalidURL
+                    message: The hostname intranet.example.com resolves to a private or reserved address, not a public internet address.
         '404':
           description: The webhook could not be updated.
         '412':
@@ -16062,23 +16206,12 @@ paths:
                   type: string
                   maxLength: 250
                   description: |-
-                    That URL that will be called when the asynchronous task has completed. The HTTP POST method will be used. The body will in JSON format:
-                    <code>
-                    { "subject": "{some text}",
-                      "taskType": "{task type}",
-                      "taskList": [
-                        { "taskId": "{task id 1}",
-                          ...
-                        },
-                        { "taskId": "{task id 2}",
-                          ...
-                        }
-                      ]
-                    }
-                    </code>
+                    The URL that is called with HTTP POST when an asynchronous task that references this webhook completes. The JSON body depends on the task. See the webhook field when <a href="/apidocs/deployment-management/createdeployment">creating a deployment task</a>, <a href="/apidocs/property-validation/createvalidationtask">creating a validation task</a>, <a href="/apidocs/content-management/createpurge">creating a purge request</a>, or <a href="/apidocs/content-management/post-cdn-prefetches">creating a prefetch request</a>.
+
+                    The URL must use http or https and must not contain a user name or password. Its host must resolve to a public internet address: names that do not resolve, private and reserved addresses, and our own CDN domains are rejected with <code>InvalidURL</code>, and the message says which rule the URL broke. The address is checked again before each call. Redirects are not followed, so a 3xx response counts as a failed call.
                 credentials:
                   type: object
-                  description: 'Optional credentials passed to the URL. If requiring credentials your server should support HTTP Basic authentication the same way we do. Refer to <a href="/apidocs">Authentication summary</a>. In particular, the <i>password</i> will be the secretKey encoded with the current date.'
+                  description: 'Optional credentials passed to the URL. If requiring credentials your server should support HTTP Basic authentication the same way we do. Refer to <a href="#security-details">Authentication summary</a>. In particular, the <i>password</i> will be the secretKey encoded with the current date.'
                   properties:
                     user:
                       type: string

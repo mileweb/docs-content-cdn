@@ -1,5 +1,17 @@
 # Release Notes
 
+## December 8, 2026
+#### API updates
+* Strengthened webhook URL validation to reject private and internal network addresses.
+* Improved webhook delivery with automatic retries and timeouts, and added fields showing the time, status, and duration of each webhook's most recent call.
+* Improved the performance of the deployment tasks, validations, purges, and prefetches lists. These lists now show the most recent 7 days by default, newest first.
+* Made several other security and reliability improvements.
+
+#### Console updates
+* Fixed an issue where access log downloads could fail when the selected timezone has a 30-minute offset.
+* Improved the Users and Roles pages in the Admin portal.
+* Fixed an error that occurred when removing an additional origin server on the Origin Details page.
+
 ## November 24, 2026
 #### API updates
 * Added the [edge average RTT report](</apidocs/reports/post-cdn-report-avgedgertt>), which returns the average round trip time between our edge servers and your clients, in microseconds.

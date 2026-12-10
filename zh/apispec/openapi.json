@@ -8467,8 +8467,12 @@
                   "properties": {
                     "count": {
                       "type": "integer",
-                      "description": "验证任务总数",
+                      "description": "符合查询参数和时间范围的验证任务总数。它不受 <code>before</code> 影响，因此在每一页上都相同。",
                       "minimum": 0
+                    },
+                    "hasMore": {
+                      "type": "boolean",
+                      "description": "此响应中的任务之后是否还有更多验证任务。如需获取，请再次调用，并将 <code>before</code> 设置为此响应中最后一个任务的 ID。"
                     },
                     "validations": {
                       "type": "array",
@@ -8543,6 +8547,7 @@
                   },
                   "required": [
                     "count",
+                    "hasMore",
                     "validations"
                   ]
                 },
@@ -8550,6 +8555,7 @@
                   "Response containing a subset of all validation tasks": {
                     "value": {
                       "count": 21859,
+                      "hasMore": true,
                       "validations": [
                         {
                           "id": "5dca226ff9e9cc0001df7b31",
@@ -8615,6 +8621,12 @@
                       "message": "The requested offset exceeds the total number of records."
                     }
                   },
+                  "Offset used with before": {
+                    "value": {
+                      "code": "InvalidListOffset",
+                      "message": "offset and before cannot be used together."
+                    }
+                  },
                   "Invalid property version": {
                     "value": {
                       "code": "InvalidPropertyVersion",
@@ -8636,6 +8648,32 @@
                 }
               }
             }
+          },
+          "404": {
+            "description": "未找到 <code>before</code> 中指定的任务。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "code": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "examples": {
+                  "Invalid before": {
+                    "value": {
+                      "code": "InvalidBefore",
+                      "message": "The item '5dca2266f9e9cc0001df7b2f' specified in before was not found."
+                    }
+                  }
+                }
+              }
+            }
           }
         },
         "operationId": "queryPropertyValidationList",
@@ -8646,7 +8684,7 @@
             "source": "./cdnapi.sh GET /validations\n"
           }
         ],
-        "description": "获取加速项目验证任务列表，包括关联的加速项目 ID、版本、提交时间和状态。您可以使用查询参数筛选结果。",
+        "description": "获取加速项目验证任务列表，包括关联的加速项目 ID、版本、提交时间和状态。您可以使用查询参数筛选结果。任务按提交时间从新到旧返回。如需翻页，可以设置 <code>offset</code>，或将 <code>before</code> 设置为上一页最后一个任务的 ID。",
         "parameters": [
           {
             "schema": {
@@ -8683,7 +8721,15 @@
             },
             "in": "query",
             "name": "offset",
-            "description": "表示要返回的第一个验证任务的索引。"
+            "description": "表示要返回的第一个验证任务的索引。不能与 <code>before</code> 同时使用。"
+          },
+          {
+            "schema": {
+              "type": "string"
+            },
+            "in": "query",
+            "name": "before",
+            "description": "一个验证任务的 ID。只返回列表中排在该任务之后的任务，因此将其设置为上一页最后一个任务的 ID 即可返回下一页。与 <code>offset</code> 不同，它不受两次调用之间新提交的任务影响。不能与 <code>offset</code> 同时使用。"
           },
           {
             "schema": {
@@ -8699,12 +8745,12 @@
               "enum": [
                 "submissionTime",
                 "finishTime"
-              ],
-              "default": "finishTime"
+              ]
             },
             "in": "query",
             "name": "sortBy",
-            "description": "按任务的提交时间（submissionTime）或完成时间（finishTime）对结果进行排序。"
+            "deprecated": true,
+            "description": "已忽略。任务始终按提交时间从新到旧返回。"
           },
           {
             "schema": {
@@ -8712,12 +8758,12 @@
               "enum": [
                 "asc",
                 "desc"
-              ],
-              "default": "desc"
+              ]
             },
             "in": "query",
             "name": "sortOrder",
-            "description": "按升序（asc）或降序（desc）对结果进行排序。\n"
+            "deprecated": true,
+            "description": "已忽略。任务始终按提交时间从新到旧返回。"
           },
           {
             "schema": {
@@ -8734,7 +8780,7 @@
             },
             "in": "query",
             "name": "startdate",
-            "description": "输入 RFC 3339 格式的日期，返回在此日期之前提交的验证任务。"
+            "description": "输入 RFC 3339 格式的日期，返回不早于此日期提交的验证任务。如未指定，则为 <code>enddate</code> 与当前时间中较早者之前 7 天。"
           },
           {
             "schema": {
@@ -8862,7 +8908,7 @@
                   },
                   "webhook": {
                     "type": "string",
-                    "description": "验证任务完成时要调用的 Webhook 的 ID。"
+                    "description": "验证任务完成时要调用的 Webhook 的 ID。该 Webhook URL 通过 HTTP POST 调用，JSON 请求体如下：\n<code>\n{\n  \"subject\": \"CDN Pro Task Event\",\n  \"taskType\": \"propertyValidation\",\n  \"taskId\": \"5f1a2b3c4d5e6f7890abcdef\",\n  \"succeeded\": false,\n  \"message\": \"unknown directive \\\"prox_pass\\\" in edge logic line 12\"\n}\n</code>"
                   }
                 },
                 "required": [
@@ -9167,14 +9213,19 @@
                     },
                     "count": {
                       "type": "integer",
-                      "description": "部署任务总数。",
+                      "description": "符合查询参数和时间范围的部署任务总数。它不受 <code>before</code> 影响，因此在每一页上都相同。",
                       "exclusiveMinimum": false,
                       "minimum": 0
+                    },
+                    "hasMore": {
+                      "type": "boolean",
+                      "description": "此响应中的任务之后是否还有更多部署任务。如需获取，请再次调用，并将 <code>before</code> 设置为此响应中最后一个任务的 ID。"
                     }
                   },
                   "required": [
                     "deploy",
-                    "count"
+                    "count",
+                    "hasMore"
                   ]
                 },
                 "examples": {
@@ -9191,7 +9242,8 @@
                           "apiRequestId": "43ee8bf183891802"
                         }
                       ],
-                      "count": 10
+                      "count": 10,
+                      "hasMore": true
                     }
                   }
                 }
@@ -9226,6 +9278,12 @@
                       "message": "The value of limit should be an integer."
                     }
                   },
+                  "Offset used with before": {
+                    "value": {
+                      "code": "InvalidListOffset",
+                      "message": "offset and before cannot be used together."
+                    }
+                  },
                   "Invalid start date": {
                     "value": {
                       "code": "InvalidStartDate",
@@ -9241,9 +9299,35 @@
                 }
               }
             }
+          },
+          "404": {
+            "description": "未找到 <code>before</code> 中指定的任务。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "code": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "examples": {
+                  "Invalid before": {
+                    "value": {
+                      "code": "InvalidBefore",
+                      "message": "The item '094e1ecd-a2f3-425e-ac1f-c1d4fac8b686' specified in before was not found."
+                    }
+                  }
+                }
+              }
+            }
           }
         },
-        "description": "获取部署任务的概要列表。您可以使用查询参数筛选结果。如果指定了多个查询参数，则只返回满足所有条件的任务。",
+        "description": "获取部署任务的概要列表。您可以使用查询参数筛选结果。如果指定了多个查询参数，则只返回满足所有条件的任务。任务按提交时间从新到旧返回。如需翻页，可以设置 <code>offset</code>，或将 <code>before</code> 设置为上一页最后一个任务的 ID。",
         "operationId": "queryDeploymentTaskList",
         "x-codeSamples": [
           {
@@ -9261,7 +9345,15 @@
             },
             "in": "query",
             "name": "offset",
-            "description": "要返回的第一个任务的索引。"
+            "description": "要返回的第一个任务的索引。不能与 <code>before</code> 同时使用。"
+          },
+          {
+            "schema": {
+              "type": "string"
+            },
+            "in": "query",
+            "name": "before",
+            "description": "一个部署任务的 ID。只返回列表中排在该任务之后的任务，因此将其设置为上一页最后一个任务的 ID 即可返回下一页。与 <code>offset</code> 不同，它不受两次调用之间新提交的任务影响。不能与 <code>offset</code> 同时使用。"
           },
           {
             "schema": {
@@ -9320,7 +9412,6 @@
           {
             "schema": {
               "type": "string",
-              "default": "finishTime",
               "enum": [
                 "submissionTime",
                 "finishTime"
@@ -9328,12 +9419,12 @@
             },
             "in": "query",
             "name": "sortBy",
-            "description": "按此值对结果排序。"
+            "deprecated": true,
+            "description": "已忽略。任务始终按提交时间从新到旧返回。"
           },
           {
             "schema": {
               "type": "string",
-              "default": "desc",
               "enum": [
                 "asc",
                 "desc"
@@ -9341,7 +9432,8 @@
             },
             "in": "query",
             "name": "sortOrder",
-            "description": "按此顺序返回结果。"
+            "deprecated": true,
+            "description": "已忽略。任务始终按提交时间从新到旧返回。"
           },
           {
             "schema": {
@@ -9358,7 +9450,7 @@
             },
             "in": "query",
             "name": "startdate",
-            "description": "输入 RFC 3339 格式的日期，返回截至该日期提交的部署。"
+            "description": "输入 RFC 3339 格式的日期，返回不早于此日期提交的部署。如未指定，则为 <code>enddate</code> 与当前时间中较早者之前 7 天。"
           },
           {
             "schema": {
@@ -9652,7 +9744,7 @@
                   },
                   "webhook": {
                     "type": "string",
-                    "description": "部署任务完成时要调用的 Webhook 的 ID。"
+                    "description": "部署任务完成时要调用的 Webhook 的 ID。该 Webhook URL 通过 HTTP POST 调用，JSON 请求体如下：\n<code>\n{\n  \"subject\": \"CDN Pro Task Event\",\n  \"taskType\": \"deployment\",\n  \"taskId\": \"a91c0e7b6d4f4e2a9c1b8d7055e3aa10\",\n  \"succeeded\": false,\n  \"message\": \"Error - property version 3 failed to deploy,Warning - hostname www.example.com was skipped\"\n}\n</code>"
                   }
                 },
                 "required": [
@@ -15161,7 +15253,7 @@
                   },
                   "webhook": {
                     "type": "string",
-                    "description": "刷新任务完成时要调用的 Webhook 的 ID。"
+                    "description": "刷新任务完成时要调用的 Webhook 的 ID。该 Webhook URL 通过 HTTP POST 调用，JSON 请求体如下。一次调用可以报告多个刷新任务：\n<code>\n{\n  \"subject\": \"CDN Pro Task Event\",\n  \"taskType\": \"purge\",\n  \"taskList\": [\n    { \"taskId\": \"purge-2\", \"successRate\": 100, \"message\": null },\n    { \"taskId\": \"purge-ok\", \"successRate\": 50, \"message\": null }\n  ]\n}\n</code>"
                   },
                   "regexPatterns": {
                     "type": "array",
@@ -15442,7 +15534,7 @@
             },
             "in": "query",
             "name": "startdate",
-            "description": "RFC 3339 格式的日期，表示时间段的开始时间。必须为 UTC 时间，例如 \"2019-11-01T01:00:00Z\"。"
+            "description": "RFC 3339 格式的日期，表示时间段的开始时间。必须为 UTC 时间，例如 \"2019-11-01T01:00:00Z\"。如未指定，则为 <code>enddate</code> 与当前时间中较早者之前 7 天。"
           },
           {
             "schema": {
@@ -29959,7 +30051,7 @@
                   },
                   "webhook": {
                     "type": "string",
-                    "description": "预取任务完成时要调用的 Webhook 的 ID。"
+                    "description": "预取任务完成时要调用的 Webhook 的 ID。该 Webhook URL 通过 HTTP POST 调用，JSON 请求体如下：\n<code>\n{\n  \"subject\": \"CDN Pro Task Event\",\n  \"taskType\": \"prefetch\",\n  \"taskList\": [\n    { \"taskId\": \"fcd6b8c027ac4fcff70c6b37\", \"successRate\": 90, \"message\": null }\n  ]\n}\n</code>"
                   }
                 },
                 "required": [
@@ -30188,7 +30280,7 @@
             },
             "in": "query",
             "name": "startdate",
-            "description": "RFC 3339 格式的日期，表示时间段的开始时间。必须为 UTC 时间，例如 \"2021-03-01T01:00:00Z\"。"
+            "description": "RFC 3339 格式的日期，表示时间段的开始时间。必须为 UTC 时间，例如 \"2021-03-01T01:00:00Z\"。如未指定，则为 <code>enddate</code> 与当前时间中较早者之前 7 天。"
           },
           {
             "schema": {
@@ -32342,6 +32434,15 @@
                             "description": "Webhook 被调用的总次数。",
                             "minimum": 0
                           },
+                          "lastStatus": {
+                            "type": "string",
+                            "description": "最近一次调用（含重试）的结果。取值为您的服务器返回的 HTTP 状态码（例如 <code>200</code> 或 <code>503</code>），或以下之一：<code>DNS Failed</code>、<code>Invalid IP</code>、<code>Unreachable</code>、<code>Connect Timeout</code>、<code>Read Timeout</code>、<code>TLS Error</code>、<code>Proxy Error</code>。如果该 Webhook 自创建或上次修改 URL 以来尚未被调用，则不返回此字段。"
+                          },
+                          "lastDurationInSec": {
+                            "type": "number",
+                            "format": "double",
+                            "description": "最近一次调用的耗时（秒，保留三位小数），包括所有重试及重试之间的等待时间。未返回 lastStatus 时也不返回此字段。"
+                          },
                           "hasCredentials": {
                             "type": "boolean",
                             "description": "访问该 Webhook 是否需要凭据。"
@@ -32374,7 +32475,10 @@
                           "name": "purgeNotification",
                           "description": "Tell me when the purge has completed",
                           "creationTime": "2021-04-20T13:18:49Z",
-                          "totalCalls": 0,
+                          "lastCallTime": "2021-04-21T08:02:11Z",
+                          "totalCalls": 1,
+                          "lastStatus": "200",
+                          "lastDurationInSec": 0.412,
                           "hasCredentials": true
                         }
                       ]
@@ -32515,7 +32619,31 @@
                   "Invalid URL": {
                     "value": {
                       "code": "InvalidURL",
-                      "message": "The entered value for URL is invalid or longer than 250 characters."
+                      "message": "The entered value for URL is not a valid URL."
+                    }
+                  },
+                  "URL too long": {
+                    "value": {
+                      "code": "InvalidURL",
+                      "message": "The URL is longer than 250 characters."
+                    }
+                  },
+                  "URL scheme not allowed": {
+                    "value": {
+                      "code": "InvalidURL",
+                      "message": "The URL has to begin with http:// or https://."
+                    }
+                  },
+                  "Host not resolvable": {
+                    "value": {
+                      "code": "InvalidURL",
+                      "message": "The hostname hooks.example.com is not resolvable."
+                    }
+                  },
+                  "URL not allowed": {
+                    "value": {
+                      "code": "InvalidURL",
+                      "message": "The hostname intranet.example.com resolves to a private or reserved address, not a public internet address."
                     }
                   },
                   "Invalid credential": {
@@ -32593,11 +32721,11 @@
                   "url": {
                     "type": "string",
                     "maxLength": 250,
-                    "description": "异步任务完成时将调用的 URL。调用使用 HTTP POST 方法，请求体为 JSON 格式：\n<code>\n{ \"subject\": \"{some text}\",\n  \"taskType\": \"{task type}\",\n  \"taskList\": [\n    { \"taskId\": \"{task id 1}\",\n      ...\n    },\n    { \"taskId\": \"{task id 2}\",\n      ...\n    }\n  ]\n}\n</code>"
+                    "description": "引用此 Webhook 的异步任务完成时，将使用 HTTP POST 调用该 URL。JSON 请求体因任务而异。请参阅<a href=\"/apidocs/deployment-management/createdeployment\">创建部署任务</a>、<a href=\"/apidocs/property-validation/createvalidationtask\">创建验证任务</a>、<a href=\"/apidocs/content-management/createpurge\">创建刷新请求</a>或<a href=\"/apidocs/content-management/post-cdn-prefetches\">创建预取请求</a>时的 webhook 字段。\n\nURL 必须使用 http 或 https，且不能包含用户名或密码。其主机必须解析为公网地址：无法解析的域名、私有地址和保留地址，以及我们自己的 CDN 域名都会被拒绝，并返回 <code>InvalidURL</code>，错误信息会说明 URL 违反了哪条规则。每次调用前都会再次检查该地址。系统不会跟随重定向，因此 3xx 响应视为调用失败。"
                   },
                   "credentials": {
                     "type": "object",
-                    "description": "传递给该 URL 的凭据（可选）。如果需要凭据，您的服务器应以与我们相同的方式支持 HTTP Basic 认证，请参阅<a href=\"/apidocs\">认证概述</a>。特别是，<i>password</i> 将是使用当前日期编码后的 secretKey。",
+                    "description": "传递给该 URL 的凭据（可选）。如果需要凭据，您的服务器应以与我们相同的方式支持 HTTP Basic 认证，请参阅<a href=\"#security-details\">认证概述</a>。特别是，<i>password</i> 将是使用当前日期编码后的 secretKey。",
                     "properties": {
                       "user": {
                         "type": "string",
@@ -32679,12 +32807,12 @@
                     },
                     "url": {
                       "type": "string",
-                      "description": "异步任务完成时将调用的 URL。调用使用 HTTP POST 方法，请求体为 JSON 格式：\n<code>\n{ \"subject\": \"{some text}\",\n  \"taskType\": \"{task type}\",\n  \"taskList\": [\n    { \"taskId\": \"{task id 1}\",\n      ...\n    },\n    { \"taskId\": \"{task id 2}\",\n      ...\n    }\n  ]\n}\n</code>\n",
+                      "description": "引用此 Webhook 的异步任务完成时，将使用 HTTP POST 调用该 URL。JSON 请求体因任务而异。请参阅<a href=\"/apidocs/deployment-management/createdeployment\">创建部署任务</a>、<a href=\"/apidocs/property-validation/createvalidationtask\">创建验证任务</a>、<a href=\"/apidocs/content-management/createpurge\">创建刷新请求</a>或<a href=\"/apidocs/content-management/post-cdn-prefetches\">创建预取请求</a>时的 webhook 字段。",
                       "maxLength": 250
                     },
                     "credentials": {
                       "type": "object",
-                      "description": "传递给该 URL 的凭据（可选）。如果需要凭据，您的服务器应以与我们相同的方式支持 HTTP Basic 认证，请参阅<a href=\"/apidocs\">认证概述</a>。特别是，<i>password</i> 将是使用当前日期编码后的 secretKey。",
+                      "description": "传递给该 URL 的凭据（可选）。如果需要凭据，您的服务器应以与我们相同的方式支持 HTTP Basic 认证，请参阅<a href=\"#security-details\">认证概述</a>。特别是，<i>password</i> 将是使用当前日期编码后的 secretKey。",
                       "properties": {
                         "user": {
                           "type": "string",
@@ -32692,7 +32820,7 @@
                         },
                         "secretKey": {
                           "type": "string",
-                          "description": "使用日期编码后，在 Authorization 头中传递给您服务器的字符串。"
+                          "description": "使用日期编码后，在 Authorization 头中传递给您服务器的字符串。出于安全考虑，查询该 Webhook 时，该值的中间部分将以星号遮盖。"
                         }
                       },
                       "required": [
@@ -32722,6 +32850,15 @@
                           "type": "integer",
                           "minimum": 0,
                           "description": "Webhook 被调用的次数。"
+                        },
+                        "lastStatus": {
+                          "type": "string",
+                          "description": "最近一次调用（含重试）的结果。取值为您的服务器返回的 HTTP 状态码（例如 <code>200</code> 或 <code>503</code>），或以下之一：<code>DNS Failed</code>、<code>Invalid IP</code>、<code>Unreachable</code>、<code>Connect Timeout</code>、<code>Read Timeout</code>、<code>TLS Error</code>、<code>Proxy Error</code>。如果该 Webhook 自创建或上次修改 URL 以来尚未被调用，则不返回此字段。"
+                        },
+                        "lastDurationInSec": {
+                          "type": "number",
+                          "format": "double",
+                          "description": "最近一次调用的耗时（秒，保留三位小数），包括所有重试及重试之间的等待时间。未返回 lastStatus 时也不返回此字段。"
                         }
                       },
                       "required": [
@@ -32742,11 +32879,14 @@
                       "url": "http://www.abc.gogogoch1234.co.uk",
                       "credentials": {
                         "user": "aaaetest",
-                        "secretKey": "adqwefqfrferw"
+                        "secretKey": "ad****rw"
                       },
                       "metaData": {
                         "creationTime": "2021-04-20T13:18:49Z",
-                        "totalCalls": 0
+                        "lastCallTime": "2021-04-21T08:02:11Z",
+                        "totalCalls": 1,
+                        "lastStatus": "Read Timeout",
+                        "lastDurationInSec": 92.031
                       }
                     }
                   }
@@ -32809,6 +32949,56 @@
         "responses": {
           "204": {
             "description": "Webhook 修改成功。"
+          },
+          "400": {
+            "description": "请求无效。详情请参阅响应体。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "code": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "examples": {
+                  "Invalid URL": {
+                    "value": {
+                      "code": "InvalidURL",
+                      "message": "The entered value for URL is not a valid URL."
+                    }
+                  },
+                  "URL too long": {
+                    "value": {
+                      "code": "InvalidURL",
+                      "message": "The URL is longer than 250 characters."
+                    }
+                  },
+                  "URL scheme not allowed": {
+                    "value": {
+                      "code": "InvalidURL",
+                      "message": "The URL has to begin with http:// or https://."
+                    }
+                  },
+                  "Host not resolvable": {
+                    "value": {
+                      "code": "InvalidURL",
+                      "message": "The hostname hooks.example.com is not resolvable."
+                    }
+                  },
+                  "URL not allowed": {
+                    "value": {
+                      "code": "InvalidURL",
+                      "message": "The hostname intranet.example.com resolves to a private or reserved address, not a public internet address."
+                    }
+                  }
+                }
+              }
+            }
           },
           "404": {
             "description": "无法修改该 Webhook。"
@@ -32886,11 +33076,11 @@
                   "url": {
                     "type": "string",
                     "maxLength": 250,
-                    "description": "异步任务完成时将调用的 URL。调用使用 HTTP POST 方法，请求体为 JSON 格式：\n<code>\n{ \"subject\": \"{some text}\",\n  \"taskType\": \"{task type}\",\n  \"taskList\": [\n    { \"taskId\": \"{task id 1}\",\n      ...\n    },\n    { \"taskId\": \"{task id 2}\",\n      ...\n    }\n  ]\n}\n</code>"
+                    "description": "引用此 Webhook 的异步任务完成时，将使用 HTTP POST 调用该 URL。JSON 请求体因任务而异。请参阅<a href=\"/apidocs/deployment-management/createdeployment\">创建部署任务</a>、<a href=\"/apidocs/property-validation/createvalidationtask\">创建验证任务</a>、<a href=\"/apidocs/content-management/createpurge\">创建刷新请求</a>或<a href=\"/apidocs/content-management/post-cdn-prefetches\">创建预取请求</a>时的 webhook 字段。\n\nURL 必须使用 http 或 https，且不能包含用户名或密码。其主机必须解析为公网地址：无法解析的域名、私有地址和保留地址，以及我们自己的 CDN 域名都会被拒绝，并返回 <code>InvalidURL</code>，错误信息会说明 URL 违反了哪条规则。每次调用前都会再次检查该地址。系统不会跟随重定向，因此 3xx 响应视为调用失败。"
                   },
                   "credentials": {
                     "type": "object",
-                    "description": "传递给该 URL 的凭据（可选）。如果需要凭据，您的服务器应以与我们相同的方式支持 HTTP Basic 认证，请参阅<a href=\"/apidocs\">认证概述</a>。特别是，<i>password</i> 将是使用当前日期编码后的 secretKey。",
+                    "description": "传递给该 URL 的凭据（可选）。如果需要凭据，您的服务器应以与我们相同的方式支持 HTTP Basic 认证，请参阅<a href=\"#security-details\">认证概述</a>。特别是，<i>password</i> 将是使用当前日期编码后的 secretKey。",
                     "properties": {
                       "user": {
                         "type": "string",
