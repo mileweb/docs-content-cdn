@@ -32434,6 +32434,15 @@
                             "description": "Webhook 被调用的总次数。",
                             "minimum": 0
                           },
+                          "lastStatus": {
+                            "type": "string",
+                            "description": "最近一次调用（含重试）的结果。取值为您的服务器返回的 HTTP 状态码（例如 <code>200</code> 或 <code>503</code>），或以下之一：<code>DNS Failed</code>、<code>Invalid IP</code>、<code>Unreachable</code>、<code>Connect Timeout</code>、<code>Read Timeout</code>、<code>TLS Error</code>、<code>Proxy Error</code>。如果该 Webhook 自创建或上次修改 URL 以来尚未被调用，则不返回此字段。"
+                          },
+                          "lastDurationInSec": {
+                            "type": "number",
+                            "format": "double",
+                            "description": "最近一次调用的耗时（秒，保留三位小数），包括所有重试及重试之间的等待时间。未返回 lastStatus 时也不返回此字段。"
+                          },
                           "hasCredentials": {
                             "type": "boolean",
                             "description": "访问该 Webhook 是否需要凭据。"
@@ -32466,7 +32475,10 @@
                           "name": "purgeNotification",
                           "description": "Tell me when the purge has completed",
                           "creationTime": "2021-04-20T13:18:49Z",
-                          "totalCalls": 0,
+                          "lastCallTime": "2021-04-21T08:02:11Z",
+                          "totalCalls": 1,
+                          "lastStatus": "200",
+                          "lastDurationInSec": 0.412,
                           "hasCredentials": true
                         }
                       ]
@@ -32607,7 +32619,31 @@
                   "Invalid URL": {
                     "value": {
                       "code": "InvalidURL",
-                      "message": "The entered value for URL is invalid or longer than 250 characters."
+                      "message": "The entered value for URL is not a valid URL."
+                    }
+                  },
+                  "URL too long": {
+                    "value": {
+                      "code": "InvalidURL",
+                      "message": "The URL is longer than 250 characters."
+                    }
+                  },
+                  "URL scheme not allowed": {
+                    "value": {
+                      "code": "InvalidURL",
+                      "message": "The URL has to begin with http:// or https://."
+                    }
+                  },
+                  "Host not resolvable": {
+                    "value": {
+                      "code": "InvalidURL",
+                      "message": "The hostname hooks.example.com is not resolvable."
+                    }
+                  },
+                  "URL not allowed": {
+                    "value": {
+                      "code": "InvalidURL",
+                      "message": "The hostname intranet.example.com resolves to a private or reserved address, not a public internet address."
                     }
                   },
                   "Invalid credential": {
@@ -32685,7 +32721,7 @@
                   "url": {
                     "type": "string",
                     "maxLength": 250,
-                    "description": "引用此 Webhook 的异步任务完成时，将使用 HTTP POST 调用该 URL。JSON 请求体因任务而异。请参阅<a href=\"/apidocs/deployment-management/createdeployment\">创建部署任务</a>、<a href=\"/apidocs/property-validation/createvalidationtask\">创建验证任务</a>、<a href=\"/apidocs/content-management/createpurge\">创建刷新请求</a>或<a href=\"/apidocs/content-management/post-cdn-prefetches\">创建预取请求</a>时的 webhook 字段。"
+                    "description": "引用此 Webhook 的异步任务完成时，将使用 HTTP POST 调用该 URL。JSON 请求体因任务而异。请参阅<a href=\"/apidocs/deployment-management/createdeployment\">创建部署任务</a>、<a href=\"/apidocs/property-validation/createvalidationtask\">创建验证任务</a>、<a href=\"/apidocs/content-management/createpurge\">创建刷新请求</a>或<a href=\"/apidocs/content-management/post-cdn-prefetches\">创建预取请求</a>时的 webhook 字段。\n\nURL 必须使用 http 或 https，且不能包含用户名或密码。其主机必须解析为公网地址：无法解析的域名、私有地址和保留地址，以及我们自己的 CDN 域名都会被拒绝，并返回 <code>InvalidURL</code>，错误信息会说明 URL 违反了哪条规则。每次调用前都会再次检查该地址。系统不会跟随重定向，因此 3xx 响应视为调用失败。"
                   },
                   "credentials": {
                     "type": "object",
@@ -32784,7 +32820,7 @@
                         },
                         "secretKey": {
                           "type": "string",
-                          "description": "使用日期编码后，在 Authorization 头中传递给您服务器的字符串。"
+                          "description": "使用日期编码后，在 Authorization 头中传递给您服务器的字符串。出于安全考虑，查询该 Webhook 时，该值的中间部分将以星号遮盖。"
                         }
                       },
                       "required": [
@@ -32814,6 +32850,15 @@
                           "type": "integer",
                           "minimum": 0,
                           "description": "Webhook 被调用的次数。"
+                        },
+                        "lastStatus": {
+                          "type": "string",
+                          "description": "最近一次调用（含重试）的结果。取值为您的服务器返回的 HTTP 状态码（例如 <code>200</code> 或 <code>503</code>），或以下之一：<code>DNS Failed</code>、<code>Invalid IP</code>、<code>Unreachable</code>、<code>Connect Timeout</code>、<code>Read Timeout</code>、<code>TLS Error</code>、<code>Proxy Error</code>。如果该 Webhook 自创建或上次修改 URL 以来尚未被调用，则不返回此字段。"
+                        },
+                        "lastDurationInSec": {
+                          "type": "number",
+                          "format": "double",
+                          "description": "最近一次调用的耗时（秒，保留三位小数），包括所有重试及重试之间的等待时间。未返回 lastStatus 时也不返回此字段。"
                         }
                       },
                       "required": [
@@ -32834,11 +32879,14 @@
                       "url": "http://www.abc.gogogoch1234.co.uk",
                       "credentials": {
                         "user": "aaaetest",
-                        "secretKey": "adqwefqfrferw"
+                        "secretKey": "ad****rw"
                       },
                       "metaData": {
                         "creationTime": "2021-04-20T13:18:49Z",
-                        "totalCalls": 0
+                        "lastCallTime": "2021-04-21T08:02:11Z",
+                        "totalCalls": 1,
+                        "lastStatus": "Read Timeout",
+                        "lastDurationInSec": 92.031
                       }
                     }
                   }
@@ -32901,6 +32949,56 @@
         "responses": {
           "204": {
             "description": "Webhook 修改成功。"
+          },
+          "400": {
+            "description": "请求无效。详情请参阅响应体。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "code": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "examples": {
+                  "Invalid URL": {
+                    "value": {
+                      "code": "InvalidURL",
+                      "message": "The entered value for URL is not a valid URL."
+                    }
+                  },
+                  "URL too long": {
+                    "value": {
+                      "code": "InvalidURL",
+                      "message": "The URL is longer than 250 characters."
+                    }
+                  },
+                  "URL scheme not allowed": {
+                    "value": {
+                      "code": "InvalidURL",
+                      "message": "The URL has to begin with http:// or https://."
+                    }
+                  },
+                  "Host not resolvable": {
+                    "value": {
+                      "code": "InvalidURL",
+                      "message": "The hostname hooks.example.com is not resolvable."
+                    }
+                  },
+                  "URL not allowed": {
+                    "value": {
+                      "code": "InvalidURL",
+                      "message": "The hostname intranet.example.com resolves to a private or reserved address, not a public internet address."
+                    }
+                  }
+                }
+              }
+            }
           },
           "404": {
             "description": "无法修改该 Webhook。"
@@ -32978,7 +33076,7 @@
                   "url": {
                     "type": "string",
                     "maxLength": 250,
-                    "description": "引用此 Webhook 的异步任务完成时，将使用 HTTP POST 调用该 URL。JSON 请求体因任务而异。请参阅<a href=\"/apidocs/deployment-management/createdeployment\">创建部署任务</a>、<a href=\"/apidocs/property-validation/createvalidationtask\">创建验证任务</a>、<a href=\"/apidocs/content-management/createpurge\">创建刷新请求</a>或<a href=\"/apidocs/content-management/post-cdn-prefetches\">创建预取请求</a>时的 webhook 字段。"
+                    "description": "引用此 Webhook 的异步任务完成时，将使用 HTTP POST 调用该 URL。JSON 请求体因任务而异。请参阅<a href=\"/apidocs/deployment-management/createdeployment\">创建部署任务</a>、<a href=\"/apidocs/property-validation/createvalidationtask\">创建验证任务</a>、<a href=\"/apidocs/content-management/createpurge\">创建刷新请求</a>或<a href=\"/apidocs/content-management/post-cdn-prefetches\">创建预取请求</a>时的 webhook 字段。\n\nURL 必须使用 http 或 https，且不能包含用户名或密码。其主机必须解析为公网地址：无法解析的域名、私有地址和保留地址，以及我们自己的 CDN 域名都会被拒绝，并返回 <code>InvalidURL</code>，错误信息会说明 URL 违反了哪条规则。每次调用前都会再次检查该地址。系统不会跟随重定向，因此 3xx 响应视为调用失败。"
                   },
                   "credentials": {
                     "type": "object",

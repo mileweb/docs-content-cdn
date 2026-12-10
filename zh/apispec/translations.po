@@ -1411,7 +1411,7 @@ msgstr "表示该加速项目版本是否已被删除。"
 #. /paths/~1cdn~1properties~1{propertyID}~1versions~1{version}/get/responses/400/description
 #. /paths/~1cdn~1properties~1{propertyID}~1versions~1{version}/patch/responses/400/description
 #. /paths/~1cdn~1edgeHostnames~1{edgeHostname}/delete/responses/400/description
-#. (+67 more)
+#. (+68 more)
 msgid "The request was invalid. Refer to the response body for details."
 msgstr "请求无效。详情请参阅响应体。"
 
@@ -11502,6 +11502,32 @@ msgstr "表示 Webhook 最后一次被调用时间的 RFC 3339 日期。"
 msgid "Total number of times the webhook has been called."
 msgstr "Webhook 被调用的总次数。"
 
+#. /paths/~1cdn~1webhooks/get/responses/200/content/application~1json/schema/properties/webhooks/items/properties/lastStatus/description
+#. /paths/~1cdn~1webhooks~1{id}/get/responses/200/content/application~1json/schema/properties/metaData/properties/lastStatus/description
+msgid ""
+"Result of the most recent call, after retries. Either the HTTP status code "
+"returned by your server, such as <code>200</code> or <code>503</code>, or "
+"one of: <code>DNS Failed</code>, <code>Invalid IP</code>, <code>Unreachable</"
+"code>, <code>Connect Timeout</code>, <code>Read Timeout</code>, <code>TLS "
+"Error</code>, <code>Proxy Error</code>. Omitted if the webhook has not been "
+"called since it was created or since its URL last changed."
+msgstr ""
+"最近一次调用（含重试）的结果。取值为您的服务器返回的 HTTP 状态码（例如 "
+"<code>200</code> 或 <code>503</code>），或以下之一：<code>DNS Failed</code>、"
+"<code>Invalid IP</code>、<code>Unreachable</code>、<code>Connect Timeout</"
+"code>、<code>Read Timeout</code>、<code>TLS Error</code>、<code>Proxy Error</"
+"code>。如果该 Webhook 自创建或上次修改 URL 以来尚未被调用，则不返回此字段。"
+
+#. /paths/~1cdn~1webhooks/get/responses/200/content/application~1json/schema/properties/webhooks/items/properties/lastDurationInSec/description
+#. /paths/~1cdn~1webhooks~1{id}/get/responses/200/content/application~1json/schema/properties/metaData/properties/lastDurationInSec/description
+msgid ""
+"How long the most recent call took in seconds, to three decimal places, "
+"including any retries and the pauses between them. Omitted when lastStatus "
+"is not returned."
+msgstr ""
+"最近一次调用的耗时（秒，保留三位小数），包括所有重试及重试之间的等待时间。未"
+"返回 lastStatus 时也不返回此字段。"
+
 #. /paths/~1cdn~1webhooks/get/responses/200/content/application~1json/schema/properties/webhooks/items/properties/hasCredentials/description
 msgid "Whether the webhook requires credentials to access."
 msgstr "访问该 Webhook 是否需要凭据。"
@@ -11597,7 +11623,6 @@ msgid "Optional description of the webhook."
 msgstr "Webhook 的描述（可选）。"
 
 #. /paths/~1cdn~1webhooks/post/requestBody/content/application~1json/schema/properties/url/description
-#. /paths/~1cdn~1webhooks~1{id}/get/responses/200/content/application~1json/schema/properties/url/description
 #. /paths/~1cdn~1webhooks~1{id}/patch/requestBody/content/application~1json/schema/properties/url/description
 msgid ""
 "The URL that is called with HTTP POST when an asynchronous task that "
@@ -11607,14 +11632,26 @@ msgid ""
 "property-validation/createvalidationtask\">creating a validation task</a>, "
 "<a href=\"/apidocs/content-management/createpurge\">creating a purge "
 "request</a>, or <a href=\"/apidocs/content-management/post-cdn-"
-"prefetches\">creating a prefetch request</a>."
+"prefetches\">creating a prefetch request</a>.\n"
+"\n"
+"The URL must use http or https and must not contain a user name or password. "
+"Its host must resolve to a public internet address: names that do not "
+"resolve, private and reserved addresses, and our own CDN domains are "
+"rejected with <code>InvalidURL</code>, and the message says which rule the "
+"URL broke. The address is checked again before each call. Redirects are not "
+"followed, so a 3xx response counts as a failed call."
 msgstr ""
 "引用此 Webhook 的异步任务完成时，将使用 HTTP POST 调用该 URL。JSON 请求体因任"
 "务而异。请参阅<a href=\"/apidocs/deployment-management/createdeployment\">创"
 "建部署任务</a>、<a href=\"/apidocs/property-validation/"
 "createvalidationtask\">创建验证任务</a>、<a href=\"/apidocs/content-"
 "management/createpurge\">创建刷新请求</a>或<a href=\"/apidocs/content-"
-"management/post-cdn-prefetches\">创建预取请求</a>时的 webhook 字段。"
+"management/post-cdn-prefetches\">创建预取请求</a>时的 webhook 字段。\n"
+"\n"
+"URL 必须使用 http 或 https，且不能包含用户名或密码。其主机必须解析为公网地"
+"址：无法解析的域名、私有地址和保留地址，以及我们自己的 CDN 域名都会被拒绝，并"
+"返回 <code>InvalidURL</code>，错误信息会说明 URL 违反了哪条规则。每次调用前都"
+"会再次检查该地址。系统不会跟随重定向，因此 3xx 响应视为调用失败。"
 
 #. /paths/~1cdn~1webhooks/post/requestBody/content/application~1json/schema/properties/credentials/description
 #. /paths/~1cdn~1webhooks~1{id}/get/responses/200/content/application~1json/schema/properties/credentials/description
@@ -11636,7 +11673,6 @@ msgid "The username passed to the URL on your server."
 msgstr "传递给您服务器上该 URL 的用户名。"
 
 #. /paths/~1cdn~1webhooks/post/requestBody/content/application~1json/schema/properties/credentials/properties/secretKey/description
-#. /paths/~1cdn~1webhooks~1{id}/get/responses/200/content/application~1json/schema/properties/credentials/properties/secretKey/description
 #. /paths/~1cdn~1webhooks~1{id}/patch/requestBody/content/application~1json/schema/properties/credentials/properties/secretKey/description
 msgid ""
 "A string that is encoded with the date and passed in the Authorization "
@@ -11658,6 +11694,33 @@ msgstr "获取 Webhook"
 #. /paths/~1cdn~1webhooks~1{id}/get/responses/200/description
 msgid "The response body contains details about the webhook."
 msgstr "响应体包含该 Webhook 的详细信息。"
+
+#. /paths/~1cdn~1webhooks~1{id}/get/responses/200/content/application~1json/schema/properties/url/description
+msgid ""
+"The URL that is called with HTTP POST when an asynchronous task that "
+"references this webhook completes. The JSON body depends on the task. See "
+"the webhook field when <a href=\"/apidocs/deployment-management/"
+"createdeployment\">creating a deployment task</a>, <a href=\"/apidocs/"
+"property-validation/createvalidationtask\">creating a validation task</a>, "
+"<a href=\"/apidocs/content-management/createpurge\">creating a purge "
+"request</a>, or <a href=\"/apidocs/content-management/post-cdn-"
+"prefetches\">creating a prefetch request</a>."
+msgstr ""
+"引用此 Webhook 的异步任务完成时，将使用 HTTP POST 调用该 URL。JSON 请求体因任"
+"务而异。请参阅<a href=\"/apidocs/deployment-management/createdeployment\">创"
+"建部署任务</a>、<a href=\"/apidocs/property-validation/"
+"createvalidationtask\">创建验证任务</a>、<a href=\"/apidocs/content-"
+"management/createpurge\">创建刷新请求</a>或<a href=\"/apidocs/content-"
+"management/post-cdn-prefetches\">创建预取请求</a>时的 webhook 字段。"
+
+#. /paths/~1cdn~1webhooks~1{id}/get/responses/200/content/application~1json/schema/properties/credentials/properties/secretKey/description
+msgid ""
+"A string that is encoded with the date and passed in the Authorization "
+"header to your server. For security, the middle of the value is masked out "
+"by asterisk characters when you retrieve the webhook."
+msgstr ""
+"使用日期编码后，在 Authorization 头中传递给您服务器的字符串。出于安全考虑，查"
+"询该 Webhook 时，该值的中间部分将以星号遮盖。"
 
 #. /paths/~1cdn~1webhooks~1{id}/get/responses/200/content/application~1json/schema/properties/metaData/properties/lastCallTime/description
 msgid "RFC 3339 date indicating when the webhook was last called"
@@ -14706,6 +14769,14 @@ msgstr ""
 #~ msgstr ""
 #~ "获取部署任务的概要列表。您可以使用查询参数筛选结果。如果指定了多个查询参"
 #~ "数，则只返回满足所有条件的任务。"
+
+#~ msgid ""
+#~ "How long the most recent call took in seconds, to three decimal places, "
+#~ "including any retries and the pauses between them. Omitted when "
+#~ "lastStatus is."
+#~ msgstr ""
+#~ "最近一次调用的耗时（秒，保留三位小数），包括所有重试及重试之间的等待时间。"
+#~ "未返回 lastStatus 时也不返回此字段。"
 
 #~ msgid ""
 #~ "In the past, resellers could use this API to delete a child customer. "
