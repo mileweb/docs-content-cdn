@@ -11,6 +11,7 @@
 * Fixed an issue where access log downloads could fail when the selected timezone has a 30-minute offset.
 * Improved the Users and Roles pages in the Admin portal.
 * Fixed an error that occurred when removing an additional origin server on the Origin Details page.
+* Changed the list pages for purges, prefetches, deployments and validations. Default the time range to last 7 days. Sorting is no longer supported. 
 
 ## November 24, 2026
 #### API updates
