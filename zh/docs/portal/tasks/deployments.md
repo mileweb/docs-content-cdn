@@ -6,9 +6,15 @@
 
 <p align="center"><img src="/docs/resources/images/tasks/tasks-deployment.png" alt="Deployment Tasks" width="700"></p>
  
-2. 要按提交日期筛选列表，请使用页面顶部的日期范围筛选器，并指定起止时间。
+下图显示了时间范围选择器，下表对其进行了说明。
 
-**注意：**您还可以使用顶部的**搜索**框输入关键字来搜索。关键字匹配不区分大小写。
+| **字段** | **描述** |
+| :----------: | --------------- |
+| 1 | 页面左上角的时间范围选择器，用于按提交日期筛选任务。 |
+
+2. 要按提交日期筛选列表，请在时间范围选择器 (1) 中指定起止时间。
+
+**注意：**您还可以使用页面右上角的**搜索**框输入关键字来搜索。关键字匹配不区分大小写。
 
 <p align="center"><img src="/docs/resources/images/tasks/deployment_time_range_filter.png" alt="Filter by date" width="700"></p>
 

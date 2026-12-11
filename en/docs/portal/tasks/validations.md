@@ -6,9 +6,15 @@ To check the status of all property validations:
 
 <p align="center"><img src="/docs/resources/images/tasks/tasks-validation.png" alt="Validation Tasks" width="700"></p>
  
-2. To filter results by submission date, use the date range filter at the top of the page, and specify a start date and end date for your search.
+The following figure shows the time range picker, described in the table below.
 
-**Note:** You can also use the **Search** box at the top to filter the results. Filtering is not case-sensitive.
+| **Fields** | **Description** |
+| :----------: | --------------- |
+| 1 | The time range picker at the top left, used to filter tasks by their submission date. |
+
+2. To filter results by submission date, specify a start date and an end date in the time range picker (1).
+
+**Note:** You can also use the **Search** box at the top right to filter the results. Filtering is not case-sensitive.
 
 <p align="center"><img src="/docs/resources/images/tasks/validation_time_range_filter.png" alt="Validation Tasks" width="700"></p>
 

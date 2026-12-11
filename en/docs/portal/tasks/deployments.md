@@ -8,9 +8,15 @@ When a property and its associated certificates are deployed, CDN Pro sends the 
 
 <p align="center"><img src="/docs/resources/images/tasks/tasks-deployment.png" alt="Deployment Tasks" width="700"></p>
  
-2. To filter results by submission date, use the date range filter at the top of the page, and specify a start date and end date for your search.
+The following figure shows the time range picker, described in the table below.
 
-**Note:** You can also use the **Search** box at the top of the Deployment form to filter the results. Filtering is not case-sensitive.
+| **Fields** | **Description** |
+| :----------: | --------------- |
+| 1 | The time range picker at the top left, used to filter tasks by their submission date. |
+
+2. To filter results by submission date, specify a start date and an end date in the time range picker (1).
+
+**Note:** You can also use the **Search** box at the top right to filter the results. Filtering is not case-sensitive.
 
 <p align="center"><img src="/docs/resources/images/tasks/deployment_time_range_filter.png" alt="Filter by date" width="700"></p>
 
