@@ -4,7 +4,7 @@
 
 When a property and its associated certificates are deployed, CDN Pro sends the configurations to thousands of edge servers around the world, and then checks that the servers loaded the configurations properly. The undeployment procedure goes through a similar process. The time to complete a deployment and undeployment task can take from 2 to 5 minutes. If you close the deployment or undeployment progress dialog box after you start the task, you can return to the task list to check the status.
 
-Deployment activities are performed from the following page. To display this page, click **Tasks** > **Deployment** in the left pane.
+Deployment activities are listed on the following page. To display this page, click **Tasks** > **Deployment** in the left pane.
 
 The following figure shows the key elements on the page, and the table following the figure describes them.
 
