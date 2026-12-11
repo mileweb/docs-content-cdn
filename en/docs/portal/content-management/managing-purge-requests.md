@@ -10,10 +10,12 @@ The following figure shows the key elements on the page, and the table following
 
 | **Fields** | **Description** |
 | :----------: | --------------- |
-| 1 | To filter purges, type characters in this field and then press the Enter key. Only purges containing the typed characters will be shown. Filtering is not case-sensitive. To remove the filter, click the **x** icon at the right side of the search field. |
-| 2 | Each purge appears on its own row. Clicking an ID shows detailed information about the purge.|
-| 3 | Icon to filter purges by their submission date.|
+| 1 | The time range picker at the top left of the page, used to filter purges by their submission date.|
+| 2 | To filter purges, type characters in the search box at the top right and then press the Enter key. Only purges containing the typed characters will be shown. Filtering is not case-sensitive. To remove the filter, click the **x** icon at the right side of the search field. |
+| 3 | Each purge appears on its own row. Clicking an ID shows detailed information about the purge.|
 | 4 | The button to create purge requests.|
+
+**Note:** Purge task data is retained for 15 days only.
 
 ## Creating a Purge Request
 
@@ -84,7 +86,7 @@ The following table shows examples of purging directories with and without using
    <li>Hostname of the property associated with the purge request.<br><li>Target environment where the purge occurred (either Staging or Production).<br>
    <li>Action that was performed (either Delete or Invalidate).<br>
    <li>Number of files and directories purged.<br>
-   <li>Date and time when the purge request was submitted and completed.<br>
+   <li>Date and time when the purge request was submitted, and the duration of the purge.<br>
    <li>A success rate indicator that shows a completion percentage from 0 to 100%.</ul>
 
 <p align=center><img src="/docs/resources/images/content-management/content-management-wo-numbers.png" alt="purge form no numbers" width="900"></p>
