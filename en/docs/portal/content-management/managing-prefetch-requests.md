@@ -12,7 +12,8 @@ The following figure shows the key elements on the page, and the table following
 | :----------: | --------------- |
 | 1 | To filter prefetches, type characters in this field and then press the Enter key. Only prefetches containing the typed characters will be shown. Filtering is not case-sensitive. To remove the filter, click the **x** icon at the right side of the search field. |
 | 2 | Each prefetch appears on its own row. Clicking an ID shows detailed information about the prefetch.|
-| 3 | The button to create prefetch requests.|
+| 3 | The date range filter at the top of the page, used to filter prefetch tasks by their submission date.|
+| 4 | The button to create prefetch requests.|
 
 ## Creating a Prefetch Request
 

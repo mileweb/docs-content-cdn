@@ -6,7 +6,7 @@
 
 <p align="center"><img src="/docs/resources/images/tasks/tasks-deployment.png" alt="Deployment Tasks" width="700"></p>
  
-2. 要按提交日期筛选列表，请点击<b>提交时间</b>列顶部的图标（下图中用圆圈标出），并指定起止时间。
+2. 要按提交日期筛选列表，请使用页面顶部的日期范围筛选器，并指定起止时间。
 
 **注意：**您还可以使用顶部的**搜索**框输入关键字来搜索。关键字匹配不区分大小写。
 
