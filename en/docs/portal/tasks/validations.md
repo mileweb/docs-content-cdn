@@ -1,6 +1,6 @@
 # Checking Property Validations
 
-Validation activities are performed from the following page. To display this page, click **Tasks** > **Validation** in the left pane.
+Validation activities are listed on the following page. To display this page, click **Tasks** > **Validation** in the left pane.
 
 The following figure shows the key elements on the page, and the table following the figure describes them.
 
