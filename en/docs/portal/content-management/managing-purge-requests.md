@@ -15,6 +15,8 @@ The following figure shows the key elements on the page, and the table following
 | 3 | Each purge appears on its own row. Clicking an ID shows detailed information about the purge.|
 | 4 | The button to create purge requests.|
 
+**Note:** Purge task data is retained for 15 days only.
+
 ## Creating a Purge Request
 
 If the content on your origin web server has changed, request a purge to have CDN Pro distribute those changes.

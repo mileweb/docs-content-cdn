@@ -2,13 +2,13 @@
 
 验证任务在以下页面中执行。要显示此页面，请在左侧导航栏中点击**查看任务**，然后选择**配置验证**。
 
-<p align="center"><img src="/docs/resources/images/tasks/tasks-validation.png" alt="Validation Tasks" width="700"></p>
-
 下图显示了页面上的关键元素，图后的表格对它们进行了说明。
+
+<p align="center"><img src="/docs/resources/images/tasks/tasks-validation.png" alt="Validation Tasks" width="700"></p>
 
 | **字段** | **描述** |
 | :----------: | --------------- |
 | 1 | 页面左上角的时间范围选择器，用于按提交日期筛选任务。|
 | 2 | 页面右上角的搜索框，用于按任务 ID 或名称筛选列表。关键字匹配不区分大小写。|
 | 3 | 每个验证任务单独显示在一行中。点击 ID 或任务名称可查看任务详情。|
-| 4 | **状态**列顶部的图标，用于按任务状态筛选：等待中、进行中、成功或失败。|
+| 4 | **状态**列右侧的图标，用于按任务状态筛选：等待中、进行中、成功或失败。|

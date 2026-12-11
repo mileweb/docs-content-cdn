@@ -15,6 +15,8 @@ The following figure shows the key elements on the page, and the table following
 | 3 | Each prefetch appears on its own row. Clicking an ID shows detailed information about the prefetch.|
 | 4 | The button to create prefetch requests.|
 
+**Note:** Prefetch task data is retained for 15 days only.
+
 ## Creating a Prefetch Request
 
 To create a prefetch request:
