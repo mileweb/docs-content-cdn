@@ -11490,7 +11490,7 @@ msgid "RFC 3339 date indicating when the webhook was created."
 msgstr "表示 Webhook 创建时间的 RFC 3339 日期。"
 
 #. /paths/~1cdn~1webhooks/get/responses/200/content/application~1json/schema/properties/webhooks/items/properties/lastUpdateTime/description
-#. /paths/~1cdn~1webhooks~1{id}/get/responses/200/content/application~1json/schema/properties/metaData/properties/lastUpdatetime/description
+#. /paths/~1cdn~1webhooks~1{id}/get/responses/200/content/application~1json/schema/properties/metaData/properties/lastUpdateTime/description
 msgid "RFC 3339 date indicating when the webhook was last updated."
 msgstr "表示 Webhook 最后修改时间的 RFC 3339 日期。"
 

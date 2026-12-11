@@ -32836,7 +32836,7 @@
                           "description": "表示 Webhook 创建时间的 RFC 3339 日期。",
                           "format": "date-time"
                         },
-                        "lastUpdatetime": {
+                        "lastUpdateTime": {
                           "type": "string",
                           "description": "表示 Webhook 最后修改时间的 RFC 3339 日期。",
                           "format": "date-time"

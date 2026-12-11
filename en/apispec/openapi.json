@@ -32836,7 +32836,7 @@
                           "description": "RFC 3339 date indicating when the webhook was created.",
                           "format": "date-time"
                         },
-                        "lastUpdatetime": {
+                        "lastUpdateTime": {
                           "type": "string",
                           "description": "RFC 3339 date indicating when the webhook was last updated.",
                           "format": "date-time"
