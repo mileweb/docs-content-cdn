@@ -1,25 +1,14 @@
 # Checking Property Validations
 
-To check the status of all property validations:
-
-1. In the left pane, click **Tasks** > **Validation**.
+Validation activities are performed from the following page. To display this page, click **Tasks** > **Validation** in the left pane.
 
 <p align="center"><img src="/docs/resources/images/tasks/tasks-validation.png" alt="Validation Tasks" width="700"></p>
- 
-The following figure shows the time range picker, described in the table below.
+
+The following figure shows the key elements on the page, and the table following the figure describes them.
 
 | **Fields** | **Description** |
 | :----------: | --------------- |
 | 1 | The time range picker at the top left, used to filter tasks by their submission date. |
-
-2. To filter results by submission date, specify a start date and an end date in the time range picker (1).
-
-**Note:** You can also use the **Search** box at the top right to filter the results. Filtering is not case-sensitive.
-
-<p align="center"><img src="/docs/resources/images/tasks/validation_time_range_filter.png" alt="Validation Tasks" width="700"></p>
-
-3. To filter by validation task status, click the icon at the top of the **Status** column and choose Waiting, In Progress, Successful, or Failed.
-
-4. To display details about a validation, click an ID or task name.
-
-
+| 2 | The search box at the top right, used to filter the list by task ID or name. Filtering is not case-sensitive. |
+| 3 | Each validation task appears on its own row. Clicking an ID or task name shows details about the task. |
+| 4 | The icon at the top of the **Status** column, used to filter tasks by status: Waiting, In Progress, Successful, or Failed. |
