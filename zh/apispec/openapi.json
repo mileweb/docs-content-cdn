@@ -373,22 +373,22 @@
                         },
                         "tlsMinVersion": {
                           "type": "string",
-                          "default": 1,
+                          "default": "1",
                           "description": "要求的最低 TLS 版本。出于安全原因，TLS 1.0 和 1.1 版本已被弃用，因此我们强烈建议最低使用 TLS 1.2。",
                           "enum": [
-                            1.1,
-                            1.2,
-                            1.3,
-                            1
+                            "1.1",
+                            "1.2",
+                            "1.3",
+                            "1"
                           ]
                         },
                         "tlsMaxVersion": {
                           "type": "string",
-                          "default": 1.3,
+                          "default": "1.3",
                           "enum": [
-                            1.1,
-                            1.2,
-                            1.3
+                            "1.1",
+                            "1.2",
+                            "1.3"
                           ],
                           "description": "支持的最高 TLS 版本。出于安全原因，TLS 1.0 和 1.1 版本已被弃用，因此我们强烈建议最低使用 TLS 1.2。"
                         },
@@ -1281,22 +1281,22 @@
                   },
                   "tlsMinVersion": {
                     "type": "string",
-                    "default": 1,
+                    "default": "1",
                     "description": "要求的最低 TLS 版本。出于安全原因，TLS 1.0 和 1.1 版本已被弃用，因此我们强烈建议最低使用 TLS 1.2。",
                     "enum": [
-                      1.1,
-                      1.2,
-                      1.3,
-                      1
+                      "1.1",
+                      "1.2",
+                      "1.3",
+                      "1"
                     ]
                   },
                   "tlsMaxVersion": {
                     "type": "string",
-                    "default": 1.3,
+                    "default": "1.3",
                     "enum": [
-                      1.1,
-                      1.2,
-                      1.3
+                      "1.1",
+                      "1.2",
+                      "1.3"
                     ],
                     "description": "支持的最高 TLS 版本。出于安全原因，TLS 1.0 和 1.1 版本已被弃用，因此我们强烈建议最低使用 TLS 1.2。"
                   },
@@ -4311,22 +4311,22 @@
                   },
                   "tlsMinVersion": {
                     "type": "string",
-                    "default": 1,
+                    "default": "1",
                     "description": "要求的最低 TLS 版本。出于安全原因，TLS 1.0 和 1.1 版本已被弃用，因此我们强烈建议最低使用 TLS 1.2。",
                     "enum": [
-                      1.1,
-                      1.2,
-                      1.3,
-                      1
+                      "1.1",
+                      "1.2",
+                      "1.3",
+                      "1"
                     ]
                   },
                   "tlsMaxVersion": {
                     "type": "string",
-                    "default": 1.3,
+                    "default": "1.3",
                     "enum": [
-                      1.1,
-                      1.2,
-                      1.3
+                      "1.1",
+                      "1.2",
+                      "1.3"
                     ],
                     "description": "支持的最高 TLS 版本。出于安全原因，TLS 1.0 和 1.1 版本已被弃用，因此我们强烈建议最低使用 TLS 1.2。"
                   },
@@ -5070,22 +5070,22 @@
                       },
                       "tlsMinVersion": {
                         "type": "string",
-                        "default": 1,
+                        "default": "1",
                         "description": "要求的最低 TLS 版本。出于安全原因，TLS 1.0 和 1.1 版本已被弃用，因此我们强烈建议最低使用 TLS 1.2。",
                         "enum": [
-                          1.1,
-                          1.2,
-                          1.3,
-                          1
+                          "1.1",
+                          "1.2",
+                          "1.3",
+                          "1"
                         ]
                       },
                       "tlsMaxVersion": {
                         "type": "string",
-                        "default": 1.3,
+                        "default": "1.3",
                         "enum": [
-                          1.1,
-                          1.2,
-                          1.3
+                          "1.1",
+                          "1.2",
+                          "1.3"
                         ],
                         "description": "支持的最高 TLS 版本。出于安全原因，TLS 1.0 和 1.1 版本已被弃用，因此我们强烈建议最低使用 TLS 1.2。"
                       },
