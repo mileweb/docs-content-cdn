@@ -90,5 +90,3 @@ CDN Pro 支持通过<strong>指定目录</strong> 的方式来刷新整个目录
    <li>刷新任务的提交时间和耗时。<br>
    <li>刷新任务的成功率（比例从 0 到 100%）</ul>
 
-<p align=center><img src="/docs/resources/images/content-management/content-management-wo-numbers.png" alt="purge form no numbers" width="900"></p>
-
