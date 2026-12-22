@@ -300,20 +300,20 @@ properties:
       Refers to a <a href="/apidocs/certificate-management">certificate</a>. Optionally specify a second certificate to be used for HTTPS for the hostnames of this property. It must be of a different type (RSA or EC) than the certificate specified in <i>tlsCertificateId</i>. When there are two certificates available for your hostnames, the client and server will negotiate at the time of requests to pick one of the certificates for SSL. This could mean better performance and fault tolerance.  It is invalid to set only the <i>tlsCertificateId1</i> field without setting the <i>tlsCertificateId</i> field.
   tlsMinVersion:
     type: string
-    default: 1
+    default: '1'
     description: 'Minimum required TLS version. TLS versions 1.0 and 1.1 have been deprecated for security reasons, so we strongly recommend a minimum of TLS 1.2.'
     enum:
-      - 1.1
-      - 1.2
-      - 1.3
-      - 1
+      - '1.1'
+      - '1.2'
+      - '1.3'
+      - '1'
   tlsMaxVersion:
     type: string
-    default: 1.3
+    default: '1.3'
     enum:
-      - 1.1
-      - 1.2
-      - 1.3
+      - '1.1'
+      - '1.2'
+      - '1.3'
     description: 'Maximum supported TLS version. TLS versions 1.0 and 1.1 have been deprecated for security reasons, so we strongly recommend a minimum of TLS 1.2.'
   tlsCiphers:
     type: string
