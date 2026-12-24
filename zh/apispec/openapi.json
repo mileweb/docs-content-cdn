@@ -373,22 +373,22 @@
                         },
                         "tlsMinVersion": {
                           "type": "string",
-                          "default": 1,
+                          "default": "1",
                           "description": "要求的最低 TLS 版本。出于安全原因，TLS 1.0 和 1.1 版本已被弃用，因此我们强烈建议最低使用 TLS 1.2。",
                           "enum": [
-                            1.1,
-                            1.2,
-                            1.3,
-                            1
+                            "1.1",
+                            "1.2",
+                            "1.3",
+                            "1"
                           ]
                         },
                         "tlsMaxVersion": {
                           "type": "string",
-                          "default": 1.3,
+                          "default": "1.3",
                           "enum": [
-                            1.1,
-                            1.2,
-                            1.3
+                            "1.1",
+                            "1.2",
+                            "1.3"
                           ],
                           "description": "支持的最高 TLS 版本。出于安全原因，TLS 1.0 和 1.1 版本已被弃用，因此我们强烈建议最低使用 TLS 1.2。"
                         },
@@ -1281,22 +1281,22 @@
                   },
                   "tlsMinVersion": {
                     "type": "string",
-                    "default": 1,
+                    "default": "1",
                     "description": "要求的最低 TLS 版本。出于安全原因，TLS 1.0 和 1.1 版本已被弃用，因此我们强烈建议最低使用 TLS 1.2。",
                     "enum": [
-                      1.1,
-                      1.2,
-                      1.3,
-                      1
+                      "1.1",
+                      "1.2",
+                      "1.3",
+                      "1"
                     ]
                   },
                   "tlsMaxVersion": {
                     "type": "string",
-                    "default": 1.3,
+                    "default": "1.3",
                     "enum": [
-                      1.1,
-                      1.2,
-                      1.3
+                      "1.1",
+                      "1.2",
+                      "1.3"
                     ],
                     "description": "支持的最高 TLS 版本。出于安全原因，TLS 1.0 和 1.1 版本已被弃用，因此我们强烈建议最低使用 TLS 1.2。"
                   },
@@ -4311,22 +4311,22 @@
                   },
                   "tlsMinVersion": {
                     "type": "string",
-                    "default": 1,
+                    "default": "1",
                     "description": "要求的最低 TLS 版本。出于安全原因，TLS 1.0 和 1.1 版本已被弃用，因此我们强烈建议最低使用 TLS 1.2。",
                     "enum": [
-                      1.1,
-                      1.2,
-                      1.3,
-                      1
+                      "1.1",
+                      "1.2",
+                      "1.3",
+                      "1"
                     ]
                   },
                   "tlsMaxVersion": {
                     "type": "string",
-                    "default": 1.3,
+                    "default": "1.3",
                     "enum": [
-                      1.1,
-                      1.2,
-                      1.3
+                      "1.1",
+                      "1.2",
+                      "1.3"
                     ],
                     "description": "支持的最高 TLS 版本。出于安全原因，TLS 1.0 和 1.1 版本已被弃用，因此我们强烈建议最低使用 TLS 1.2。"
                   },
@@ -5070,22 +5070,22 @@
                       },
                       "tlsMinVersion": {
                         "type": "string",
-                        "default": 1,
+                        "default": "1",
                         "description": "要求的最低 TLS 版本。出于安全原因，TLS 1.0 和 1.1 版本已被弃用，因此我们强烈建议最低使用 TLS 1.2。",
                         "enum": [
-                          1.1,
-                          1.2,
-                          1.3,
-                          1
+                          "1.1",
+                          "1.2",
+                          "1.3",
+                          "1"
                         ]
                       },
                       "tlsMaxVersion": {
                         "type": "string",
-                        "default": 1.3,
+                        "default": "1.3",
                         "enum": [
-                          1.1,
-                          1.2,
-                          1.3
+                          "1.1",
+                          "1.2",
+                          "1.3"
                         ],
                         "description": "支持的最高 TLS 版本。出于安全原因，TLS 1.0 和 1.1 版本已被弃用，因此我们强烈建议最低使用 TLS 1.2。"
                       },
@@ -15173,6 +15173,12 @@
                       "code": "DuplicateFileHeaderName",
                       "message": "Multiple headers with same name are not allowed in fileHeaders."
                     }
+                  },
+                  "Hostname not permitted": {
+                    "value": {
+                      "code": "InvalidAPIPermission",
+                      "message": "The specified hostname www.example.com does not exist or the caller doesn't have access to this resource."
+                    }
                   }
                 }
               }
@@ -24791,7 +24797,7 @@
                     },
                     "requestHeaders": {
                       "type": "array",
-                      "description": "API 调用中传递的所有请求头组成的数组。每个条目由请求头及其值组成。示例：\"Content-Type:application/json;charset=UTF-8\"。",
+                      "description": "API 调用中传递的、用于调试展示的请求头组成的数组。每个条目由请求头名称及其值组成。示例：\"Content-Type:application/json;charset=UTF-8\"。仅返回固定白名单中的请求头，包括标准请求头、API 控制头以及部分控制台请求头。凭据和内部请求头会被省略，<i>authorization</i> 的值会被脱敏。",
                       "items": {
                         "type": "string"
                       }
@@ -24826,7 +24832,7 @@
                     },
                     "responseHeaders": {
                       "type": "array",
-                      "description": "响应中返回的 HTTP 头。每个条目包括头名称及其值。示例：\"Qtl-Request-Id:bf9bdb402ef4eaf5\"",
+                      "description": "响应中返回的、用于调试展示的 HTTP 响应头。每个条目包括响应头名称及其值。示例：\"Qtl-Request-Id:bf9bdb402ef4eaf5\"。仅返回固定白名单中的响应头，例如表示、缓存、CORS 和速率限制相关的响应头；凭据和内部响应头会被省略。",
                       "items": {
                         "type": "string"
                       }
@@ -24868,24 +24874,15 @@
                   "Details of a successful API call": {
                     "value": {
                       "requestHeaders": [
-                        "sec-fetch-dest:empty",
                         "user-agent:Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/80.0.3987.163 Safari/537.36",
-                        "dnt:1",
                         "content-type:application/json",
                         "accept:application/json",
-                        "sec-fetch-site:same-origin",
-                        "sec-fetch-mode:cors",
                         "referer:https://console.{{siteDomain}}/cdn/properties/2b83a6aab4b4fa93837df8eb?taskId=5ea30363f5a9ba7b2b4251f9&taskName=Validate%20version%201%20of%20property%20%27xyzabc20200424%27",
                         "accept-encoding:gzip, deflate, br",
                         "accept-language:en-US,en;q=0.9",
-                        "cookie:_ga=GA1.2.1656448886.1553879004; LPVID=MyMDIzZGU0YTFmOWMyMTll; MPEL=CH; LPSID-78804126=iQsfcMCrQQ6Ep7Pi6CcYkQ; crowd.token_key=Rl6Fjm4WCtDMPHWrHhMpyQAAAAAAAAACYnVydG9uLmxlZQ; LPSID-75492851=w619XhnXQOu0ZILa4ci9hg; connect.sid=s%3AM2j0Xp9ij9Kv8J8I-OVa6xnoxJfrq37g.p%2FFU8DdBACz0F3aV7sgobPRYrBn3ZFty%2BkT4Tu%2BB9rs",
-                        "x-cloud-trace-context:7752735628596068accfa93df2473873/8494161987970494246",
-                        "x-forwarded-proto:https",
-                        "authorization:Basic YnVydG9uY29tcGFueTItYXBpOnBvUG9IRm8wQms3SGcwOXVzYzBDOGR6SVlIcz0=",
+                        "authorization:Basic YnVy...HIDDEN...Icz0=",
                         "date:Fri, 24 Apr 2020 15:21:17 UTC",
                         "host:ngapi.{{siteDomain}}",
-                        "via:1.1 google, 1.1 google",
-                        "x-forwarded-for:220.242.143.61, 35.241.43.180, 35.222.43.216, 35.241.43.180",
                         "connection:Keep-Alive"
                       ],
                       "requestBody": "",
@@ -24911,33 +24908,17 @@
                     "value": {
                       "requestHeaders": [
                         "host:ngapi.{{siteDomain}}",
-                        "sec-ch-ua:",
                         "content-type:application/json",
-                        "sec-ch-ua-mobile:?0",
                         "user-agent:Mozilla/5.0 (Windows NT 6.3; Win64; x64)  AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/105.0.5195.102 Safari/537.36",
                         "contact-id:26394",
-                        "sec-ch-ua-platform:",
                         "accept:application/json",
                         "origin:https://console.{{siteDomain}}",
-                        "sec-fetch-site:same-origin",
-                        "sec-fetch-mode:cors",
-                        "sec-fetch-dest:empty",
                         "referer:https://console.{{siteDomain}}/cdn/certificates?limit=10&autoRenew=&pageNumber=1&sortOrder=&target=all&sortBy=&search=Deletable",
                         "accept-language:en-US",
-                        "x-ws-ttl:10",
-                        "cdn-src-ip:123.56.78.90",
-                        "x-ws-request-id:66f3a110_VM-HKG-01u2Y234_29855-16602",
-                        "x-cdn-src-port:55784",
                         "accept-encoding:gzip",
-                        "x-via:1.1 ny57:4 (Cdn Cache Server V2.0)",
-                        "x-cloud-trace-context:447327b7ab0e4ea726afeed5b0eb5ba0/8939112450530357663",
-                        "x-forwarded-proto:https",
                         "authorization :[HIDDEN]",
                         "date:Wed, 25 Sep 2024 05:35:12 UTC",
                         "content-length:213",
-                        "cookie:GCLB=COeP5p6Rq7HMwQEQAw; connect.sid=s%3Avwv0GbSJSO5SWlWaXKnrBZOUJWtKwGAg.Ae2NFsU0baT%2BmeG%2BDOSPUtc0jJKGr6eT%2F%2BhWwF%2FQUxA",
-                        "via:1.1 google, 1.1 google",
-                        "x-forwarded-for:163.171.236.156, 157.185.170.61, 35.241.43.180, 104.198.165.181, 35.241.43.180",
                         "connection:Keep-Alive"
                       ],
                       "requestBody": "{\"name\":\"Undeploy certificate 'deletable'\",\"actions\":[{\"action\":\"remove_cert\",\"certificateId\":\"1a8a0716e7d56a98bcc9e61b\",\"version\":1}],\"target\":\"production\"}",
@@ -25009,7 +24990,7 @@
             "source": "./adminapi.sh GET /apicalls/4567f449795483d -p\n"
           }
         ],
-        "description": "获取 API 调用的详细信息，包括响应状态、请求头和响应头，以及调用方的 IP 地址。",
+        "description": "获取 API 调用的详细信息，包括响应状态、请求头和响应头，以及调用方的 IP 地址。请求头和响应头仅限与 API 客户端相关的白名单中的头：凭据会被脱敏或省略，内部头不会返回。",
         "parameters": [
           {
             "schema": {
@@ -25026,7 +25007,7 @@
       "get": {
         "operationId": "countApiCalls",
         "summary": "统计 API 调用次数",
-        "description": "返回当前调用客户的 API 调用记录数。支持按时间窗口和请求路径前缀进行可选筛选。",
+        "description": "返回当前调用客户的 API 调用记录数。支持按时间窗口、请求路径前缀以及是否包含代表调用方发起的调用进行可选筛选。",
         "tags": [
           "API Call History"
         ],
@@ -25056,6 +25037,15 @@
             "in": "query",
             "name": "path",
             "description": "仅统计请求路径以此前缀开头的 API 调用。不区分大小写，会被规范化为以 `/` 开头的小写形式。必须以下列之一开头：`/cdn/`、`/ngadmin/`、`/hdt/`。如果前缀不被允许，将返回 400 错误。"
+          },
+          {
+            "schema": {
+              "type": "boolean",
+              "default": false
+            },
+            "in": "query",
+            "name": "selfonly",
+            "description": "范围开关。`true`：仅统计调用方客户直接发起的调用。`false`：同时包括代表调用方客户发起的调用。"
           },
           {
             "schema": {
@@ -29957,6 +29947,12 @@
                       "code": "InvalidPrefetchUrl",
                       "message": "Invalid prefetch header. The header name shouldn't be empty."
                     }
+                  },
+                  "Hostname not permitted": {
+                    "value": {
+                      "code": "InvalidAPIPermission",
+                      "message": "The specified hostname www.example.com does not exist or the caller doesn't have access to this resource."
+                    }
                   }
                 }
               }
@@ -30686,7 +30682,7 @@
             "source": "./cdnapi.sh POST /apiPermissions -p -j body.json\n"
           }
         ],
-        "description": "控制 <a href=\"/apidocs/api-account-management/post-ngadmin-apiaccounts\">API 账号</a>可以访问哪些 CDN 接口。这些权限与 API 账号的类型（<i>operator</i> 或 <i>read-only</i>）配合使用。例如，出于安全考虑，您可以将 read-only API 账号限制为只能使用加速项目管理 API。这样，该 API 账号可以查看您的加速项目配置，但不能修改，也不允许调用其他 API。\n\n每个新 API 账号在使用之前，您都必须调用此 API 为其创建权限。为 API 账号创建自定义 API 权限后，您可以调用<a href=\"/apidocs/api-access-control/patch-cdn-apipermissions-id\">修改权限 API</a> 进一步修改其权限。",
+        "description": "控制 <a href=\"/apidocs/api-account-management/post-ngadmin-apiaccounts\">API 账号</a>可以访问哪些 CDN 接口。这些权限与 API 账号的类型（<i>operator</i> 或 <i>read-only</i>）配合使用。例如，出于安全考虑，您可以将 read-only API 账号限制为只能使用加速项目管理 API。这样，该 API 账号可以查看您的加速项目配置，但不能修改，也不允许调用其他 API。\n\n请为每个新 API 账号创建 API 权限，以授予其所需的操作。您未明确授予的操作都会被拒绝。在为 API 账号创建 API 权限之前，它只能读取系统配置。为 API 账号创建自定义 API 权限后，您可以调用<a href=\"/apidocs/api-access-control/patch-cdn-apipermissions-id\">修改权限 API</a> 进一步修改其权限。",
         "parameters": [
           {
             "schema": {
@@ -30709,14 +30705,14 @@
                   },
                   "allowedOperations": {
                     "type": "object",
-                    "description": "自定义授予 API 账号的访问权限。未指定的字段将使用默认值。",
+                    "description": "自定义授予 API 账号的访问权限。未指定的字段将设置为 false，但 systemConfigs 除外，它会被设置为 'read'。",
                     "properties": {
                       "certificates": {
                         "type": [
                           "boolean",
                           "string"
                         ],
-                        "default": true,
+                        "default": false,
                         "description": "API 账号是否可以访问<a href=\"/apidocs/certificate-management\">证书管理</a>（/cdn/certificates）接口。可以为 operator API 账号指定值 'read'，将其限制为只能获取证书列表或证书详情。",
                         "enum": [
                           true,
@@ -30729,7 +30725,7 @@
                           "boolean",
                           "string"
                         ],
-                        "default": true,
+                        "default": false,
                         "description": "API 账号是否可以访问<a href=\"/apidocs/property-management\">加速项目管理</a>（/cdn/properties）接口。可以为 operator API 账号指定值 'read'，将其限制为只能获取加速项目列表或加速项目详情。",
                         "enum": [
                           true,
@@ -30755,7 +30751,7 @@
                           "boolean",
                           "string"
                         ],
-                        "default": true,
+                        "default": false,
                         "description": "API 账号是否可以访问<a href=\"/apidocs/property-validation\">加速项目验证</a>（/cdn/validations）接口。可以为 operator API 账号指定值 'read'，将其限制为只能获取验证任务列表或验证任务详情。",
                         "enum": [
                           true,
@@ -30768,7 +30764,7 @@
                           "string",
                           "boolean"
                         ],
-                        "default": "staging",
+                        "default": false,
                         "enum": [
                           false,
                           "staging",
@@ -30783,7 +30779,7 @@
                           "boolean",
                           "string"
                         ],
-                        "default": true,
+                        "default": false,
                         "description": "API 账号是否可以访问<a href=\"/apidocs/content-management/createpurge\">刷新</a>（/cdn/purges）接口。可以为 operator API 账号指定值 'read'，将其限制为只能获取刷新请求列表或刷新请求详情。",
                         "enum": [
                           true,
@@ -30796,7 +30792,7 @@
                           "boolean",
                           "string"
                         ],
-                        "default": true,
+                        "default": false,
                         "description": "API 账号是否可以访问<a href=\"/apidocs/content-management/post-cdn-prefetches\">预取</a>（/cdn/prefetches）接口。可以为 operator API 账号指定值 'read'，将其限制为只能获取预取请求列表或预取请求详情。",
                         "enum": [
                           true,
@@ -30809,7 +30805,7 @@
                           "boolean",
                           "string"
                         ],
-                        "default": true,
+                        "default": false,
                         "description": "API 账号是否可以访问<a href=\"/apidocs/annotations-for-reports\">报表注释</a>（/cdn/annotations）接口。可以为 operator API 账号指定值 'read'，将其限制为只能获取注释列表或注释详情。",
                         "enum": [
                           true,
@@ -30832,20 +30828,20 @@
                       },
                       "systemConfigs": {
                         "type": [
-                          "boolean"
+                          "boolean",
+                          "string"
                         ],
-                        "default": true,
-                        "description": "API 账号是否可以访问<a href=\"/apidocs/cdn-product-management/get-cdn-systemconfigs\">系统配置</a>（/cdn/systemConfigs）接口。",
+                        "default": "read",
+                        "description": "API 账号是否可以访问<a href=\"/apidocs/cdn-product-management/get-cdn-systemconfigs\">系统配置</a>（/cdn/systemConfigs）接口。系统配置对 API 账号是只读的，true 和 'read' 都允许读取访问。false 则拒绝访问（包括读取）。默认值为 'read'。",
                         "enum": [
                           true,
-                          false
+                          false,
+                          "read"
                         ]
                       },
                       "reports": {
-                        "type": [
-                          "boolean"
-                        ],
-                        "default": true,
+                        "type": "boolean",
+                        "default": false,
                         "description": "API 账号是否可以访问<a href=\"/apidocs/reports\">报表</a>（/cdn/report）接口。",
                         "enum": [
                           true,
@@ -30869,7 +30865,7 @@
                         "type": [
                           "boolean"
                         ],
-                        "default": true,
+                        "default": false,
                         "description": "API 账号是否可以访问<a href=\"/apidocs/hostnames\">加速域名</a>（/cdn/hostnames）接口。\n",
                         "enum": [
                           true,
@@ -30881,7 +30877,7 @@
                           "boolean",
                           "string"
                         ],
-                        "default": true,
+                        "default": false,
                         "description": "API 账号是否可以访问 <a href=\"/apidocs/webhooks\">Webhook</a>（/cdn/webhooks）接口。可以为 operator API 账号指定值 'read'，将其限制为只能获取 Webhook 列表或 Webhook 详情。",
                         "enum": [
                           true,
@@ -30894,7 +30890,7 @@
                           "boolean",
                           "string"
                         ],
-                        "default": true,
+                        "default": false,
                         "description": "API 账号是否可以访问<a href=\"/apidocs/secret-management\">保密信息管理</a>（/cdn/secrets）接口。可以为 operator API 账号指定值 'read'，将其限制为只能获取保密信息列表或保密信息详情。",
                         "enum": [
                           true,
@@ -30914,12 +30910,25 @@
                           false,
                           "read"
                         ]
+                      },
+                      "logAggregationPoints": {
+                        "type": [
+                          "boolean",
+                          "string"
+                        ],
+                        "default": false,
+                        "description": "API 账号是否可以访问<a href=\"/apidocs/log-aggregation-points\">日志汇聚点</a>（/cdn/logAggregationPoints）接口。可以为 operator API 账号指定值 'read'，将其限制为只能获取日志汇聚点列表或日志汇聚点详情。",
+                        "enum": [
+                          true,
+                          false,
+                          "read"
+                        ]
                       }
                     }
                   },
                   "allowedResources": {
                     "type": "object",
-                    "description": "可访问的资源 ID 列表。此字段与 <i>allowedOperations</i> 配合使用。例如，假设 allowedOperations.certificates 设置为 <i>true</i>：如果未指定 allowedResources.certificates，则所有证书均可访问；如果指定了 allowedResources.certificates，则只能访问列出的证书；如果列表为空，则无法访问任何证书。",
+                    "description": "可访问的资源 ID 列表。此字段与 <i>allowedOperations</i> 配合使用。例如，假设 allowedOperations.certificates 设置为 <i>true</i>：如果未指定 allowedResources.certificates，则所有证书均可访问；如果指定了 allowedResources.certificates，则只能访问列出的证书；如果某个列表为空，则无法访问该类型的任何资源。",
                     "properties": {
                       "certificates": {
                         "type": "array",
@@ -30930,7 +30939,7 @@
                       },
                       "properties": {
                         "type": "array",
-                        "description": "可访问的加速项目 ID。如果在此字段中指定了加速项目 ID，则加速项目管理接口仅限于访问这些加速项目。此外，由于加速域名是在加速项目定义中指定的，对加速项目的任何限制也会限制通过其他 API 接口（包括报表、日志配置管理、加速域名和内容管理）可访问的加速域名。例如，调用<a href=\"/apidocs/hostnames\">加速域名</a>（/cdn/hostnames）接口时，仅当加速域名属于允许的加速项目时才会返回其信息。同样，<a href=\"/apidocs/reports\">报表</a>（/cdn/report）接口仅返回属于允许的加速项目的加速域名的数据。",
+                        "description": "可访问的加速项目 ID。如果在此字段中指定了加速项目 ID，则加速项目管理接口仅限于访问这些加速项目。此外，由于加速域名是在加速项目定义中指定的，对加速项目的任何限制也会限制通过其他 API 接口（包括报表、日志配置管理、加速域名、刷新和预取）可访问的加速域名。例如，调用<a href=\"/apidocs/hostnames\">加速域名</a>（/cdn/hostnames）接口时，仅当加速域名属于允许的加速项目时才会返回其信息。同样，<a href=\"/apidocs/reports\">报表</a>（/cdn/report）接口仅返回属于允许的加速项目的加速域名的数据。如果刷新或预取请求包含属于此列表之外的加速项目的任何加速域名，该请求将被拒绝。",
                         "items": {
                           "type": "string"
                         }
@@ -31019,14 +31028,14 @@
                     },
                     "allowedOperations": {
                       "type": "object",
-                      "description": "此对象包含授予该 API 账号的权限。未自定义设置的字段将使用默认值。",
+                      "description": "此对象包含授予该 API 账号的权限。",
                       "properties": {
                         "certificates": {
                           "type": [
                             "boolean",
                             "string"
                           ],
-                          "default": true,
+                          "default": false,
                           "description": "API 账号是否可以访问<a href=\"/apidocs/certificate-management\">证书管理</a>（/cdn/certificates）接口。可以为 operator API 账号指定值 'read'，将其限制为只能获取证书列表或证书详情。",
                           "enum": [
                             true,
@@ -31039,7 +31048,7 @@
                             "boolean",
                             "string"
                           ],
-                          "default": true,
+                          "default": false,
                           "description": "API 账号是否可以访问<a href=\"/apidocs/property-management\">加速项目管理</a>（/cdn/properties）接口。可以为 operator API 账号指定值 'read'，将其限制为只能获取加速项目列表或加速项目详情。",
                           "enum": [
                             true,
@@ -31065,7 +31074,7 @@
                             "boolean",
                             "string"
                           ],
-                          "default": true,
+                          "default": false,
                           "description": "API 账号是否可以访问<a href=\"/apidocs/property-validation\">加速项目验证 </a>（/cdn/validations）接口。可以为 operator API 账号指定值 'read'，将其限制为只能获取验证任务列表或验证任务详情。",
                           "enum": [
                             true,
@@ -31078,7 +31087,7 @@
                             "string",
                             "boolean"
                           ],
-                          "default": "staging",
+                          "default": false,
                           "enum": [
                             false,
                             "staging",
@@ -31093,7 +31102,7 @@
                             "string",
                             "boolean"
                           ],
-                          "default": true,
+                          "default": false,
                           "description": "API 账号是否可以访问<a href=\"/apidocs/content-management/createpurge\">刷新</a>（/cdn/purges）接口。可以为 operator API 账号指定值 'read'，将其限制为只能获取刷新请求列表或刷新请求详情。",
                           "enum": [
                             true,
@@ -31106,7 +31115,7 @@
                             "string",
                             "boolean"
                           ],
-                          "default": true,
+                          "default": false,
                           "description": "API 账号是否可以访问<a href=\"/apidocs/content-management/post-cdn-prefetches\">预取</a>（/cdn/prefetches）接口。可以为 operator API 账号指定值 'read'，将其限制为只能获取预取请求列表或预取请求详情。",
                           "enum": [
                             true,
@@ -31119,7 +31128,7 @@
                             "string",
                             "boolean"
                           ],
-                          "default": true,
+                          "default": false,
                           "description": "API 账号是否可以访问<a href=\"/apidocs/annotations-for-reports\">报表注释</a>（/cdn/annotations）接口。可以为 operator API 账号指定值 'read'，将其限制为只能获取注释列表或注释详情。",
                           "enum": [
                             true,
@@ -31141,13 +31150,21 @@
                           ]
                         },
                         "systemConfigs": {
-                          "type": "boolean",
-                          "default": true,
-                          "description": "API 账号是否可以访问<a href=\"/apidocs/cdn-product-management/get-cdn-systemconfigs\">系统配置</a>（/cdn/systemConfigs）接口。"
+                          "type": [
+                            "boolean",
+                            "string"
+                          ],
+                          "default": "read",
+                          "description": "API 账号是否可以访问<a href=\"/apidocs/cdn-product-management/get-cdn-systemconfigs\">系统配置</a>（/cdn/systemConfigs）接口。系统配置对 API 账号是只读的，true 和 'read' 都允许读取访问。false 则拒绝访问（包括读取）。",
+                          "enum": [
+                            true,
+                            false,
+                            "read"
+                          ]
                         },
                         "reports": {
                           "type": "boolean",
-                          "default": true,
+                          "default": false,
                           "description": "API 账号是否可以访问<a href=\"/apidocs/reports\">报表</a>（/cdn/report）接口。"
                         },
                         "serviceQuotas": {
@@ -31165,7 +31182,7 @@
                         },
                         "hostnames": {
                           "type": "boolean",
-                          "default": true,
+                          "default": false,
                           "description": "API 账号是否可以访问<a href=\"/apidocs/hostnames\">加速域名</a>（/cdn/hostnames）接口。\n"
                         },
                         "webhooks": {
@@ -31173,7 +31190,7 @@
                             "string",
                             "boolean"
                           ],
-                          "default": true,
+                          "default": false,
                           "description": "API 账号是否可以访问 <a href=\"/apidocs/webhooks\">Webhook</a>（/cdn/webhooks）接口。可以为 operator API 账号指定值 'read'，将其限制为只能获取 Webhook 列表或 Webhook 详情。",
                           "enum": [
                             true,
@@ -31186,7 +31203,7 @@
                             "string",
                             "boolean"
                           ],
-                          "default": true,
+                          "default": false,
                           "description": "API 账号是否可以访问<a href=\"/apidocs/secret-management\">保密信息管理</a>（/cdn/secrets）接口。可以为 operator API 账号指定值 'read'，将其限制为只能获取保密信息列表或保密信息详情。",
                           "enum": [
                             true,
@@ -31200,6 +31217,19 @@
                             "boolean"
                           ],
                           "description": "API 账号是否可以访问<a href=\"/apidocs/log-configuration-management\">日志配置</a>（/cdn/logConfigs）接口。可以为 operator API 账号指定值 'read'，将其限制为只能获取日志配置列表或日志配置详情。",
+                          "default": false,
+                          "enum": [
+                            true,
+                            false,
+                            "read"
+                          ]
+                        },
+                        "logAggregationPoints": {
+                          "type": [
+                            "string",
+                            "boolean"
+                          ],
+                          "description": "API 账号是否可以访问<a href=\"/apidocs/log-aggregation-points\">日志汇聚点</a>（/cdn/logAggregationPoints）接口。可以为 operator API 账号指定值 'read'，将其限制为只能获取日志汇聚点列表或日志汇聚点详情。",
                           "default": false,
                           "enum": [
                             true,
@@ -31224,12 +31254,13 @@
                         "hostnames",
                         "webhooks",
                         "secrets",
-                        "logConfigs"
+                        "logConfigs",
+                        "logAggregationPoints"
                       ]
                     },
                     "allowedResources": {
                       "type": "object",
-                      "description": "可访问的资源 ID 列表。此字段与 <i>allowedOperations</i> 配合使用。例如，假设 allowedOperations.certificates 设置为 <i>true</i>：如果未指定 allowedResources.certificates，则所有证书均可访问；如果指定了 allowedResources.certificates，则只能访问列出的证书；如果列表为空，则无法访问任何证书。",
+                      "description": "可访问的资源 ID 列表。此字段与 <i>allowedOperations</i> 配合使用。例如，假设 allowedOperations.certificates 设置为 <i>true</i>：如果未指定 allowedResources.certificates，则所有证书均可访问；如果指定了 allowedResources.certificates，则只能访问列出的证书；如果某个列表为空，则无法访问该类型的任何资源。",
                       "properties": {
                         "certificates": {
                           "type": "array",
@@ -31240,7 +31271,7 @@
                         },
                         "properties": {
                           "type": "array",
-                          "description": "可访问的加速项目 ID。如果在此字段中指定了加速项目 ID，则加速项目管理接口仅限于访问这些加速项目。此外，由于加速域名是在加速项目定义中指定的，对加速项目的任何限制也会限制通过其他 API 接口（包括报表、日志配置管理、加速域名和内容管理）可访问的加速域名。例如，调用<a href=\"/apidocs/hostnames\">加速域名</a>（/cdn/hostnames）接口时，仅当加速域名属于允许的加速项目时才会返回其信息。同样，<a href=\"/apidocs/reports\">报表</a>（/cdn/report）接口仅返回属于允许的加速项目的加速域名的数据。",
+                          "description": "可访问的加速项目 ID。如果在此字段中指定了加速项目 ID，则加速项目管理接口仅限于访问这些加速项目。此外，由于加速域名是在加速项目定义中指定的，对加速项目的任何限制也会限制通过其他 API 接口（包括报表、日志配置管理、加速域名、刷新和预取）可访问的加速域名。例如，调用<a href=\"/apidocs/hostnames\">加速域名</a>（/cdn/hostnames）接口时，仅当加速域名属于允许的加速项目时才会返回其信息。同样，<a href=\"/apidocs/reports\">报表</a>（/cdn/report）接口仅返回属于允许的加速项目的加速域名的数据。如果刷新或预取请求包含属于此列表之外的加速项目的任何加速域名，该请求将被拒绝。",
                           "items": {
                             "type": "string"
                           }
@@ -31287,14 +31318,14 @@
                         "prefetches": true,
                         "annotations": true,
                         "apiPermissions": false,
-                        "systemConfigs": true,
+                        "systemConfigs": "read",
                         "reports": true,
                         "serviceQuotas": true,
                         "hostnames": true,
-                        "blockCommands": true,
                         "webhooks": true,
                         "secrets": true,
-                        "logConfigs": true
+                        "logConfigs": true,
+                        "logAggregationPoints": true
                       }
                     }
                   }
@@ -31345,7 +31376,7 @@
             "source": "./cdnapi.sh GET /apiPermissions/123 -p\n"
           }
         ],
-        "description": "返回 API 账号的权限，包括自定义权限和默认权限。如果您尚未设置 API 账号的权限，将收到 404 HTTP 响应。要为新 API 账号指定权限，您必须为该 API 账号<a href=\"/apidocs/api-access-control/post-cdn-apipermissions\">创建 API 权限</a>对象并进行自定义设置。之后如有需要，您可以调用<a href=\"/apidocs/api-access-control/patch-cdn-apipermissions-id\">修改权限的 API</a> 做进一步修改。",
+        "description": "返回 API 账号的权限。如果您尚未为该 API 账号创建 API 权限，将收到 404 HTTP 响应。要为新 API 账号指定权限，您必须为该 API 账号<a href=\"/apidocs/api-access-control/post-cdn-apipermissions\">创建 API 权限</a>对象。之后如有需要，您可以调用<a href=\"/apidocs/api-access-control/patch-cdn-apipermissions-id\">修改权限的 API</a> 做进一步修改。",
         "parameters": [
           {
             "schema": {
@@ -31486,14 +31517,14 @@
                 "properties": {
                   "allowedOperations": {
                     "type": "object",
-                    "description": "自定义授予 API 账号的访问权限。未指定的字段将使用默认值。",
+                    "description": "自定义授予 API 账号的访问权限。省略的字段保持当前值。显式设置为 null 的字段会被设置为 false，但 systemConfigs 除外，它会被设置为 'read'。",
                     "properties": {
                       "certificates": {
                         "type": [
                           "boolean",
                           "string"
                         ],
-                        "default": true,
+                        "default": false,
                         "description": "API 账号是否可以访问<a href=\"/apidocs/certificate-management\">证书管理</a>（/cdn/certificates）接口。可以为 operator API 账号指定值 'read'，将其限制为只能获取证书列表或证书详情。",
                         "enum": [
                           true,
@@ -31506,7 +31537,7 @@
                           "boolean",
                           "string"
                         ],
-                        "default": true,
+                        "default": false,
                         "description": "API 账号是否可以访问<a href=\"/apidocs/property-management\">加速项目管理</a>（/cdn/properties）接口。可以为 operator API 账号指定值 'read'，将其限制为只能获取加速项目列表或加速项目详情。",
                         "enum": [
                           true,
@@ -31532,7 +31563,7 @@
                           "boolean",
                           "string"
                         ],
-                        "default": true,
+                        "default": false,
                         "description": "API 账号是否可以访问<a href=\"/apidocs/property-validation\">加速项目验证</a>（/cdn/validations）接口。可以为 operator API 账号指定值 'read'，将其限制为只能获取验证任务列表或验证任务详情。",
                         "enum": [
                           true,
@@ -31545,7 +31576,7 @@
                           "string",
                           "boolean"
                         ],
-                        "default": "staging",
+                        "default": false,
                         "enum": [
                           false,
                           "staging",
@@ -31560,7 +31591,7 @@
                           "boolean",
                           "string"
                         ],
-                        "default": true,
+                        "default": false,
                         "description": "API 账号是否可以访问<a href=\"/apidocs/content-management/createpurge\">刷新</a>（/cdn/purges）接口。可以为 operator API 账号指定值 'read'，将其限制为只能获取刷新请求列表或刷新请求详情。",
                         "enum": [
                           true,
@@ -31573,7 +31604,7 @@
                           "boolean",
                           "string"
                         ],
-                        "default": true,
+                        "default": false,
                         "description": "API 账号是否可以访问<a href=\"/apidocs/content-management/post-cdn-prefetches\">预取</a>（/cdn/prefetches）接口。可以为 operator API 账号指定值 'read'，将其限制为只能获取预取请求列表或预取请求详情。",
                         "enum": [
                           true,
@@ -31586,7 +31617,7 @@
                           "boolean",
                           "string"
                         ],
-                        "default": true,
+                        "default": false,
                         "description": "API 账号是否可以访问<a href=\"/apidocs/annotations-for-reports\">报表注释</a>（/cdn/annotations）接口。可以为 operator API 账号指定值 'read'，将其限制为只能获取注释列表或注释详情。",
                         "enum": [
                           true,
@@ -31608,13 +31639,21 @@
                         ]
                       },
                       "systemConfigs": {
-                        "type": "boolean",
-                        "default": true,
-                        "description": "API 账号是否可以访问<a href=\"/apidocs/cdn-product-management/get-cdn-systemconfigs\">系统配置</a>（/cdn/systemConfigs）接口。"
+                        "type": [
+                          "boolean",
+                          "string"
+                        ],
+                        "default": "read",
+                        "description": "API 账号是否可以访问<a href=\"/apidocs/cdn-product-management/get-cdn-systemconfigs\">系统配置</a>（/cdn/systemConfigs）接口。系统配置对 API 账号是只读的，true 和 'read' 都允许读取访问。false 则拒绝访问（包括读取）。",
+                        "enum": [
+                          true,
+                          false,
+                          "read"
+                        ]
                       },
                       "reports": {
                         "type": "boolean",
-                        "default": true,
+                        "default": false,
                         "description": "API 账号是否可以访问<a href=\"/apidocs/reports\">报表</a>（/cdn/report）接口。"
                       },
                       "serviceQuotas": {
@@ -31632,7 +31671,7 @@
                       },
                       "hostnames": {
                         "type": "boolean",
-                        "default": true,
+                        "default": false,
                         "description": "API 账号是否可以访问<a href=\"/apidocs/hostnames\">加速域名</a>（/cdn/hostnames）接口。\n"
                       },
                       "webhooks": {
@@ -31640,7 +31679,7 @@
                           "boolean",
                           "string"
                         ],
-                        "default": true,
+                        "default": false,
                         "description": "API 账号是否可以访问 <a href=\"/apidocs/webhooks\">Webhook</a>（/cdn/webhooks）接口。可以为 operator API 账号指定值 'read'，将其限制为只能获取 Webhook 列表或 Webhook 详情。",
                         "enum": [
                           true,
@@ -31653,7 +31692,7 @@
                           "string",
                           "boolean"
                         ],
-                        "default": true,
+                        "default": false,
                         "description": "API 账号是否可以访问<a href=\"/apidocs/secret-management\">保密信息管理</a>（/cdn/secrets）接口。可以为 operator API 账号指定值 'read'，将其限制为只能获取保密信息列表或保密信息详情。",
                         "enum": [
                           true,
@@ -31673,12 +31712,25 @@
                           false,
                           "read"
                         ]
+                      },
+                      "logAggregationPoints": {
+                        "type": [
+                          "boolean",
+                          "string"
+                        ],
+                        "default": false,
+                        "description": "API 账号是否可以访问<a href=\"/apidocs/log-aggregation-points\">日志汇聚点</a>（/cdn/logAggregationPoints）接口。可以为 operator API 账号指定值 'read'，将其限制为只能获取日志汇聚点列表或日志汇聚点详情。",
+                        "enum": [
+                          true,
+                          false,
+                          "read"
+                        ]
                       }
                     }
                   },
                   "allowedResources": {
                     "type": "object",
-                    "description": "可访问的资源 ID 列表。此字段与 <i>allowedOperations</i> 配合使用。例如，假设 allowedOperations.certificates 设置为 <i>true</i>：如果未指定 allowedResources.certificates，则所有证书均可访问；如果指定了 allowedResources.certificates，则只能访问列出的证书；如果列表为空，则无法访问任何证书。",
+                    "description": "可访问的资源 ID 列表。此字段与 <i>allowedOperations</i> 配合使用。例如，假设 allowedOperations.certificates 设置为 <i>true</i>：如果未指定 allowedResources.certificates，则所有证书均可访问；如果指定了 allowedResources.certificates，则只能访问列出的证书；如果某个列表为空，则无法访问该类型的任何资源。",
                     "properties": {
                       "certificates": {
                         "type": "array",
@@ -31689,7 +31741,7 @@
                       },
                       "properties": {
                         "type": "array",
-                        "description": "可访问的加速项目 ID。如果在此字段中指定了加速项目 ID，则加速项目管理接口仅限于访问这些加速项目。此外，由于加速域名是在加速项目定义中指定的，对加速项目的任何限制也会限制通过其他 API 接口（包括报表、日志配置管理、加速域名和内容管理）可访问的加速域名。例如，调用<a href=\"/apidocs/hostnames\">加速域名</a>（/cdn/hostnames）接口时，仅当加速域名属于允许的加速项目时才会返回其信息。同样，<a href=\"/apidocs/reports\">报表</a>（/cdn/report）接口仅返回属于允许的加速项目的加速域名的数据。",
+                        "description": "可访问的加速项目 ID。如果在此字段中指定了加速项目 ID，则加速项目管理接口仅限于访问这些加速项目。此外，由于加速域名是在加速项目定义中指定的，对加速项目的任何限制也会限制通过其他 API 接口（包括报表、日志配置管理、加速域名、刷新和预取）可访问的加速域名。例如，调用<a href=\"/apidocs/hostnames\">加速域名</a>（/cdn/hostnames）接口时，仅当加速域名属于允许的加速项目时才会返回其信息。同样，<a href=\"/apidocs/reports\">报表</a>（/cdn/report）接口仅返回属于允许的加速项目的加速域名的数据。如果刷新或预取请求包含属于此列表之外的加速项目的任何加速域名，该请求将被拒绝。",
                         "items": {
                           "type": "string"
                         }
@@ -31738,7 +31790,7 @@
         ],
         "responses": {
           "204": {
-            "description": "API 账号的自定义权限已移除。这不会删除 API 账号本身，该 API 账号仍具有默认权限。"
+            "description": "该 API 账号的自定义权限已删除。此操作不会删除 API 账号本身。该 API 账号仍然可以读取系统配置，但其他所有操作都会被拒绝。"
           },
           "404": {
             "description": "请求无效。详情请参阅响应体。",

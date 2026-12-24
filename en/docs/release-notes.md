@@ -1,5 +1,19 @@
 # Release Notes
 
+## December 22, 2026
+#### API updates
+* Fixed the `Location` header returned when creating a log configuration to include the report path segment.
+* Fixed several webhook issues, including duplicate prefetch completion notifications and inaccurate call counts.
+* Enforced property-level restrictions on purge and prefetch requests made by API accounts.
+* Made API account permissions explicit and least-privilege, so operations that are not explicitly granted are denied by default.
+* Restricted the request and response headers returned by [`GET /apicalls/{id}`](</apidocs/api-call-history/get-ngadmin-apicalls-id>) to an allowlist.
+
+#### Console updates
+* Added support for signing up with Google or GitHub accounts (Preview only).
+* Improved reCAPTCHA loading on the forgot password page.
+* Fixed the Report action for child properties so the correct account's data is shown.
+* Fixed console errors caused by browser translation extensions such as Google Translate.
+
 ## December 8, 2026
 #### API updates
 * Strengthened webhook URL validation to reject private and internal network addresses.
