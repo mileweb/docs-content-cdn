@@ -15173,6 +15173,12 @@
                       "code": "DuplicateFileHeaderName",
                       "message": "Multiple headers with same name are not allowed in fileHeaders."
                     }
+                  },
+                  "Hostname not permitted": {
+                    "value": {
+                      "code": "InvalidAPIPermission",
+                      "message": "The specified hostname www.example.com does not exist or the caller doesn't have access to this resource."
+                    }
                   }
                 }
               }
@@ -24791,7 +24797,7 @@
                     },
                     "requestHeaders": {
                       "type": "array",
-                      "description": "An array of all the request headers passed in the API call. Each entry consists of the header along with its value. Example: \"Content-Type:application/json;charset=UTF-8\".",
+                      "description": "An array of the request headers passed in the API call that are exposed for debugging. Each entry consists of the header name along with its value. Example: \"Content-Type:application/json;charset=UTF-8\". Only a fixed allowlist of headers is returned: standard request headers, API control headers, and selected portal headers. Credentials and internal headers are omitted, and the value of <i>authorization</i> is masked.",
                       "items": {
                         "type": "string"
                       }
@@ -24826,7 +24832,7 @@
                     },
                     "responseHeaders": {
                       "type": "array",
-                      "description": "HTTP headers that are returned in the response.  Each entry includes the header name along with its value. Example: \"Qtl-Request-Id:bf9bdb402ef4eaf5\"",
+                      "description": "HTTP response headers returned in the response that are exposed for debugging. Each entry includes the header name along with its value. Example: \"Qtl-Request-Id:bf9bdb402ef4eaf5\". Only a fixed allowlist of headers is returned, such as representation, caching, CORS, and rate-limit headers; credentials and internal headers are omitted.",
                       "items": {
                         "type": "string"
                       }
@@ -24868,24 +24874,15 @@
                   "Details of a successful API call": {
                     "value": {
                       "requestHeaders": [
-                        "sec-fetch-dest:empty",
                         "user-agent:Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/80.0.3987.163 Safari/537.36",
-                        "dnt:1",
                         "content-type:application/json",
                         "accept:application/json",
-                        "sec-fetch-site:same-origin",
-                        "sec-fetch-mode:cors",
                         "referer:https://console.{{siteDomain}}/cdn/properties/2b83a6aab4b4fa93837df8eb?taskId=5ea30363f5a9ba7b2b4251f9&taskName=Validate%20version%201%20of%20property%20%27xyzabc20200424%27",
                         "accept-encoding:gzip, deflate, br",
                         "accept-language:en-US,en;q=0.9",
-                        "cookie:_ga=GA1.2.1656448886.1553879004; LPVID=MyMDIzZGU0YTFmOWMyMTll; MPEL=CH; LPSID-78804126=iQsfcMCrQQ6Ep7Pi6CcYkQ; crowd.token_key=Rl6Fjm4WCtDMPHWrHhMpyQAAAAAAAAACYnVydG9uLmxlZQ; LPSID-75492851=w619XhnXQOu0ZILa4ci9hg; connect.sid=s%3AM2j0Xp9ij9Kv8J8I-OVa6xnoxJfrq37g.p%2FFU8DdBACz0F3aV7sgobPRYrBn3ZFty%2BkT4Tu%2BB9rs",
-                        "x-cloud-trace-context:7752735628596068accfa93df2473873/8494161987970494246",
-                        "x-forwarded-proto:https",
-                        "authorization:Basic YnVydG9uY29tcGFueTItYXBpOnBvUG9IRm8wQms3SGcwOXVzYzBDOGR6SVlIcz0=",
+                        "authorization:Basic YnVy...HIDDEN...Icz0=",
                         "date:Fri, 24 Apr 2020 15:21:17 UTC",
                         "host:ngapi.{{siteDomain}}",
-                        "via:1.1 google, 1.1 google",
-                        "x-forwarded-for:220.242.143.61, 35.241.43.180, 35.222.43.216, 35.241.43.180",
                         "connection:Keep-Alive"
                       ],
                       "requestBody": "",
@@ -24911,33 +24908,17 @@
                     "value": {
                       "requestHeaders": [
                         "host:ngapi.{{siteDomain}}",
-                        "sec-ch-ua:",
                         "content-type:application/json",
-                        "sec-ch-ua-mobile:?0",
                         "user-agent:Mozilla/5.0 (Windows NT 6.3; Win64; x64)  AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/105.0.5195.102 Safari/537.36",
                         "contact-id:26394",
-                        "sec-ch-ua-platform:",
                         "accept:application/json",
                         "origin:https://console.{{siteDomain}}",
-                        "sec-fetch-site:same-origin",
-                        "sec-fetch-mode:cors",
-                        "sec-fetch-dest:empty",
                         "referer:https://console.{{siteDomain}}/cdn/certificates?limit=10&autoRenew=&pageNumber=1&sortOrder=&target=all&sortBy=&search=Deletable",
                         "accept-language:en-US",
-                        "x-ws-ttl:10",
-                        "cdn-src-ip:123.56.78.90",
-                        "x-ws-request-id:66f3a110_VM-HKG-01u2Y234_29855-16602",
-                        "x-cdn-src-port:55784",
                         "accept-encoding:gzip",
-                        "x-via:1.1 ny57:4 (Cdn Cache Server V2.0)",
-                        "x-cloud-trace-context:447327b7ab0e4ea726afeed5b0eb5ba0/8939112450530357663",
-                        "x-forwarded-proto:https",
                         "authorization :[HIDDEN]",
                         "date:Wed, 25 Sep 2024 05:35:12 UTC",
                         "content-length:213",
-                        "cookie:GCLB=COeP5p6Rq7HMwQEQAw; connect.sid=s%3Avwv0GbSJSO5SWlWaXKnrBZOUJWtKwGAg.Ae2NFsU0baT%2BmeG%2BDOSPUtc0jJKGr6eT%2F%2BhWwF%2FQUxA",
-                        "via:1.1 google, 1.1 google",
-                        "x-forwarded-for:163.171.236.156, 157.185.170.61, 35.241.43.180, 104.198.165.181, 35.241.43.180",
                         "connection:Keep-Alive"
                       ],
                       "requestBody": "{\"name\":\"Undeploy certificate 'deletable'\",\"actions\":[{\"action\":\"remove_cert\",\"certificateId\":\"1a8a0716e7d56a98bcc9e61b\",\"version\":1}],\"target\":\"production\"}",
@@ -25009,7 +24990,7 @@
             "source": "./adminapi.sh GET /apicalls/4567f449795483d -p\n"
           }
         ],
-        "description": "Get details about an API call including its response status, request and response headers, and caller's IP address.",
+        "description": "Get details about an API call including its response status, request and response headers, and caller's IP address. The request and response headers are limited to an allowlist of headers relevant to API clients: credentials are masked or omitted, and internal headers are not returned.",
         "parameters": [
           {
             "schema": {
@@ -25026,7 +25007,7 @@
       "get": {
         "operationId": "countApiCalls",
         "summary": "Count API calls",
-        "description": "Returns a count of API call records made by the calling customer. Supports optional filtering by time window and request path prefix.",
+        "description": "Returns a count of API call records made by the calling customer. Supports optional filtering by time window, request path prefix, and whether to include calls made on behalf of the caller.",
         "tags": [
           "API Call History"
         ],
@@ -25056,6 +25037,15 @@
             "in": "query",
             "name": "path",
             "description": "Filter to API calls whose request path starts with this prefix. Case-insensitive; normalized to lowercase with a leading `/`. Must start with one of: `/cdn/`, `/ngadmin/`, `/hdt/`. A 400 error is returned for disallowed prefixes."
+          },
+          {
+            "schema": {
+              "type": "boolean",
+              "default": false
+            },
+            "in": "query",
+            "name": "selfonly",
+            "description": "Scope toggle. `true` — only count calls made directly by the calling customer. `false` — also include calls made on behalf of the calling customer."
           },
           {
             "schema": {
@@ -29957,6 +29947,12 @@
                       "code": "InvalidPrefetchUrl",
                       "message": "Invalid prefetch header. The header name shouldn't be empty."
                     }
+                  },
+                  "Hostname not permitted": {
+                    "value": {
+                      "code": "InvalidAPIPermission",
+                      "message": "The specified hostname www.example.com does not exist or the caller doesn't have access to this resource."
+                    }
                   }
                 }
               }
@@ -30686,7 +30682,7 @@
             "source": "./cdnapi.sh POST /apiPermissions -p -j body.json\n"
           }
         ],
-        "description": "Control which CDN endpoints an <a href=\"/apidocs/api-account-management/post-ngadmin-apiaccounts\">API account</a> can access. The permissions work with the API account's type, <i>operator</i> or <i>read-only</i>. For example, for security, you can limit a read-only API account to the property management APIs. This would allow the API account to see your property configurations but not make changes to them; it would not be permitted to call other APIs. \n\nYou must call this API to create permissions for each new API account before it can be used. After you create a custom API permission for the API account, you can update its permissions further by calling our <a href=\"/apidocs/api-access-control/patch-cdn-apipermissions-id\">update permission API</a>.",
+        "description": "Control which CDN endpoints an <a href=\"/apidocs/api-account-management/post-ngadmin-apiaccounts\">API account</a> can access. The permissions work with the API account's type, <i>operator</i> or <i>read-only</i>. For example, for security, you can limit a read-only API account to the property management APIs. This would allow the API account to see your property configurations but not make changes to them; it would not be permitted to call other APIs. \n\nCreate an API permission for each new API account to grant the operations it needs. Operations that you do not explicitly grant are denied. Until you create an API permission for an API account, it can only read the system configuration. After you create a custom API permission for the API account, you can update its permissions further by calling our <a href=\"/apidocs/api-access-control/patch-cdn-apipermissions-id\">update permission API</a>.",
         "parameters": [
           {
             "schema": {
@@ -30709,14 +30705,14 @@
                   },
                   "allowedOperations": {
                     "type": "object",
-                    "description": "Customize the access given to the API account. Unspecified fields will be given default values.",
+                    "description": "Customize the access given to the API account. Unspecified fields are set to false, except systemConfigs, which is set to 'read'.",
                     "properties": {
                       "certificates": {
                         "type": [
                           "boolean",
                           "string"
                         ],
-                        "default": true,
+                        "default": false,
                         "description": "Whether the API account can access the <a href=\"/apidocs/certificate-management\">certificate management</a> (/cdn/certificates) endpoints. The value 'read' can be given to an operator API account to restrict it to getting the list of certificates or a certificate's details.",
                         "enum": [
                           true,
@@ -30729,7 +30725,7 @@
                           "boolean",
                           "string"
                         ],
-                        "default": true,
+                        "default": false,
                         "description": "Whether the API account can access the <a href=\"/apidocs/property-management\">property management</a> (/cdn/properties) endpoints. The value 'read' can be given to an operator API account to restrict it to getting the list of properties or a property's details.",
                         "enum": [
                           true,
@@ -30755,7 +30751,7 @@
                           "boolean",
                           "string"
                         ],
-                        "default": true,
+                        "default": false,
                         "description": "Whether the API account can access the <a href=\"/apidocs/property-validation\">property validation</a> (/cdn/validations) endpoints. The value 'read' can be given to an operator API account to restrict it to getting the list of validation tasks or a validation task's details.",
                         "enum": [
                           true,
@@ -30768,7 +30764,7 @@
                           "string",
                           "boolean"
                         ],
-                        "default": "staging",
+                        "default": false,
                         "enum": [
                           false,
                           "staging",
@@ -30783,7 +30779,7 @@
                           "boolean",
                           "string"
                         ],
-                        "default": true,
+                        "default": false,
                         "description": "Whether the API account can access the <a href=\"/apidocs/content-management/createpurge\">purge</a> (/cdn/purges) endpoints. The value 'read' can be given to an operator API account to restrict it to getting the list of purge requests or a purge request's details.",
                         "enum": [
                           true,
@@ -30796,7 +30792,7 @@
                           "boolean",
                           "string"
                         ],
-                        "default": true,
+                        "default": false,
                         "description": "Whether the API account can access the <a href=\"/apidocs/content-management/post-cdn-prefetches\">prefetch</a> (/cdn/prefetches) endpoints. The value 'read' can be given to an operator API account to restrict it to getting the list of prefetch requests or a prefetch request's details.",
                         "enum": [
                           true,
@@ -30809,7 +30805,7 @@
                           "boolean",
                           "string"
                         ],
-                        "default": true,
+                        "default": false,
                         "description": "Whether the API account can access the <a href=\"/apidocs/annotations-for-reports\">report annotations</a> (/cdn/annotations) endpoints. The value 'read' can be given to an operator API account to restrict it to getting the list of annotations or an annotation's details.",
                         "enum": [
                           true,
@@ -30832,20 +30828,20 @@
                       },
                       "systemConfigs": {
                         "type": [
-                          "boolean"
+                          "boolean",
+                          "string"
                         ],
-                        "default": true,
-                        "description": "Whether the API account can access the <a href=\"/apidocs/cdn-product-management/get-cdn-systemconfigs\">system configuration</a> (/cdn/systemConfigs) endpoint.",
+                        "default": "read",
+                        "description": "Whether the API account can access the <a href=\"/apidocs/cdn-product-management/get-cdn-systemconfigs\">system configuration</a> (/cdn/systemConfigs) endpoints. A value of true allows read and write access, 'read' allows read access only, and false denies access, including reads. Only SUPER customers can update the system configuration. The default is 'read'.",
                         "enum": [
                           true,
-                          false
+                          false,
+                          "read"
                         ]
                       },
                       "reports": {
-                        "type": [
-                          "boolean"
-                        ],
-                        "default": true,
+                        "type": "boolean",
+                        "default": false,
                         "description": "Whether the API account can access the <a href=\"/apidocs/reports\">reports</a> (/cdn/report) endpoints.",
                         "enum": [
                           true,
@@ -30869,7 +30865,7 @@
                         "type": [
                           "boolean"
                         ],
-                        "default": true,
+                        "default": false,
                         "description": "Whether the API account can access the <a href=\"/apidocs/hostnames\">hostnames</a> (/cdn/hostnames) endpoints.\n",
                         "enum": [
                           true,
@@ -30881,7 +30877,7 @@
                           "boolean",
                           "string"
                         ],
-                        "default": true,
+                        "default": false,
                         "description": "Whether the API account can access the <a href=\"/apidocs/webhooks\">webhooks</a> (/cdn/webhooks) endpoints. The value 'read' can be given to an operator API account to restrict it to getting the list of webhooks or a webhook's details.",
                         "enum": [
                           true,
@@ -30894,7 +30890,7 @@
                           "boolean",
                           "string"
                         ],
-                        "default": true,
+                        "default": false,
                         "description": "Whether the API account can access the <a href=\"/apidocs/secret-management\">secret management</a> (/cdn/secrets) endpoints. The value 'read' can be given to an operator API account to restrict it to getting the list of secrets or a secret's details.",
                         "enum": [
                           true,
@@ -30919,7 +30915,7 @@
                   },
                   "allowedResources": {
                     "type": "object",
-                    "description": "List of IDs of resources that can be accessed. This works with <i>allowedOperations</i>. For example, suppose allowedOperations.certificates is set to <i>true</i>. If allowedResources.certificates is not specified, then all certificates are accessible. However, if allowedResources.certificates is specified, then access is restricted to the listed certificates. If the list is empty, no certificates are accessible.",
+                    "description": "List of IDs of resources that can be accessed. This works with <i>allowedOperations</i>. For example, suppose allowedOperations.certificates is set to <i>true</i>. If allowedResources.certificates is not specified, then all certificates are accessible. However, if allowedResources.certificates is specified, then access is restricted to the listed certificates. If a list is empty, no resources of that type are accessible.",
                     "properties": {
                       "certificates": {
                         "type": "array",
@@ -30930,7 +30926,7 @@
                       },
                       "properties": {
                         "type": "array",
-                        "description": "IDs of properties that can be accessed. If you specify property IDs in this field, property management endpoints are limited to the accessible properties. In addition, because hostnames are specified in property definitions, any restrictions on properties also limit the hostnames that are accessible through other API endpoints including reports, log configuration management, hostnames, and content management. For example, calls to the <a href=\"/apidocs/hostnames\">hostnames</a> (/cdn/hostnames) endpoints will return information about hostnames only if they belong to the list of allowed properties. Similarly, the <a href=\"/apidocs/reports\">reports</a> (/cdn/report) endpoints will return data only for hostnames belonging to the allowed properties.",
+                        "description": "IDs of properties that can be accessed. If you specify property IDs in this field, property management endpoints are limited to the accessible properties. In addition, because hostnames are specified in property definitions, any restrictions on properties also limit the hostnames that are accessible through other API endpoints including reports, log configuration management, hostnames, purge, and prefetch. For example, calls to the <a href=\"/apidocs/hostnames\">hostnames</a> (/cdn/hostnames) endpoints will return information about hostnames only if they belong to the list of allowed properties. Similarly, the <a href=\"/apidocs/reports\">reports</a> (/cdn/report) endpoints will return data only for hostnames belonging to the allowed properties. Purge and prefetch requests are rejected if they include any hostname belonging to a property outside this list.",
                         "items": {
                           "type": "string"
                         }
@@ -31019,14 +31015,14 @@
                     },
                     "allowedOperations": {
                       "type": "object",
-                      "description": "This object contains the permissions given to the API account. Fields without custom settings will be given default values.",
+                      "description": "This object contains the permissions given to the API account.",
                       "properties": {
                         "certificates": {
                           "type": [
                             "boolean",
                             "string"
                           ],
-                          "default": true,
+                          "default": false,
                           "description": "Whether the API account can access the <a href=\"/apidocs/certificate-management\">certificate management</a> (/cdn/certificates) endpoints. The value 'read' can be given to an operator API account to restrict it to getting the list of certificates or a certificate's details.",
                           "enum": [
                             true,
@@ -31039,7 +31035,7 @@
                             "boolean",
                             "string"
                           ],
-                          "default": true,
+                          "default": false,
                           "description": "Whether the API account can access the <a href=\"/apidocs/property-management\">property management</a> (/cdn/properties) endpoints. The value 'read' can be given to an operator API account to restrict it to getting the list of properties or a property's details.",
                           "enum": [
                             true,
@@ -31065,7 +31061,7 @@
                             "boolean",
                             "string"
                           ],
-                          "default": true,
+                          "default": false,
                           "description": "Whether the API account can access the <a href=\"/apidocs/property-validation\">property validation </a> (/cdn/validations) endpoints. The value 'read' can be given to an operator API account to restrict it to getting the list of validation tasks or a validation task's details.",
                           "enum": [
                             true,
@@ -31078,7 +31074,7 @@
                             "string",
                             "boolean"
                           ],
-                          "default": "staging",
+                          "default": false,
                           "enum": [
                             false,
                             "staging",
@@ -31093,7 +31089,7 @@
                             "string",
                             "boolean"
                           ],
-                          "default": true,
+                          "default": false,
                           "description": "Whether the API account can access the <a href=\"/apidocs/content-management/createpurge\">purge</a> (/cdn/purges) endpoints. The value 'read' can be given to an operator API account to restrict it to getting the list of purge requests or a purge request's details.",
                           "enum": [
                             true,
@@ -31106,7 +31102,7 @@
                             "string",
                             "boolean"
                           ],
-                          "default": true,
+                          "default": false,
                           "description": "Whether the API account can access the <a href=\"/apidocs/content-management/post-cdn-prefetches\">prefetch</a>   (/cdn/prefetches) endpoints. The value 'read' can be given to an operator API account to restrict it to getting the list of prefetch requests or a prefetch request's details.",
                           "enum": [
                             true,
@@ -31119,7 +31115,7 @@
                             "string",
                             "boolean"
                           ],
-                          "default": true,
+                          "default": false,
                           "description": "Whether the API account can access the <a href=\"/apidocs/annotations-for-reports\">report annotations</a> (/cdn/annotations) endpoints. The value 'read' can be given to an operator API account to restrict it to getting the list of annotations or an annotation's details.",
                           "enum": [
                             true,
@@ -31141,13 +31137,21 @@
                           ]
                         },
                         "systemConfigs": {
-                          "type": "boolean",
-                          "default": true,
-                          "description": "Whether the API account can access the <a href=\"/apidocs/cdn-product-management/get-cdn-systemconfigs\">system configuration</a> (/cdn/systemConfigs) endpoint."
+                          "type": [
+                            "boolean",
+                            "string"
+                          ],
+                          "default": "read",
+                          "description": "Whether the API account can access the <a href=\"/apidocs/cdn-product-management/get-cdn-systemconfigs\">system configuration</a> (/cdn/systemConfigs) endpoints. A value of true allows read and write access, 'read' allows read access only, and false denies access, including reads. Only SUPER customers can update the system configuration.",
+                          "enum": [
+                            true,
+                            false,
+                            "read"
+                          ]
                         },
                         "reports": {
                           "type": "boolean",
-                          "default": true,
+                          "default": false,
                           "description": "Whether the API account can access the <a href=\"/apidocs/reports\">reports</a> (/cdn/report) endpoints."
                         },
                         "serviceQuotas": {
@@ -31165,7 +31169,7 @@
                         },
                         "hostnames": {
                           "type": "boolean",
-                          "default": true,
+                          "default": false,
                           "description": "Whether the API account can access the <a href=\"/apidocs/hostnames\">hostnames</a> (/cdn/hostnames) endpoints.\n"
                         },
                         "webhooks": {
@@ -31173,7 +31177,7 @@
                             "string",
                             "boolean"
                           ],
-                          "default": true,
+                          "default": false,
                           "description": "Whether the API account can access the <a href=\"/apidocs/webhooks\">webhooks</a> (/cdn/webhooks) endpoints. The value 'read' can be given to an operator API account to restrict it to getting the list of webhooks or a webhook's details.",
                           "enum": [
                             true,
@@ -31186,7 +31190,7 @@
                             "string",
                             "boolean"
                           ],
-                          "default": true,
+                          "default": false,
                           "description": "Whether the API account can access the <a href=\"/apidocs/secret-management\">secret management</a> (/cdn/secrets) endpoints. The value 'read' can be given to an operator API account to restrict it to getting the list of secrets or a secret's details.",
                           "enum": [
                             true,
@@ -31200,6 +31204,19 @@
                             "boolean"
                           ],
                           "description": "Whether the API account can access the <a href=\"/apidocs/log-configuration-management\">log configuration</a> (/cdn/logConfigs) endpoints. The value 'read' can be given to an operator API account to restrict it to getting the list of log configurations or a log configuration's details.",
+                          "default": false,
+                          "enum": [
+                            true,
+                            false,
+                            "read"
+                          ]
+                        },
+                        "logAggregationPoints": {
+                          "type": [
+                            "string",
+                            "boolean"
+                          ],
+                          "description": "Whether the API account can access the <a href=\"/apidocs/log-aggregation-points\">log aggregation point</a> (/cdn/logAggregationPoints) endpoints. The value 'read' can be given to an operator API account to restrict it to getting the list of log aggregation points or a log aggregation point's details.",
                           "default": false,
                           "enum": [
                             true,
@@ -31224,12 +31241,13 @@
                         "hostnames",
                         "webhooks",
                         "secrets",
-                        "logConfigs"
+                        "logConfigs",
+                        "logAggregationPoints"
                       ]
                     },
                     "allowedResources": {
                       "type": "object",
-                      "description": "List of IDs of resources that can be accessed. This works with <i>allowedOperations</i>. For example, suppose allowedOperations.certificates is set to <i>true</i>. If allowedResources.certificates is not specified, then all certificates are accessible. However, if allowedResources.certificates is specified, then access is restricted to the listed certificates. If the list is empty, no certificates are accessible.",
+                      "description": "List of IDs of resources that can be accessed. This works with <i>allowedOperations</i>. For example, suppose allowedOperations.certificates is set to <i>true</i>. If allowedResources.certificates is not specified, then all certificates are accessible. However, if allowedResources.certificates is specified, then access is restricted to the listed certificates. If a list is empty, no resources of that type are accessible.",
                       "properties": {
                         "certificates": {
                           "type": "array",
@@ -31240,7 +31258,7 @@
                         },
                         "properties": {
                           "type": "array",
-                          "description": "IDs of properties that can be accessed. If you specify property IDs in this field, property management endpoints are limited to the accessible properties. In addition, because hostnames are specified in property definitions, any restrictions on properties also limit the hostnames that are accessible through other API endpoints including reports, log configuration management, hostnames, and content management. For example, calls to the <a href=\"/apidocs/hostnames\">hostnames</a> (/cdn/hostnames) endpoints will return information about hostnames only if they belong to the list of allowed properties. Similarly, the <a href=\"/apidocs/reports\">reports</a> (/cdn/report) endpoints will return data only for hostnames belonging to the allowed properties.",
+                          "description": "IDs of properties that can be accessed. If you specify property IDs in this field, property management endpoints are limited to the accessible properties. In addition, because hostnames are specified in property definitions, any restrictions on properties also limit the hostnames that are accessible through other API endpoints including reports, log configuration management, hostnames, purge, and prefetch. For example, calls to the <a href=\"/apidocs/hostnames\">hostnames</a> (/cdn/hostnames) endpoints will return information about hostnames only if they belong to the list of allowed properties. Similarly, the <a href=\"/apidocs/reports\">reports</a> (/cdn/report) endpoints will return data only for hostnames belonging to the allowed properties. Purge and prefetch requests are rejected if they include any hostname belonging to a property outside this list.",
                           "items": {
                             "type": "string"
                           }
@@ -31287,14 +31305,14 @@
                         "prefetches": true,
                         "annotations": true,
                         "apiPermissions": false,
-                        "systemConfigs": true,
+                        "systemConfigs": "read",
                         "reports": true,
                         "serviceQuotas": true,
                         "hostnames": true,
-                        "blockCommands": true,
                         "webhooks": true,
                         "secrets": true,
-                        "logConfigs": true
+                        "logConfigs": true,
+                        "logAggregationPoints": true
                       }
                     }
                   }
@@ -31345,7 +31363,7 @@
             "source": "./cdnapi.sh GET /apiPermissions/123 -p\n"
           }
         ],
-        "description": "Return an API account's permissions, both custom ones as well as the defaults. If you have not set an API account's permissions, you will get a 404 HTTP response. To specify the permissions of a new API account, you must <a href=\"/apidocs/api-access-control/post-cdn-apipermissions\">create an API permission</a> object for your API account with custom settings. Later, you can call our <a href=\"/apidocs/api-access-control/patch-cdn-apipermissions-id\">API to modify the permissions</a> further if needed.",
+        "description": "Return an API account's permissions. If you have not created an API permission for the API account, you will get a 404 HTTP response. To specify the permissions of a new API account, you must <a href=\"/apidocs/api-access-control/post-cdn-apipermissions\">create an API permission</a> object for your API account. Later, you can call our <a href=\"/apidocs/api-access-control/patch-cdn-apipermissions-id\">API to modify the permissions</a> further if needed.",
         "parameters": [
           {
             "schema": {
@@ -31486,14 +31504,14 @@
                 "properties": {
                   "allowedOperations": {
                     "type": "object",
-                    "description": "Customize the access given to the API account. Unspecified fields will be given default values.",
+                    "description": "Customize the access given to the API account. Omitted fields keep their current values. An explicit null value is set to false, except systemConfigs, which is set to 'read'.",
                     "properties": {
                       "certificates": {
                         "type": [
                           "boolean",
                           "string"
                         ],
-                        "default": true,
+                        "default": false,
                         "description": "Whether the API account can access the <a href=\"/apidocs/certificate-management\">certificate management</a> (/cdn/certificates) endpoints. The value 'read' can be given to an operator API account to restrict it to getting the list of certificates or a certificate's details.",
                         "enum": [
                           true,
@@ -31506,7 +31524,7 @@
                           "boolean",
                           "string"
                         ],
-                        "default": true,
+                        "default": false,
                         "description": "Whether the API account can access the <a href=\"/apidocs/property-management\">property management</a> (/cdn/properties) endpoints. The value 'read' can be given to an operator API account to restrict it to getting the list of properties or a property's details.",
                         "enum": [
                           true,
@@ -31532,7 +31550,7 @@
                           "boolean",
                           "string"
                         ],
-                        "default": true,
+                        "default": false,
                         "description": "Whether the API account can access the <a href=\"/apidocs/property-validation\">property validation</a> (/cdn/validations) endpoints. The value 'read' can be given to an operator API account to restrict it to getting the list of validation tasks or a validation task's details.",
                         "enum": [
                           true,
@@ -31545,7 +31563,7 @@
                           "string",
                           "boolean"
                         ],
-                        "default": "staging",
+                        "default": false,
                         "enum": [
                           false,
                           "staging",
@@ -31560,7 +31578,7 @@
                           "boolean",
                           "string"
                         ],
-                        "default": true,
+                        "default": false,
                         "description": "Whether the API account can access the <a href=\"/apidocs/content-management/createpurge\">purge</a>  (/cdn/purges) endpoints. The value 'read' can be given to an operator API account to restrict it to getting the list of purge requests or a purge request's details.",
                         "enum": [
                           true,
@@ -31573,7 +31591,7 @@
                           "boolean",
                           "string"
                         ],
-                        "default": true,
+                        "default": false,
                         "description": "Whether the API account can access the <a href=\"/apidocs/content-management/post-cdn-prefetches\">prefetch</a>   (/cdn/prefetches) endpoints. The value 'read' can be given to an operator API account to restrict it to getting the list of prefetch requests or a prefetch request's details.",
                         "enum": [
                           true,
@@ -31586,7 +31604,7 @@
                           "boolean",
                           "string"
                         ],
-                        "default": true,
+                        "default": false,
                         "description": "Whether the API account can access the <a href=\"/apidocs/annotations-for-reports\">report annotations</a> (/cdn/annotations) endpoints. The value 'read' can be given to an operator API account to restrict it to getting the list of annotations or an annotation's details.",
                         "enum": [
                           true,
@@ -31608,13 +31626,21 @@
                         ]
                       },
                       "systemConfigs": {
-                        "type": "boolean",
-                        "default": true,
-                        "description": "Whether the API account can access the <a href=\"/apidocs/cdn-product-management/get-cdn-systemconfigs\">system configuration</a> (/cdn/systemConfigs) endpoint."
+                        "type": [
+                          "boolean",
+                          "string"
+                        ],
+                        "default": "read",
+                        "description": "Whether the API account can access the <a href=\"/apidocs/cdn-product-management/get-cdn-systemconfigs\">system configuration</a> (/cdn/systemConfigs) endpoints. A value of true allows read and write access, 'read' allows read access only, and false denies access, including reads. Only SUPER customers can update the system configuration.",
+                        "enum": [
+                          true,
+                          false,
+                          "read"
+                        ]
                       },
                       "reports": {
                         "type": "boolean",
-                        "default": true,
+                        "default": false,
                         "description": "Whether the API account can access the <a href=\"/apidocs/reports\">reports</a> (/cdn/report) endpoints."
                       },
                       "serviceQuotas": {
@@ -31632,7 +31658,7 @@
                       },
                       "hostnames": {
                         "type": "boolean",
-                        "default": true,
+                        "default": false,
                         "description": "Whether the API account can access the <a href=\"/apidocs/hostnames\">hostnames</a> (/cdn/hostnames) endpoints.\n"
                       },
                       "webhooks": {
@@ -31640,7 +31666,7 @@
                           "boolean",
                           "string"
                         ],
-                        "default": true,
+                        "default": false,
                         "description": "Whether the API account can access the <a href=\"/apidocs/webhooks\">webhooks</a> (/cdn/webhooks) endpoints. The value 'read' can be given to an operator API account to restrict it to getting the list of webhooks or a webhook's details.",
                         "enum": [
                           true,
@@ -31653,7 +31679,7 @@
                           "string",
                           "boolean"
                         ],
-                        "default": true,
+                        "default": false,
                         "description": "Whether the API account can access the <a href=\"/apidocs/secret-management\">secret management</a> (/cdn/secrets) endpoints. The value 'read' can be given to an operator API account to restrict it to getting the list of secrets or a secret's details.",
                         "enum": [
                           true,
@@ -31673,12 +31699,25 @@
                           false,
                           "read"
                         ]
+                      },
+                      "logAggregationPoints": {
+                        "type": [
+                          "boolean",
+                          "string"
+                        ],
+                        "default": false,
+                        "description": "Whether the API account can access the <a href=\"/apidocs/log-aggregation-points\">log aggregation point</a> (/cdn/logAggregationPoints) endpoints. The value 'read' can be given to an operator API account to restrict it to getting the list of log aggregation points or a log aggregation point's details.",
+                        "enum": [
+                          true,
+                          false,
+                          "read"
+                        ]
                       }
                     }
                   },
                   "allowedResources": {
                     "type": "object",
-                    "description": "List of IDs of resources that can be accessed. This works with <i>allowedOperations</i>. For example, suppose allowedOperations.certificates is set to <i>true</i>. If allowedResources.certificates is not specified, then all certificates are accessible. However, if allowedResources.certificates is specified, then access is restricted to the listed certificates. If the list is empty, no certificates are accessible.",
+                    "description": "List of IDs of resources that can be accessed. This works with <i>allowedOperations</i>. For example, suppose allowedOperations.certificates is set to <i>true</i>. If allowedResources.certificates is not specified, then all certificates are accessible. However, if allowedResources.certificates is specified, then access is restricted to the listed certificates. If a list is empty, no resources of that type are accessible.",
                     "properties": {
                       "certificates": {
                         "type": "array",
@@ -31689,7 +31728,7 @@
                       },
                       "properties": {
                         "type": "array",
-                        "description": "IDs of properties that can be accessed. If you specify property IDs in this field, property management endpoints are limited to the accessible properties. In addition, because hostnames are specified in property definitions, any restrictions on properties also limit the hostnames that are accessible through other API endpoints including reports, log configuration management, hostnames, and content management. For example, calls to the <a href=\"/apidocs/hostnames\">hostnames</a> (/cdn/hostnames) endpoints will return information about hostnames only if they belong to the list of allowed properties. Similarly, the <a href=\"/apidocs/reports\">reports</a> (/cdn/report) endpoints will return data only for hostnames belonging to the allowed properties.",
+                        "description": "IDs of properties that can be accessed. If you specify property IDs in this field, property management endpoints are limited to the accessible properties. In addition, because hostnames are specified in property definitions, any restrictions on properties also limit the hostnames that are accessible through other API endpoints including reports, log configuration management, hostnames, purge, and prefetch. For example, calls to the <a href=\"/apidocs/hostnames\">hostnames</a> (/cdn/hostnames) endpoints will return information about hostnames only if they belong to the list of allowed properties. Similarly, the <a href=\"/apidocs/reports\">reports</a> (/cdn/report) endpoints will return data only for hostnames belonging to the allowed properties. Purge and prefetch requests are rejected if they include any hostname belonging to a property outside this list.",
                         "items": {
                           "type": "string"
                         }
@@ -31738,7 +31777,7 @@
         ],
         "responses": {
           "204": {
-            "description": "The API account's custom permissions were removed. This does not remove the API account itself. The API account still has default permissions."
+            "description": "The API account's custom permissions were removed. This does not remove the API account itself. The API account can still read the system configuration, but all other operations are denied."
           },
           "404": {
             "description": "The request was invalid. Refer to the response body for details.",
