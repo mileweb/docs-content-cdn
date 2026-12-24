@@ -30832,7 +30832,7 @@
                           "string"
                         ],
                         "default": "read",
-                        "description": "API 账号是否可以访问<a href=\"/apidocs/cdn-product-management/get-cdn-systemconfigs\">系统配置</a>（/cdn/systemConfigs）接口。值为 true 允许读写访问，'read' 仅允许读取，false 拒绝访问（包括读取）。只有 SUPER 客户可以修改系统配置。默认值为 'read'。",
+                        "description": "API 账号是否可以访问<a href=\"/apidocs/cdn-product-management/get-cdn-systemconfigs\">系统配置</a>（/cdn/systemConfigs）接口。系统配置对 API 账号是只读的，true 和 'read' 都允许读取访问。false 则拒绝访问（包括读取）。默认值为 'read'。",
                         "enum": [
                           true,
                           false,
@@ -31142,7 +31142,7 @@
                             "string"
                           ],
                           "default": "read",
-                          "description": "API 账号是否可以访问<a href=\"/apidocs/cdn-product-management/get-cdn-systemconfigs\">系统配置</a>（/cdn/systemConfigs）接口。值为 true 允许读写访问，'read' 仅允许读取，false 拒绝访问（包括读取）。只有 SUPER 客户可以修改系统配置。",
+                          "description": "API 账号是否可以访问<a href=\"/apidocs/cdn-product-management/get-cdn-systemconfigs\">系统配置</a>（/cdn/systemConfigs）接口。系统配置对 API 账号是只读的，true 和 'read' 都允许读取访问。false 则拒绝访问（包括读取）。",
                           "enum": [
                             true,
                             false,
@@ -31631,7 +31631,7 @@
                           "string"
                         ],
                         "default": "read",
-                        "description": "API 账号是否可以访问<a href=\"/apidocs/cdn-product-management/get-cdn-systemconfigs\">系统配置</a>（/cdn/systemConfigs）接口。值为 true 允许读写访问，'read' 仅允许读取，false 拒绝访问（包括读取）。只有 SUPER 客户可以修改系统配置。",
+                        "description": "API 账号是否可以访问<a href=\"/apidocs/cdn-product-management/get-cdn-systemconfigs\">系统配置</a>（/cdn/systemConfigs）接口。系统配置对 API 账号是只读的，true 和 'read' 都允许读取访问。false 则拒绝访问（包括读取）。",
                         "enum": [
                           true,
                           false,

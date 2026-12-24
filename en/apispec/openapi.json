@@ -30832,7 +30832,7 @@
                           "string"
                         ],
                         "default": "read",
-                        "description": "Whether the API account can access the <a href=\"/apidocs/cdn-product-management/get-cdn-systemconfigs\">system configuration</a> (/cdn/systemConfigs) endpoints. A value of true allows read and write access, 'read' allows read access only, and false denies access, including reads. Only SUPER customers can update the system configuration. The default is 'read'.",
+                        "description": "Whether the API account can access the <a href=\"/apidocs/cdn-product-management/get-cdn-systemconfigs\">system configuration</a> (/cdn/systemConfigs) endpoints. The system configuration is read-only for API accounts, and both true and 'read' allow read access. A value of false denies access, including reads. The default is 'read'.",
                         "enum": [
                           true,
                           false,
@@ -31142,7 +31142,7 @@
                             "string"
                           ],
                           "default": "read",
-                          "description": "Whether the API account can access the <a href=\"/apidocs/cdn-product-management/get-cdn-systemconfigs\">system configuration</a> (/cdn/systemConfigs) endpoints. A value of true allows read and write access, 'read' allows read access only, and false denies access, including reads. Only SUPER customers can update the system configuration.",
+                          "description": "Whether the API account can access the <a href=\"/apidocs/cdn-product-management/get-cdn-systemconfigs\">system configuration</a> (/cdn/systemConfigs) endpoints. The system configuration is read-only for API accounts, and both true and 'read' allow read access. A value of false denies access, including reads.",
                           "enum": [
                             true,
                             false,
@@ -31631,7 +31631,7 @@
                           "string"
                         ],
                         "default": "read",
-                        "description": "Whether the API account can access the <a href=\"/apidocs/cdn-product-management/get-cdn-systemconfigs\">system configuration</a> (/cdn/systemConfigs) endpoints. A value of true allows read and write access, 'read' allows read access only, and false denies access, including reads. Only SUPER customers can update the system configuration.",
+                        "description": "Whether the API account can access the <a href=\"/apidocs/cdn-product-management/get-cdn-systemconfigs\">system configuration</a> (/cdn/systemConfigs) endpoints. The system configuration is read-only for API accounts, and both true and 'read' allow read access. A value of false denies access, including reads.",
                         "enum": [
                           true,
                           false,
