@@ -18848,7 +18848,7 @@
             "description": "如果您是代理商，可以使用此请求头指定子客户的 ID。"
           }
         ],
-        "description": "修改 API 账号的设置。如果您需要更改 API 账号的默认权限，请调用 API <a href=\"/apidocs/api-access-control/post-cdn-apipermissions\">创建自定义 API 权限对象</a>。",
+        "description": "修改 API 账号的设置。如果您需要更改 API 账号的默认权限，请调用 API <a href=\"/apidocs/api-access-control/put-cdn-apipermissions-id\">设置自定义 API 权限</a>。",
         "requestBody": {
           "content": {
             "application/json": {
@@ -19214,7 +19214,7 @@
             "source": "./adminapi.sh POST /apiAccounts -p -j body.json\n"
           }
         ],
-        "description": "除管理员 API 账号外，您还可以创建其他 API 账号来调用 CDN Pro API。您可以授予 <i>read-only</i> 权限，仅允许使用 HTTP GET 方法调用 API 接口；或授予 <i>operator</i> 权限，还允许创建、修改和删除加速项目、证书等对象。\n<br/><br/>创建 API 账号后，您必须调用 <a \nhref=\"/apidocs/api-access-control/post-cdn-apipermissions\">创建自定义权限的 API</a> 为其定义可访问的接口。之后，您可以调用<a href=\"/apidocs/api-access-control/patch-cdn-apipermissions-id\">修改权限的 API</a> 做进一步修改。",
+        "description": "除管理员 API 账号外，您还可以创建其他 API 账号来调用 CDN Pro API。您可以授予 <i>read-only</i> 权限，仅允许使用 HTTP GET 方法调用 API 接口；或授予 <i>operator</i> 权限，还允许创建、修改和删除加速项目、证书等对象。\n<br/><br/>创建 API 账号后，您必须调用 <a \nhref=\"/apidocs/api-access-control/put-cdn-apipermissions-id\">设置自定义权限的 API</a> 为其定义可访问的接口。之后，您可以调用<a href=\"/apidocs/api-access-control/patch-cdn-apipermissions-id\">修改权限的 API</a> 做进一步修改。",
         "requestBody": {
           "content": {
             "application/json": {
@@ -30623,6 +30623,7 @@
     "/cdn/apiPermissions": {
       "post": {
         "summary": "创建 API 权限",
+        "deprecated": true,
         "tags": [
           "API Access Control"
         ],
@@ -30686,7 +30687,7 @@
             "source": "./cdnapi.sh POST /apiPermissions -p -j body.json\n"
           }
         ],
-        "description": "控制 <a href=\"/apidocs/api-account-management/post-ngadmin-apiaccounts\">API 账号</a>可以访问哪些 CDN 接口。这些权限与 API 账号的类型（<i>operator</i> 或 <i>read-only</i>）配合使用。例如，出于安全考虑，您可以将 read-only API 账号限制为只能使用加速项目管理 API。这样，该 API 账号可以查看您的加速项目配置，但不能修改，也不允许调用其他 API。\n\n每个新 API 账号在使用之前，您都必须调用此 API 为其创建权限。为 API 账号创建自定义 API 权限后，您可以调用<a href=\"/apidocs/api-access-control/patch-cdn-apipermissions-id\">修改权限 API</a> 进一步修改其权限。",
+        "description": "<b>此 API 已弃用。</b>请改用<a href=\"/apidocs/api-access-control/put-cdn-apipermissions-id\">创建或替换 API 权限的 API</a>。在此 API 移除之前，现有客户端仍可正常使用。\n\n控制 <a href=\"/apidocs/api-account-management/post-ngadmin-apiaccounts\">API 账号</a>可以访问哪些 CDN 接口。这些权限与 API 账号的类型（<i>operator</i> 或 <i>read-only</i>）配合使用。例如，出于安全考虑，您可以将 read-only API 账号限制为只能使用加速项目管理 API。这样，该 API 账号可以查看您的加速项目配置，但不能修改，也不允许调用其他 API。\n\n每个新 API 账号在使用之前，您都必须调用此 API 为其创建权限。为 API 账号创建自定义 API 权限后，您可以调用<a href=\"/apidocs/api-access-control/patch-cdn-apipermissions-id\">修改权限 API</a> 进一步修改其权限。",
         "parameters": [
           {
             "schema": {
@@ -31345,7 +31346,7 @@
             "source": "./cdnapi.sh GET /apiPermissions/123 -p\n"
           }
         ],
-        "description": "返回 API 账号的权限，包括自定义权限和默认权限。如果您尚未设置 API 账号的权限，将收到 404 HTTP 响应。要为新 API 账号指定权限，您必须为该 API 账号<a href=\"/apidocs/api-access-control/post-cdn-apipermissions\">创建 API 权限</a>对象并进行自定义设置。之后如有需要，您可以调用<a href=\"/apidocs/api-access-control/patch-cdn-apipermissions-id\">修改权限的 API</a> 做进一步修改。",
+        "description": "返回 API 账号的权限，包括自定义权限和默认权限。如果您尚未设置 API 账号的权限，将收到 404 HTTP 响应。要为新 API 账号指定权限，您必须为该 API 账号<a href=\"/apidocs/api-access-control/put-cdn-apipermissions-id\">设置 API 权限</a>。之后如有需要，您可以调用<a href=\"/apidocs/api-access-control/patch-cdn-apipermissions-id\">修改权限的 API</a> 做进一步修改。",
         "parameters": [
           {
             "schema": {
@@ -31356,6 +31357,413 @@
             "description": "如果您是代理商，可以使用此请求头指定子客户的 ID。"
           }
         ]
+      },
+      "put": {
+        "summary": "创建或替换 API 权限",
+        "tags": [
+          "API Access Control"
+        ],
+        "responses": {
+          "201": {
+            "description": "该 API 账号此前没有自定义权限，现已创建。响应中包含 Location 头，其值为该 API 权限的 URL。示例：<code>Location: https://ngapi.{{siteDomain}}/cdn/apiPermissions/12</code>",
+            "headers": {
+              "Location": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "API 账号权限的 URL。URL 格式为：https://ngapi.{{siteDomain}}/cdn/apiPermissions/{accountId}，其中 {accountId} 表示 API 账号的 ID。如需获取账号 ID，只需提取路径的最后一段，忽略其余部分。您可以使用该 ID 创建、修改或删除 API 权限。",
+                "required": true
+              }
+            }
+          },
+          "204": {
+            "description": "该 API 账号的现有权限已被替换。"
+          },
+          "400": {
+            "description": "请求无效，请参阅响应体。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "code": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "examples": {
+                  "Invalid input": {
+                    "value": {
+                      "code": "InvalidInput",
+                      "message": "The value of 'deploymentTasks' is invalid. Use one of false, 'staging', 'production', 'both' or 'read'."
+                    }
+                  },
+                  "Invalid API account ID": {
+                    "value": {
+                      "code": "InvalidApiAccountId",
+                      "message": "The specified account ID does not exist or the caller doesn't have access to this resource."
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "另一个客户端正在修改同一 API 账号的权限。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "code": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "examples": {
+                  "Conflicting request": {
+                    "value": {
+                      "code": "Conflicting Request",
+                      "message": "Another client is updating the apiPermissions. Please retry your request."
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "412": {
+            "description": "自 If-Unmodified-Since 请求头指定的日期以来，该资源已被修改。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "code": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "examples": {
+                  "Resource modified": {
+                    "value": {
+                      "code": "PreconditionFailed",
+                      "message": "The resource has been modified since the date specified in the If-Unmodified-Since header."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "operationId": "put-cdn-apiPermissions-id",
+        "x-codeSamples": [
+          {
+            "lang": "bash",
+            "label": "CDNProSDK-bash",
+            "source": "./cdnapi.sh PUT /apiPermissions/123 -p -j body.json\n"
+          }
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "string"
+            },
+            "in": "header",
+            "name": "On-Behalf-Of",
+            "description": "如果您是代理商，可以使用此请求头指定子客户的 ID。"
+          },
+          {
+            "schema": {
+              "type": "string"
+            },
+            "in": "header",
+            "name": "If-Unmodified-Since",
+            "description": "资源预期的最后修改日期和时间，采用 RFC 1123 格式。如果资源在此日期之后被修改，服务器将以 412 响应拒绝该请求。"
+          }
+        ],
+        "description": "设置 <a href=\"/apidocs/api-account-management/post-ngadmin-apiaccounts\">API 账号</a>的完整权限。如果该账号还没有自定义权限，则创建；否则替换现有权限。每个新 API 账号在使用之前，您都必须为其设置权限。\n\n每次请求都要发送完整的目标状态。省略的内容会被重置，而不会保留原来的值：<i>allowedOperations</i> 中省略的字段恢复为默认值，<i>allowedResources</i> 中省略的字段不再限制访问范围。重复发送相同的请求，得到的权限相同。如果只需修改部分字段，请调用<a href=\"/apidocs/api-access-control/patch-cdn-apipermissions-id\">修改权限 API</a>。",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "apiAccountId": {
+                    "type": "string",
+                    "description": "API 账号的 ID。此字段可选且会被忽略，以路径中的 ID 为准。"
+                  },
+                  "allowedOperations": {
+                    "type": "object",
+                    "description": "自定义授予 API 账号的访问权限。未指定的字段将使用默认值。",
+                    "properties": {
+                      "certificates": {
+                        "type": [
+                          "boolean",
+                          "string"
+                        ],
+                        "default": false,
+                        "description": "API 账号是否可以访问<a href=\"/apidocs/certificate-management\">证书管理</a>（/cdn/certificates）接口。可以为 operator API 账号指定值 'read'，将其限制为只能获取证书列表或证书详情。",
+                        "enum": [
+                          true,
+                          false,
+                          "read"
+                        ]
+                      },
+                      "properties": {
+                        "type": [
+                          "boolean",
+                          "string"
+                        ],
+                        "default": false,
+                        "description": "API 账号是否可以访问<a href=\"/apidocs/property-management\">加速项目管理</a>（/cdn/properties）接口。可以为 operator API 账号指定值 'read'，将其限制为只能获取加速项目列表或加速项目详情。",
+                        "enum": [
+                          true,
+                          false,
+                          "read"
+                        ]
+                      },
+                      "edgeHostnames": {
+                        "type": [
+                          "boolean",
+                          "string"
+                        ],
+                        "default": false,
+                        "description": "API 账号是否可以访问<a href=\"/apidocs/edge-hostname-management\">调度域名管理</a>（/cdn/edgeHostnames）接口。可以为 operator API 账号指定值 'read'，将其限制为只能获取调度域名列表或调度域名详情。",
+                        "enum": [
+                          true,
+                          false,
+                          "read"
+                        ]
+                      },
+                      "validations": {
+                        "type": [
+                          "boolean",
+                          "string"
+                        ],
+                        "default": false,
+                        "description": "API 账号是否可以访问<a href=\"/apidocs/property-validation\">加速项目验证</a>（/cdn/validations）接口。可以为 operator API 账号指定值 'read'，将其限制为只能获取验证任务列表或验证任务详情。",
+                        "enum": [
+                          true,
+                          false,
+                          "read"
+                        ]
+                      },
+                      "deploymentTasks": {
+                        "type": [
+                          "string",
+                          "boolean"
+                        ],
+                        "default": false,
+                        "enum": [
+                          false,
+                          "staging",
+                          "production",
+                          "both",
+                          "read"
+                        ],
+                        "description": "API 账号是否可以使用<a href=\"/apidocs/deployment-management\">部署管理</a>（/cdn/deploymentTasks）接口将加速项目和证书部署到演练环境、生产环境、同时部署到演练环境和生产环境，或完全不能部署。可以为 operator API 账号指定值 'read'，将其限制为只能获取部署任务列表或部署任务详情。"
+                      },
+                      "purges": {
+                        "type": [
+                          "boolean",
+                          "string"
+                        ],
+                        "default": false,
+                        "description": "API 账号是否可以访问<a href=\"/apidocs/content-management/createpurge\">刷新</a>（/cdn/purges）接口。可以为 operator API 账号指定值 'read'，将其限制为只能获取刷新请求列表或刷新请求详情。",
+                        "enum": [
+                          true,
+                          false,
+                          "read"
+                        ]
+                      },
+                      "prefetches": {
+                        "type": [
+                          "boolean",
+                          "string"
+                        ],
+                        "default": false,
+                        "description": "API 账号是否可以访问<a href=\"/apidocs/content-management/post-cdn-prefetches\">预取</a>（/cdn/prefetches）接口。可以为 operator API 账号指定值 'read'，将其限制为只能获取预取请求列表或预取请求详情。",
+                        "enum": [
+                          true,
+                          false,
+                          "read"
+                        ]
+                      },
+                      "annotations": {
+                        "type": [
+                          "boolean",
+                          "string"
+                        ],
+                        "default": false,
+                        "description": "API 账号是否可以访问<a href=\"/apidocs/annotations-for-reports\">报表注释</a>（/cdn/annotations）接口。可以为 operator API 账号指定值 'read'，将其限制为只能获取注释列表或注释详情。",
+                        "enum": [
+                          true,
+                          false,
+                          "read"
+                        ]
+                      },
+                      "apiPermissions": {
+                        "type": [
+                          "boolean",
+                          "string"
+                        ],
+                        "default": false,
+                        "description": "API 账号是否可以访问<a href=\"/apidocs/api-access-control\">API 权限</a>（/cdn/apiPermissions）接口。可以为 operator API 账号指定值 'read'，将其限制为只能获取 API 权限详情。此权限设置为 'true' 的 operator API 账号虽然可以管理其他权限，但不能再将此权限授予同一客户下的其他 API 账号。不过，代理商的 operator API 账号可以代表子客户的 API 账号管理此权限。",
+                        "enum": [
+                          true,
+                          false,
+                          "read"
+                        ]
+                      },
+                      "systemConfigs": {
+                        "type": [
+                          "boolean",
+                          "string"
+                        ],
+                        "default": "read",
+                        "description": "API 账号是否可以访问<a href=\"/apidocs/cdn-product-management/get-cdn-systemconfigs\">系统配置</a>（/cdn/systemConfigs）接口。默认值 'read' 仅允许获取系统配置。",
+                        "enum": [
+                          true,
+                          false,
+                          "read"
+                        ]
+                      },
+                      "reports": {
+                        "type": "boolean",
+                        "default": false,
+                        "description": "API 账号是否可以访问<a href=\"/apidocs/reports\">报表</a>（/cdn/report）接口。"
+                      },
+                      "serviceQuotas": {
+                        "type": [
+                          "boolean",
+                          "string"
+                        ],
+                        "default": false,
+                        "description": "API 账号是否可以访问<a href=\"/apidocs/cdn-product-management/post-cdn-servicequotas\">服务配额</a>（/cdn/serviceQuotas）接口。可以为 operator API 账号指定值 'read'，将其限制为只能获取服务配额列表或服务配额详情。",
+                        "enum": [
+                          true,
+                          false,
+                          "read"
+                        ]
+                      },
+                      "hostnames": {
+                        "type": "boolean",
+                        "default": false,
+                        "description": "API 账号是否可以访问<a href=\"/apidocs/hostnames\">加速域名</a>（/cdn/hostnames）接口。\n"
+                      },
+                      "webhooks": {
+                        "type": [
+                          "boolean",
+                          "string"
+                        ],
+                        "default": false,
+                        "description": "API 账号是否可以访问 <a href=\"/apidocs/webhooks\">Webhook</a>（/cdn/webhooks）接口。可以为 operator API 账号指定值 'read'，将其限制为只能获取 Webhook 列表或 Webhook 详情。",
+                        "enum": [
+                          true,
+                          false,
+                          "read"
+                        ]
+                      },
+                      "secrets": {
+                        "type": [
+                          "string",
+                          "boolean"
+                        ],
+                        "default": false,
+                        "description": "API 账号是否可以访问<a href=\"/apidocs/secret-management\">保密信息管理</a>（/cdn/secrets）接口。可以为 operator API 账号指定值 'read'，将其限制为只能获取保密信息列表或保密信息详情。",
+                        "enum": [
+                          true,
+                          false,
+                          "read"
+                        ]
+                      },
+                      "logConfigs": {
+                        "type": [
+                          "boolean",
+                          "string"
+                        ],
+                        "default": false,
+                        "description": "API 账号是否可以访问<a href=\"/apidocs/log-configuration-management\">日志配置</a>（/cdn/logConfigs）接口。",
+                        "enum": [
+                          true,
+                          false,
+                          "read"
+                        ]
+                      }
+                    }
+                  },
+                  "allowedResources": {
+                    "type": "object",
+                    "description": "可访问的资源 ID 列表。此字段与 <i>allowedOperations</i> 配合使用。例如，假设 allowedOperations.certificates 设置为 <i>true</i>：如果未指定 allowedResources.certificates，则所有证书均可访问；如果指定了 allowedResources.certificates，则只能访问列出的证书；如果列表为空，则无法访问任何证书。",
+                    "properties": {
+                      "certificates": {
+                        "type": "array",
+                        "description": "可访问的证书 ID。",
+                        "items": {
+                          "type": "string"
+                        }
+                      },
+                      "properties": {
+                        "type": "array",
+                        "description": "可访问的加速项目 ID。如果在此字段中指定了加速项目 ID，则加速项目管理接口仅限于访问这些加速项目。此外，由于加速域名是在加速项目定义中指定的，对加速项目的任何限制也会限制通过其他 API 接口（包括报表、日志配置管理、加速域名和内容管理）可访问的加速域名。例如，调用<a href=\"/apidocs/hostnames\">加速域名</a>（/cdn/hostnames）接口时，仅当加速域名属于允许的加速项目时才会返回其信息。同样，<a href=\"/apidocs/reports\">报表</a>（/cdn/report）接口仅返回属于允许的加速项目的加速域名的数据。",
+                        "items": {
+                          "type": "string"
+                        }
+                      },
+                      "edgeHostnames": {
+                        "type": "array",
+                        "description": "可访问的调度域名。",
+                        "items": {
+                          "type": "string"
+                        }
+                      },
+                      "webhooks": {
+                        "type": "array",
+                        "description": "可访问的 Webhook ID。",
+                        "items": {
+                          "type": "string"
+                        }
+                      },
+                      "secrets": {
+                        "type": "array",
+                        "description": "可访问的保密信息 ID。",
+                        "items": {
+                          "type": "string"
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "examples": {
+                "example-1": {
+                  "value": {
+                    "allowedOperations": {
+                      "properties": true,
+                      "certificates": "read",
+                      "deploymentTasks": "both"
+                    },
+                    "allowedResources": {
+                      "properties": [
+                        "12345"
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "description": "该 API 账号的完整权限。"
+        }
       },
       "patch": {
         "summary": "修改 API 权限",
@@ -31477,7 +31885,7 @@
             "description": "资源预期的最后修改日期和时间，采用 RFC 1123 格式。如果资源在此日期之后被修改，服务器将以 412 响应拒绝该请求。"
           }
         ],
-        "description": "修改 API 账号的权限。如果您尚未自定义 API 账号的权限，必须先<a href=\"/apidocs/api-access-control/post-cdn-apipermissions\">创建自定义 API 权限</a>，否则此 API 将返回 404 响应。",
+        "description": "修改 API 账号的权限。如果您尚未自定义 API 账号的权限，必须先<a href=\"/apidocs/api-access-control/put-cdn-apipermissions-id\">设置自定义 API 权限</a>，否则此 API 将返回 404 响应。",
         "requestBody": {
           "content": {
             "application/json": {
@@ -41489,7 +41897,7 @@
     },
     {
       "name": "API Account Management",
-      "description": "创建和管理用于调用 CDN Pro API 的其他 API 账号。您可以通过指定 <a href=\"/apidocs/api-access-control/post-cdn-apipermissions\">API 权限</a>来自定义 API 账号可访问的接口集合。",
+      "description": "创建和管理用于调用 CDN Pro API 的其他 API 账号。您可以通过指定 <a href=\"/apidocs/api-access-control/put-cdn-apipermissions-id\">API 权限</a>来自定义 API 账号可访问的接口集合。",
       "x-displayName": "API 账号管理"
     },
     {

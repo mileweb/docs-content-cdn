@@ -8985,7 +8985,7 @@ paths:
           in: header
           name: On-Behalf-Of
           description: 'If you are a reseller, you can use this header to specify the ID of a child customer.'
-      description: 'Update an API account''s settings. If you need to change the default permissions of the API account, call our API to <a href="/apidocs/api-access-control/post-cdn-apipermissions">create a custom API permission object</a>.'
+      description: 'Update an API account''s settings. If you need to change the default permissions of the API account, call our API to <a href="/apidocs/api-access-control/put-cdn-apipermissions-id">set its custom API permissions</a>.'
       requestBody:
         content:
           application/json:
@@ -9233,7 +9233,7 @@ paths:
       description: |-
         Create an API account that can be used to call CDN Pro APIs in addition to your administrator API account. You can grant <i>read-only</i> access, which permits calling API endpoints using the HTTP GET method only, OR <i>operator</i> access, which also allows creating, updating, and deleting objects like properties and certificates. 
         <br/><br/>After creating an API account, you must call our <a 
-        href="/apidocs/api-access-control/post-cdn-apipermissions">API to create custom permissions</a> for it and define the endpoints that can be accessed. After that, you can make additional changes by calling our <a href="/apidocs/api-access-control/patch-cdn-apipermissions-id">API to modify the permissions</a>.
+        href="/apidocs/api-access-control/put-cdn-apipermissions-id">API to set custom permissions</a> for it and define the endpoints that can be accessed. After that, you can make additional changes by calling our <a href="/apidocs/api-access-control/patch-cdn-apipermissions-id">API to modify the permissions</a>.
       requestBody:
         content:
           application/json:
@@ -14666,6 +14666,7 @@ paths:
   /cdn/apiPermissions:
     post:
       summary: Create an API permission
+      deprecated: true
       tags:
         - API Access Control
       responses:
@@ -14708,6 +14709,8 @@ paths:
           source: |
             ./cdnapi.sh POST /apiPermissions -p -j body.json
       description: |-
+        <b>This API is deprecated.</b> Use the <a href="/apidocs/api-access-control/put-cdn-apipermissions-id">API to create or replace API permissions</a> instead. Existing clients continue to work until this API is removed.
+
         Control which CDN endpoints an <a href="/apidocs/api-account-management/post-ngadmin-apiaccounts">API account</a> can access. The permissions work with the API account's type, <i>operator</i> or <i>read-only</i>. For example, for security, you can limit a read-only API account to the property management APIs. This would allow the API account to see your property configurations but not make changes to them; it would not be permitted to call other APIs. 
 
         You must call this API to create permissions for each new API account before it can be used. After you create a custom API permission for the API account, you can update its permissions further by calling our <a href="/apidocs/api-access-control/patch-cdn-apipermissions-id">update permission API</a>.
@@ -15201,13 +15204,305 @@ paths:
           label: CDNProSDK-bash
           source: |
             ./cdnapi.sh GET /apiPermissions/123 -p
-      description: 'Return an API account''s permissions, both custom ones as well as the defaults. If you have not set an API account''s permissions, you will get a 404 HTTP response. To specify the permissions of a new API account, you must <a href="/apidocs/api-access-control/post-cdn-apipermissions">create an API permission</a> object for your API account with custom settings. Later, you can call our <a href="/apidocs/api-access-control/patch-cdn-apipermissions-id">API to modify the permissions</a> further if needed.'
+      description: 'Return an API account''s permissions, both custom ones as well as the defaults. If you have not set an API account''s permissions, you will get a 404 HTTP response. To specify the permissions of a new API account, you must <a href="/apidocs/api-access-control/put-cdn-apipermissions-id">set the API permissions</a> of your API account with custom settings. Later, you can call our <a href="/apidocs/api-access-control/patch-cdn-apipermissions-id">API to modify the permissions</a> further if needed.'
       parameters:
         - schema:
             type: string
           in: header
           name: On-Behalf-Of
           description: 'If you are a reseller, you can use this header to specify the ID of a child customer.'
+    put:
+      summary: Create or replace API permissions
+      tags:
+        - API Access Control
+      responses:
+        '201':
+          description: 'The API account had no custom permissions, and they were created. A Location header containing the URL of the API permissions is returned. Example: <code>Location: https://ngapi.{{siteDomain}}/cdn/apiPermissions/12</code>'
+          headers:
+            Location:
+              schema:
+                type: string
+              description: 'URL to the API account''s permissions. The URL follows this format: https://ngapi.{{siteDomain}}/cdn/apiPermissions/{accountId} where {accountId} represents the ID of the API account. If you would like to get the account ID, simply extract the last portion of the path and ignore the rest.  You can use the ID to create, update, or delete the API permissions.'
+              required: true
+        '204':
+          description: The API account's existing permissions were replaced.
+        '400':
+          description: The request was invalid. Refer to the response body.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: string
+                  message:
+                    type: string
+              examples:
+                Invalid input:
+                  value:
+                    code: InvalidInput
+                    message: 'The value of ''deploymentTasks'' is invalid. Use one of false, ''staging'', ''production'', ''both'' or ''read''.'
+                Invalid API account ID:
+                  value:
+                    code: InvalidApiAccountId
+                    message: The specified account ID does not exist or the caller doesn't have access to this resource.
+        '409':
+          description: Another client is updating the same API account's permissions.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: string
+                  message:
+                    type: string
+              examples:
+                Conflicting request:
+                  value:
+                    code: Conflicting Request
+                    message: Another client is updating the apiPermissions. Please retry your request.
+        '412':
+          description: The resource has been modified since the date specified in the If-Unmodified-Since header.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: string
+                  message:
+                    type: string
+              examples:
+                Resource modified:
+                  value:
+                    code: PreconditionFailed
+                    message: The resource has been modified since the date specified in the If-Unmodified-Since header.
+      operationId: put-cdn-apiPermissions-id
+      x-codeSamples:
+        - lang: bash
+          label: CDNProSDK-bash
+          source: |
+            ./cdnapi.sh PUT /apiPermissions/123 -p -j body.json
+      parameters:
+        - schema:
+            type: string
+          in: header
+          name: On-Behalf-Of
+          description: 'If you are a reseller, you can use this header to specify the ID of a child customer.'
+        - schema:
+            type: string
+          in: header
+          name: If-Unmodified-Since
+          description: 'The date and time at which the resource is expected to have been last modified, in RFC 1123 format. If the resource has been modified after this date, the server will reject the request with a 412 response.'
+      description: |-
+        Set the complete permissions of an <a href="/apidocs/api-account-management/post-ngadmin-apiaccounts">API account</a>. If the account has no custom permissions yet, they are created. Otherwise, the existing permissions are replaced. You must set the permissions of each new API account before it can be used.
+
+        Send the full desired state in every request. Anything you omit is reset instead of keeping its previous value: omitted fields of <i>allowedOperations</i> return to their default values, and omitted fields of <i>allowedResources</i> no longer restrict access. Sending the same request again produces the same permissions. To change only some fields, call our <a href="/apidocs/api-access-control/patch-cdn-apipermissions-id">update permission API</a>.
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                apiAccountId:
+                  type: string
+                  description: ID of an API account. This field is optional and ignored. The ID in the path is used.
+                allowedOperations:
+                  type: object
+                  description: Customize the access given to the API account. Unspecified fields will be given default values.
+                  properties:
+                    certificates:
+                      type:
+                        - boolean
+                        - string
+                      default: false
+                      description: Whether the API account can access the <a href="/apidocs/certificate-management">certificate management</a> (/cdn/certificates) endpoints. The value 'read' can be given to an operator API account to restrict it to getting the list of certificates or a certificate's details.
+                      enum:
+                        - true
+                        - false
+                        - read
+                    properties:
+                      type:
+                        - boolean
+                        - string
+                      default: false
+                      description: Whether the API account can access the <a href="/apidocs/property-management">property management</a> (/cdn/properties) endpoints. The value 'read' can be given to an operator API account to restrict it to getting the list of properties or a property's details.
+                      enum:
+                        - true
+                        - false
+                        - read
+                    edgeHostnames:
+                      type:
+                        - boolean
+                        - string
+                      default: false
+                      description: Whether the API account can access the <a href="/apidocs/edge-hostname-management">edge hostname management</a> (/cdn/edgeHostnames) endpoints. The value 'read' can be given to an operator API account to restrict it to getting the list of edge hostnames or an edge hostname's details.
+                      enum:
+                        - true
+                        - false
+                        - read
+                    validations:
+                      type:
+                        - boolean
+                        - string
+                      default: false
+                      description: Whether the API account can access the <a href="/apidocs/property-validation">property validation</a> (/cdn/validations) endpoints. The value 'read' can be given to an operator API account to restrict it to getting the list of validation tasks or a validation task's details.
+                      enum:
+                        - true
+                        - false
+                        - read
+                    deploymentTasks:
+                      type:
+                        - string
+                        - boolean
+                      default: false
+                      enum:
+                        - false
+                        - staging
+                        - production
+                        - both
+                        - read
+                      description: 'Whether the API account can deploy properties and certificates to staging, production, both staging and production, or not at all using the <a href="/apidocs/deployment-management">deployment management</a> (/cdn/deploymentTasks) endpoints. The value ''read'' can be given to an operator API account to restrict it to getting the list of deployment tasks or a deployment task''s details.'
+                    purges:
+                      type:
+                        - boolean
+                        - string
+                      default: false
+                      description: Whether the API account can access the <a href="/apidocs/content-management/createpurge">purge</a>  (/cdn/purges) endpoints. The value 'read' can be given to an operator API account to restrict it to getting the list of purge requests or a purge request's details.
+                      enum:
+                        - true
+                        - false
+                        - read
+                    prefetches:
+                      type:
+                        - boolean
+                        - string
+                      default: false
+                      description: Whether the API account can access the <a href="/apidocs/content-management/post-cdn-prefetches">prefetch</a>   (/cdn/prefetches) endpoints. The value 'read' can be given to an operator API account to restrict it to getting the list of prefetch requests or a prefetch request's details.
+                      enum:
+                        - true
+                        - false
+                        - read
+                    annotations:
+                      type:
+                        - boolean
+                        - string
+                      default: false
+                      description: Whether the API account can access the <a href="/apidocs/annotations-for-reports">report annotations</a> (/cdn/annotations) endpoints. The value 'read' can be given to an operator API account to restrict it to getting the list of annotations or an annotation's details.
+                      enum:
+                        - true
+                        - false
+                        - read
+                    apiPermissions:
+                      type:
+                        - boolean
+                        - string
+                      default: false
+                      description: 'Whether the API account can access the <a href="/apidocs/api-access-control">API permissions</a>  (/cdn/apiPermissions) endpoints. The value ''read'' can be given to an operator API account to restrict it to getting an API permission''s details. An operator API account with this permission set to ''true'' cannot, in turn, grant it to another API account under the same customer though it can manage other permissions. A reseller''s operator API account could manage this permission on behalf of child customers'' API accounts though.'
+                      enum:
+                        - true
+                        - false
+                        - read
+                    systemConfigs:
+                      type:
+                        - boolean
+                        - string
+                      default: read
+                      description: Whether the API account can access the <a href="/apidocs/cdn-product-management/get-cdn-systemconfigs">system configuration</a> (/cdn/systemConfigs) endpoint. The default value 'read' only allows getting the system configuration.
+                      enum:
+                        - true
+                        - false
+                        - read
+                    reports:
+                      type: boolean
+                      default: false
+                      description: Whether the API account can access the <a href="/apidocs/reports">reports</a> (/cdn/report) endpoints.
+                    serviceQuotas:
+                      type:
+                        - boolean
+                        - string
+                      default: false
+                      description: Whether the API account can access the <a href="/apidocs/cdn-product-management/post-cdn-servicequotas">service quotas</a> (/cdn/serviceQuotas) endpoints. The value 'read' can be given to an operator API account to restrict it to getting the list of service quotas or a service quota's details.
+                      enum:
+                        - true
+                        - false
+                        - read
+                    hostnames:
+                      type: boolean
+                      default: false
+                      description: |
+                        Whether the API account can access the <a href="/apidocs/hostnames">hostnames</a> (/cdn/hostnames) endpoints.
+                    webhooks:
+                      type:
+                        - boolean
+                        - string
+                      default: false
+                      description: Whether the API account can access the <a href="/apidocs/webhooks">webhooks</a> (/cdn/webhooks) endpoints. The value 'read' can be given to an operator API account to restrict it to getting the list of webhooks or a webhook's details.
+                      enum:
+                        - true
+                        - false
+                        - read
+                    secrets:
+                      type:
+                        - string
+                        - boolean
+                      default: false
+                      description: Whether the API account can access the <a href="/apidocs/secret-management">secret management</a> (/cdn/secrets) endpoints. The value 'read' can be given to an operator API account to restrict it to getting the list of secrets or a secret's details.
+                      enum:
+                        - true
+                        - false
+                        - read
+                    logConfigs:
+                      type:
+                        - boolean
+                        - string
+                      default: false
+                      description: Whether the API account can access the <a href="/apidocs/log-configuration-management">log configuration</a> (/cdn/logConfigs) endpoints.
+                      enum:
+                        - true
+                        - false
+                        - read
+                allowedResources:
+                  type: object
+                  description: 'List of IDs of resources that can be accessed. This works with <i>allowedOperations</i>. For example, suppose allowedOperations.certificates is set to <i>true</i>. If allowedResources.certificates is not specified, then all certificates are accessible. However, if allowedResources.certificates is specified, then access is restricted to the listed certificates. If the list is empty, no certificates are accessible.'
+                  properties:
+                    certificates:
+                      type: array
+                      description: IDs of certificates that can be accessed.
+                      items:
+                        type: string
+                    properties:
+                      type: array
+                      description: 'IDs of properties that can be accessed. If you specify property IDs in this field, property management endpoints are limited to the accessible properties. In addition, because hostnames are specified in property definitions, any restrictions on properties also limit the hostnames that are accessible through other API endpoints including reports, log configuration management, hostnames, and content management. For example, calls to the <a href="/apidocs/hostnames">hostnames</a> (/cdn/hostnames) endpoints will return information about hostnames only if they belong to the list of allowed properties. Similarly, the <a href="/apidocs/reports">reports</a> (/cdn/report) endpoints will return data only for hostnames belonging to the allowed properties.'
+                      items:
+                        type: string
+                    edgeHostnames:
+                      type: array
+                      description: Edge hostnames that can be accessed.
+                      items:
+                        type: string
+                    webhooks:
+                      type: array
+                      description: IDs of webhooks that can be accessed.
+                      items:
+                        type: string
+                    secrets:
+                      type: array
+                      description: IDs of secrets that can be accessed.
+                      items:
+                        type: string
+            examples:
+              example-1:
+                value:
+                  allowedOperations:
+                    properties: true
+                    certificates: read
+                    deploymentTasks: both
+                  allowedResources:
+                    properties:
+                      - '12345'
+        description: The complete permissions of the API account.
     patch:
       summary: Update an API permission
       tags:
@@ -15284,7 +15579,7 @@ paths:
           in: header
           name: If-Unmodified-Since
           description: 'The date and time at which the resource is expected to have been last modified, in RFC 1123 format. If the resource has been modified after this date, the server will reject the request with a 412 response.'
-      description: 'Update permissions for an API account. If you have not yet customized the permissions of an API account, you must first <a href="/apidocs/api-access-control/post-cdn-apipermissions">create a custom API permission</a>. Otherwise, this API will return a 404 response.'
+      description: 'Update permissions for an API account. If you have not yet customized the permissions of an API account, you must first <a href="/apidocs/api-access-control/put-cdn-apipermissions-id">set its custom API permissions</a>. Otherwise, this API will return a 404 response.'
       requestBody:
         content:
           application/json:
@@ -20878,7 +21173,7 @@ tags:
   - name: Portal User Management
     description: 'Create and manage users who access the [CDN Pro portal](https://console.{{siteDomain}}/cdn).'
   - name: API Account Management
-    description: Create and manage additional API accounts used to call the CDN Pro APIs. You can customize which set of endpoints the API accounts can access by specifying <a href="/apidocs/api-access-control/post-cdn-apipermissions">API permissions</a>.
+    description: Create and manage additional API accounts used to call the CDN Pro APIs. You can customize which set of endpoints the API accounts can access by specifying <a href="/apidocs/api-access-control/put-cdn-apipermissions-id">API permissions</a>.
   - name: Customer Management
     description: 'These APIs allow you to update customer-level portal settings and contact information as well as to reset the administrator API key. Resellers can also create, update, delete, and get a list of customer accounts.'
   - name: API Call History
