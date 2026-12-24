@@ -30910,6 +30910,19 @@
                           false,
                           "read"
                         ]
+                      },
+                      "logAggregationPoints": {
+                        "type": [
+                          "boolean",
+                          "string"
+                        ],
+                        "default": false,
+                        "description": "Whether the API account can access the <a href=\"/apidocs/log-aggregation-points\">log aggregation point</a> (/cdn/logAggregationPoints) endpoints. The value 'read' can be given to an operator API account to restrict it to getting the list of log aggregation points or a log aggregation point's details.",
+                        "enum": [
+                          true,
+                          false,
+                          "read"
+                        ]
                       }
                     }
                   },

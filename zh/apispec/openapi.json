@@ -30910,6 +30910,19 @@
                           false,
                           "read"
                         ]
+                      },
+                      "logAggregationPoints": {
+                        "type": [
+                          "boolean",
+                          "string"
+                        ],
+                        "default": false,
+                        "description": "API 账号是否可以访问<a href=\"/apidocs/log-aggregation-points\">日志汇聚点</a>（/cdn/logAggregationPoints）接口。可以为 operator API 账号指定值 'read'，将其限制为只能获取日志汇聚点列表或日志汇聚点详情。",
+                        "enum": [
+                          true,
+                          false,
+                          "read"
+                        ]
                       }
                     }
                   },

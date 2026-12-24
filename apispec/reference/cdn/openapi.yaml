@@ -14877,6 +14877,16 @@ paths:
                         - true
                         - false
                         - read
+                    logAggregationPoints:
+                      type:
+                        - boolean
+                        - string
+                      default: false
+                      description: Whether the API account can access the <a href="/apidocs/log-aggregation-points">log aggregation point</a> (/cdn/logAggregationPoints) endpoints. The value 'read' can be given to an operator API account to restrict it to getting the list of log aggregation points or a log aggregation point's details.
+                      enum:
+                        - true
+                        - false
+                        - read
                 allowedResources:
                   type: object
                   description: 'List of IDs of resources that can be accessed. This works with <i>allowedOperations</i>. For example, suppose allowedOperations.certificates is set to <i>true</i>. If allowedResources.certificates is not specified, then all certificates are accessible. However, if allowedResources.certificates is specified, then access is restricted to the listed certificates. If a list is empty, no resources of that type are accessible.'

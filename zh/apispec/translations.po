@@ -11107,6 +11107,20 @@ msgstr ""
 "置</a>（/cdn/logConfigs）接口。可以为 operator API 账号指定值 'read'，将其限"
 "制为只能获取日志配置列表或日志配置详情。"
 
+#. /paths/~1cdn~1apiPermissions/post/requestBody/content/application~1json/schema/properties/allowedOperations/properties/logAggregationPoints/description
+#. /paths/~1cdn~1apiPermissions~1{id}/get/responses/200/content/application~1json/schema/properties/allowedOperations/properties/logAggregationPoints/description
+#. /paths/~1cdn~1apiPermissions~1{id}/patch/requestBody/content/application~1json/schema/properties/allowedOperations/properties/logAggregationPoints/description
+msgid ""
+"Whether the API account can access the <a href=\"/apidocs/log-aggregation-"
+"points\">log aggregation point</a> (/cdn/logAggregationPoints) endpoints. "
+"The value 'read' can be given to an operator API account to restrict it to "
+"getting the list of log aggregation points or a log aggregation point's "
+"details."
+msgstr ""
+"API 账号是否可以访问<a href=\"/apidocs/log-aggregation-points\">日志汇聚点</"
+"a>（/cdn/logAggregationPoints）接口。可以为 operator API 账号指定值 'read'，"
+"将其限制为只能获取日志汇聚点列表或日志汇聚点详情。"
+
 #. /paths/~1cdn~1apiPermissions/post/requestBody/content/application~1json/schema/properties/allowedResources/description
 #. /paths/~1cdn~1apiPermissions~1{id}/get/responses/200/content/application~1json/schema/properties/allowedResources/description
 #. /paths/~1cdn~1apiPermissions~1{id}/patch/requestBody/content/application~1json/schema/properties/allowedResources/description
@@ -11244,19 +11258,6 @@ msgstr ""
 "API 账号是否可以访问<a href=\"/apidocs/cdn-product-management/get-cdn-"
 "systemconfigs\">系统配置</a>（/cdn/systemConfigs）接口。系统配置对 API 账号是"
 "只读的，true 和 'read' 都允许读取访问。false 则拒绝访问（包括读取）。"
-
-#. /paths/~1cdn~1apiPermissions~1{id}/get/responses/200/content/application~1json/schema/properties/allowedOperations/properties/logAggregationPoints/description
-#. /paths/~1cdn~1apiPermissions~1{id}/patch/requestBody/content/application~1json/schema/properties/allowedOperations/properties/logAggregationPoints/description
-msgid ""
-"Whether the API account can access the <a href=\"/apidocs/log-aggregation-"
-"points\">log aggregation point</a> (/cdn/logAggregationPoints) endpoints. "
-"The value 'read' can be given to an operator API account to restrict it to "
-"getting the list of log aggregation points or a log aggregation point's "
-"details."
-msgstr ""
-"API 账号是否可以访问<a href=\"/apidocs/log-aggregation-points\">日志汇聚点</"
-"a>（/cdn/logAggregationPoints）接口。可以为 operator API 账号指定值 'read'，"
-"将其限制为只能获取日志汇聚点列表或日志汇聚点详情。"
 
 #. /paths/~1cdn~1apiPermissions~1{id}/get/responses/404/content/application~1json/schema/properties/code/description
 msgid ""
