@@ -33,6 +33,8 @@ The platform's customizable point-and-click user interface provides granular con
 
 The CDN Pro content delivery platform provides a rich [API](</apidocs>) that supports the same functions as the CDN Pro GUI, along with advanced configuration capabilities. Using the API, developers can have their applications interact with CDN Pro by sending and receiving JavaScript Object Notation (JSON) data.
 
+We also provide the [CDN Pro CLI](https://github.com/mileweb/CDNPro-CLI), a command-line tool built on the API that lets you manage CDN Pro from a terminal, including in scripts and AI agents.
+
 ## Where to Go from Here
 
 Check the [Getting Started with CDN Pro Video](<https://www.{{siteDomain}}/wp-content/uploads/videos/cdnpro_v1.mp4>) and perform the steps in the [CDN Pro Quick Start](</docs/getting-started.md>).
