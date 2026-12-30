@@ -15,4 +15,6 @@
 
 ![null](</docs/resources/images/getting-started-flowchart.png>)
 
+您还可以使用 [API](</apidocs>) 或 [CDN Pro CLI](https://github.com/mileweb/CDNPro-CLI) 以编程方式配置 CDN Pro。
+
 为帮助您快速上手，请观看[快速开始使用 CDN Pro](<https://www.{{siteDomain}}/wp-content/uploads/videos/cdnpro_v1.mp4>)。
