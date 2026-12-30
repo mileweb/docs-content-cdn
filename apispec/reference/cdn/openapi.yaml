@@ -2,7 +2,7 @@ openapi: 3.0.0
 info:
   title: CDN Pro API Specification
   version: '1.0'
-  description: 'The REST API described in this document can be used to fully automate the CDN Pro service. <p>Along with this document, we also created <a href="https://github.com/mileweb/CDNProSDK">CDNProSDK</a> to help you get started with the API and integrate it. Its <a href="https://github.com/mileweb/CDNProSDK/tree/master/cdn/bash">bash</a> version includes the "cdnapi.sh" shell script used in this document''s examples.</p>'
+  description: 'The REST API described in this document can be used to fully automate the CDN Pro service. <p>Along with this document, we also created <a href="https://github.com/mileweb/CDNProSDK">CDNProSDK</a> to help you get started with the API and integrate it. Its <a href="https://github.com/mileweb/CDNProSDK/tree/master/cdn/bash">bash</a> version includes the "cdnapi.sh" shell script used in this document''s examples.</p><p>You can also work with the API from the command line using the <a href="https://github.com/mileweb/CDNPro-CLI">CDN Pro CLI</a> (the <code>cdnpro</code> command), available as the <a href="https://www.npmjs.com/package/cdnpro-cli">cdnpro-cli</a> package on npm. It covers the CDN Pro API, provides machine-readable output for scripts and AI agents, and can look up the API schema from the command line. See the repository for installation and usage instructions.</p>'
   contact:
     url: 'https://www.{{siteDomain}}/products/cdnpro/'
 servers:
@@ -20887,6 +20887,8 @@ components:
         If you are a reseller you can also specify a child customer's ID in an On-Behalf-Of HTTP header field to make API calls to manage your child customer.
 
         A more advanced Bash script allowing you to make calls to many CDN Pro APIs is available <a href="https://github.com/mileweb/CDNProSDK/tree/master/cdn/bash">here</a>.
+
+        To avoid implementing the authentication yourself, you can use the <a href="https://github.com/mileweb/CDNPro-CLI">CDN Pro CLI</a>, which signs requests for you. Run <code>cdnpro auth login</code> to save your API host, user name, and secret key; the CLI stores the secret key in your operating system's keychain when one is available.
 tags:
   - name: Certificate Management
     description: 'If your content requires TLS, you must create a certificate and <a href="/apidocs/deployment-management">deploy</a> it along with associated <a href="/apidocs/property-management">properties</a>.  For test purposes, you can create a self-signed certificate. Certificates are versioned. Each update to a certificate generates a new immutable version. You can choose to deploy any version to staging or production. If your property''s origin requires authentication using a certificate, you should also call the API to create the required certificate, upload it, and deploy to use it. If you are a reseller, you may share your certificates with your child customers who can then use the certificates, but not modify them.'
